@@ -1,0 +1,12 @@
+# Editorial/article submission platforms (mini-PBN / Web 2.0).
+# В enum classified.json типа mini_pbn нет: паркуем в submits, subcategory=mini_pbn.
+medium.com
+telegra.ph
+dzen.ru
+zen.yandex.ru
+blogger.com
+blogspot.com
+wordpress.com
+vc.ru
+habr.com
+habrahabr.ru

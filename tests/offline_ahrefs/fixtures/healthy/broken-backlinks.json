@@ -1,0 +1,27 @@
+{
+  "backlinks": [
+    {
+      "url_from": "https://old-donor.example/gone",
+      "url_from_plain": "old-donor.example/gone",
+      "url_to": "https://client.example/retired",
+      "url_to_plain": "client.example/retired",
+      "root_name_source": "old-donor.example",
+      "root_name_target": "client.example",
+      "is_content": true,
+      "link_type": "text",
+      "is_dofollow": true,
+      "is_spam": false,
+      "page_type_source": "/Article/News",
+      "page_category_source": null,
+      "powered_by": [
+        "WordPress"
+      ],
+      "domain_rating_source": 18.0,
+      "http_code": 200,
+      "http_code_target": 404,
+      "anchor": "old page",
+      "first_seen": "2022-04-01T00:00:00Z",
+      "last_visited_target": "2026-07-01T00:00:00Z"
+    }
+  ]
+}

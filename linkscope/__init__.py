@@ -1,0 +1,1 @@
+# Calculation core. Modules do not import each other except contracts.

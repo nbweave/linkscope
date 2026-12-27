@@ -1,0 +1,621 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://linkscope.example/schemas/analysis.schema.json",
+  "title": "analysis.json",
+  "description": "Output of module 3 (analysis). Thirteen metrics for the client and each competitor, competitor averages, the gap on each metric except dofollow/nofollow, type shares on both bases (with spam for display, without spam for tariff assembly), referring-domain distribution by DR, and the three derived forecast inputs of specification / 8.2. Competitor count is N in [3, 6] (customer decision 17.08). schema_version of this file is 1.0.0.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "run_id",
+    "produced_at",
+    "competitor_count",
+    "client",
+    "competitors",
+    "averages",
+    "gaps",
+    "type_shares",
+    "dr_distribution",
+    "forecast_inputs"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "description": "Type: string (semver). Required: yes. Cardinality: exactly one. Allowed values: producers of this schema emit 1.0.0. Absence means: the document is invalid."
+    },
+    "run_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Type: string. Required: yes. Cardinality: exactly one. Allowed values: the launch run identifier. Absence means: the document is invalid."
+    },
+    "produced_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Type: string, RFC 3339 date-time. Required: yes. Cardinality: exactly one. Allowed values: any timezone-aware timestamp. Absence means: the document is invalid."
+    },
+    "diagnostics": {
+      "type": "array",
+      "description": "Type: array of Diagnostic. Required: no. Cardinality: 0..n. Allowed values: see Diagnostic. Absence means: no named analysis warning.",
+      "items": {
+        "$ref": "#/$defs/diagnostic"
+      }
+    },
+    "competitor_count": {
+      "type": "integer",
+      "minimum": 3,
+      "maximum": 6,
+      "description": "Type: integer. Required: yes. Cardinality: exactly one. Allowed values: N, an integer from 3 to 6 inclusive. Must equal the length of competitors. Absence means: the document is invalid. This field exists so consumers never hard-code a competitor count."
+    },
+    "client": {
+      "$ref": "#/$defs/subject_analysis",
+      "description": "Type: SubjectAnalysis. Required: yes. Cardinality: exactly one. Allowed values: the client profile. The client is never included in averages. Absence means: the document is invalid."
+    },
+    "competitors": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 6,
+      "description": "Type: array of SubjectAnalysis. Required: yes. Cardinality: N, N in [3, 6]. Allowed values: one object per competitor in the analysis set. Absence of the array is invalid. Length other than competitor_count is invalid.",
+      "items": {
+        "$ref": "#/$defs/subject_analysis"
+      }
+    },
+    "averages": {
+      "$ref": "#/$defs/average_metrics",
+      "description": "Type: AverageMetrics. Required: yes. Cardinality: exactly one. Allowed values: arithmetic means over the N competitors only. Metric 8 (dofollow/nofollow) has no average and is not a property here. Absence means: the document is invalid. A zero average on traffic or referring domains makes comparison meaningless; the pipeline then fails rather than emitting this document."
+    },
+    "gaps": {
+      "$ref": "#/$defs/gap_metrics",
+      "description": "Type: GapMetrics. Required: yes. Cardinality: exactly one. Allowed values: average - client for each of the twelve metrics that have an average. Metric 8 has no gap. Absence means: the document is invalid. Negative gaps (client ahead) are legal."
+    },
+    "type_shares": {
+      "$ref": "#/$defs/type_shares",
+      "description": "Type: TypeShares. Required: yes. Cardinality: exactly one. Allowed values: two bases, with_spam and without_spam. Absence means: the document is invalid."
+    },
+    "dr_distribution": {
+      "$ref": "#/$defs/dr_distribution",
+      "description": "Type: DrDistribution. Required: yes. Cardinality: exactly one. Allowed values: a histogram of referring domains by Domain Rating for the client and each competitor. Absence means: the document is invalid. Bucket edges are not specified by the agency."
+    },
+    "forecast_inputs": {
+      "$ref": "#/$defs/forecast_inputs",
+      "description": "Type: ForecastInputs. Required: yes. Cardinality: exactly one. Allowed values: age difference, assortment ratio, link-mass ratio, plus the traffic and count parts those ratios are built from. Absence means: the document is invalid."
+    }
+  },
+  "$defs": {
+    "diagnostic": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["code"],
+      "properties": {
+        "code": {
+          "type": "string",
+          "enum": [
+            "INSUFFICIENT_COMPETITORS",
+            "ANOMALOUS_COMPETITOR",
+            "MISSING_DOMAIN_AGE",
+            "MISSING_INDEXED_PAGES",
+            "API_PARTIAL_DATA",
+            "OTHER_SHARE_ABOVE_THRESHOLD",
+            "LOW_CLASSIFICATION_COVERAGE",
+            "OUTSIDE_CALIBRATION_RANGE",
+            "NOT_AVAILABLE",
+            "NOT_MEASURED"
+          ],
+          "description": "Type: string enum. Required: yes. Cardinality: exactly one. Allowed values: the listed codes. Absence means: the diagnostic is invalid."
+        },
+        "subjects": {
+          "type": "array",
+          "description": "Type: array of domain strings. Required: no. Cardinality: 0..n. Allowed values: domains this diagnostic applies to. Absence means: run-wide.",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "metric": {
+          "type": "string",
+          "description": "Type: string. Required: no. Cardinality: 0..1. Allowed values: a thirteen-metric key. Absence means: the diagnostic is not metric-specific."
+        },
+        "detail": {
+          "type": "string",
+          "description": "Type: string. Required: no. Cardinality: 0..1. Allowed values: free text. Absence means: code alone is the message."
+        }
+      }
+    },
+    "metric_value": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["available", "value"],
+      "properties": {
+        "available": {
+          "type": "boolean",
+          "description": "Type: boolean. Required: yes. Cardinality: exactly one. Allowed values: true if value is a number, false if value is null. Absence means: the metric object is invalid."
+        },
+        "value": {
+          "type": ["number", "null"],
+          "description": "Type: number or null. Required: yes. Cardinality: exactly one. Allowed values: any finite number when available is true; must be null when available is false. Absence of the property is invalid. Negative values are legal for growth metrics."
+        },
+        "absence_reason": {
+          "type": "string",
+          "description": "Type: string. Required: when available is false; forbidden to be the only explanation when available is true. Cardinality: 0..1. Allowed values: a diagnostic code or a short reason (API_PARTIAL_DATA, NOT_AVAILABLE, zero referring domains for dynamics_f, and so on). Absence when available is false means: the metric is missing with no recorded reason."
+        }
+      }
+    },
+    "thirteen_metrics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "backlinks",
+        "referring_domains",
+        "referring_domains_non_spam",
+        "url_rating",
+        "domain_rating",
+        "url_traffic",
+        "keywords",
+        "dofollow_nofollow",
+        "links_growth_year",
+        "referring_domains_growth_year",
+        "referring_domains_non_spam_growth_year",
+        "dynamics_f",
+        "dynamics_f_non_spam"
+      ],
+      "description": "The thirteen metrics of specification, in that order, under English keys.",
+      "properties": {
+        "backlinks": {
+          "$ref": "#/$defs/metric_value",
+          "description": "Type: MetricValue. Required: yes. Cardinality: exactly one. Allowed values: live backlink count from Ahrefs. Absence of the property is invalid. available=false means Ahrefs did not return the figure (API_PARTIAL_DATA)."
+        },
+        "referring_domains": {
+          "$ref": "#/$defs/metric_value",
+          "description": "Type: MetricValue. Required: yes. Cardinality: exactly one. Allowed values: live referring-domain count from Ahrefs. Absence of the property is invalid."
+        },
+        "referring_domains_non_spam": {
+          "$ref": "#/$defs/metric_value",
+          "description": "Type: MetricValue. Required: yes. Cardinality: exactly one. Allowed values: exact full-population non-spam referring-domain evidence, never sampled classified donors. Absence of the property is invalid. available=false means the exact population basis is unavailable."
+        },
+        "url_rating": {
+          "$ref": "#/$defs/metric_value",
+          "description": "Type: MetricValue. Required: yes. Cardinality: exactly one. Allowed values: URL Rating on a 0-100 scale. Measured on the homepage URL. Absence of the property is invalid."
+        },
+        "domain_rating": {
+          "$ref": "#/$defs/metric_value",
+          "description": "Type: MetricValue. Required: yes. Cardinality: exactly one. Allowed values: Domain Rating on a 0-100 scale. Absence of the property is invalid."
+        },
+        "url_traffic": {
+          "$ref": "#/$defs/metric_value",
+          "description": "Type: MetricValue. Required: yes. Cardinality: exactly one. Allowed values: Ahrefs organic traffic estimate for the domain. Absence of the property is invalid."
+        },
+        "keywords": {
+          "$ref": "#/$defs/metric_value",
+          "description": "Type: MetricValue. Required: yes. Cardinality: exactly one. Allowed values: Ahrefs organic keyword count. Absence of the property is invalid."
+        },
+        "dofollow_nofollow": {
+          "$ref": "#/$defs/dofollow_nofollow",
+          "description": "Type: DofollowNofollow. Required: yes. Cardinality: exactly one. Allowed values: two numbers, no average, no gap. Absence of the property is invalid."
+        },
+        "links_growth_year": {
+          "$ref": "#/$defs/metric_value",
+          "description": "Type: MetricValue. Required: yes. Cardinality: exactly one. Allowed values: live backlinks now minus live backlinks one year ago. Negative values are legal. Absence of the property is invalid."
+        },
+        "referring_domains_growth_year": {
+          "$ref": "#/$defs/metric_value",
+          "description": "Type: MetricValue. Required: yes. Cardinality: exactly one. Allowed values: live referring domains now minus the same one year ago. Negative values are legal. Absence of the property is invalid."
+        },
+        "referring_domains_non_spam_growth_year": {
+          "$ref": "#/$defs/metric_value",
+          "description": "Type: MetricValue. Required: yes. Cardinality: exactly one. Allowed values: non-spam referring-domain growth over one year. Dated classification slices needed for a true year-ago non-spam count are not in classified.json. available=false means that year-ago non-spam figure was not produced."
+        },
+        "dynamics_f": {
+          "$ref": "#/$defs/metric_value",
+          "description": "Type: MetricValue. Required: yes. Cardinality: exactly one. Allowed values: referring_domains_growth_year / referring_domains. available=false when referring_domains is 0."
+        },
+        "dynamics_f_non_spam": {
+          "$ref": "#/$defs/metric_value",
+          "description": "Type: MetricValue. Required: yes. Cardinality: exactly one. Allowed values: referring_domains_non_spam_growth_year / referring_domains, same denominator as row 12. available=false when referring_domains is 0."
+        }
+      }
+    },
+    "dofollow_nofollow": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["available", "dofollow", "nofollow"],
+      "properties": {
+        "available": {
+          "type": "boolean",
+          "description": "Type: boolean. Required: yes. Cardinality: exactly one. Allowed values: true or false. Absence means: the object is invalid."
+        },
+        "dofollow": {
+          "type": ["number", "null"],
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Type: number or null. Required: yes. Cardinality: exactly one. Allowed values: share in [0, 1] when available is true; null when available is false. Absence of the property is invalid. Display as two numbers through a slash is a report concern, not a stored string."
+        },
+        "nofollow": {
+          "type": ["number", "null"],
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Type: number or null. Required: yes. Cardinality: exactly one. Allowed values: share in [0, 1] when available is true; null when available is false. When both shares are present they should sum to 1."
+        },
+        "sample_size": {
+          "type": ["integer", "null"],
+          "minimum": 0,
+          "description": "Type: integer or null. Required: no. Cardinality: 0..1. Allowed values: >= 0, number of donors in the dofollow sample. Absence or null means: sample size was not persisted."
+        },
+        "absence_reason": {
+          "type": "string",
+          "description": "Type: string. Required: no. Cardinality: 0..1. Allowed values: a diagnostic code or short reason. Absence when available is false means: no reason recorded."
+        }
+      }
+    },
+    "subject_analysis": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["domain", "metrics"],
+      "properties": {
+        "domain": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Type: string (host, no scheme). Required: yes. Cardinality: exactly one. Allowed values: the domain the metrics were computed on. Absence means: the subject is invalid."
+        },
+        "input_host": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Type: string. Required: no. Cardinality: 0..1. Allowed values: the original launch-form string, which may be a section URL. Absence means: input_host equals domain."
+        },
+        "anomalous": {
+          "type": "boolean",
+          "description": "Type: boolean. Required: no. Cardinality: 0..1. Allowed values: true if marked ANOMALOUS_COMPETITOR. Absence means: not marked. Applies to competitors; on the client it is ignored."
+        },
+        "metrics": {
+          "$ref": "#/$defs/thirteen_metrics"
+        }
+      }
+    },
+    "average_metrics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "backlinks",
+        "referring_domains",
+        "referring_domains_non_spam",
+        "url_rating",
+        "domain_rating",
+        "url_traffic",
+        "keywords",
+        "links_growth_year",
+        "referring_domains_growth_year",
+        "referring_domains_non_spam_growth_year",
+        "dynamics_f",
+        "dynamics_f_non_spam"
+      ],
+      "description": "Twelve MetricValues. dofollow_nofollow is omitted: the average is not computed. How negative growth enters the mean is policy; the number stored is the mean that was used, or available=false with NOT_AVAILABLE.",
+      "properties": {
+        "backlinks": { "$ref": "#/$defs/metric_value" },
+        "referring_domains": { "$ref": "#/$defs/metric_value" },
+        "referring_domains_non_spam": { "$ref": "#/$defs/metric_value" },
+        "url_rating": { "$ref": "#/$defs/metric_value" },
+        "domain_rating": { "$ref": "#/$defs/metric_value" },
+        "url_traffic": { "$ref": "#/$defs/metric_value" },
+        "keywords": { "$ref": "#/$defs/metric_value" },
+        "links_growth_year": { "$ref": "#/$defs/metric_value" },
+        "referring_domains_growth_year": { "$ref": "#/$defs/metric_value" },
+        "referring_domains_non_spam_growth_year": { "$ref": "#/$defs/metric_value" },
+        "dynamics_f": { "$ref": "#/$defs/metric_value" },
+        "dynamics_f_non_spam": { "$ref": "#/$defs/metric_value" }
+      }
+    },
+    "gap_metrics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "backlinks",
+        "referring_domains",
+        "referring_domains_non_spam",
+        "url_rating",
+        "domain_rating",
+        "url_traffic",
+        "keywords",
+        "links_growth_year",
+        "referring_domains_growth_year",
+        "referring_domains_non_spam_growth_year",
+        "dynamics_f",
+        "dynamics_f_non_spam"
+      ],
+      "description": "Twelve MetricValues, average minus client. dofollow_nofollow is omitted.",
+      "properties": {
+        "backlinks": { "$ref": "#/$defs/metric_value" },
+        "referring_domains": { "$ref": "#/$defs/metric_value" },
+        "referring_domains_non_spam": { "$ref": "#/$defs/metric_value" },
+        "url_rating": { "$ref": "#/$defs/metric_value" },
+        "domain_rating": { "$ref": "#/$defs/metric_value" },
+        "url_traffic": { "$ref": "#/$defs/metric_value" },
+        "keywords": { "$ref": "#/$defs/metric_value" },
+        "links_growth_year": { "$ref": "#/$defs/metric_value" },
+        "referring_domains_growth_year": { "$ref": "#/$defs/metric_value" },
+        "referring_domains_non_spam_growth_year": { "$ref": "#/$defs/metric_value" },
+        "dynamics_f": { "$ref": "#/$defs/metric_value" },
+        "dynamics_f_non_spam": { "$ref": "#/$defs/metric_value" }
+      }
+    },
+    "classification_category": {
+      "type": "string",
+      "enum": [
+        "crowd",
+        "articles",
+        "submits",
+        "pbn",
+        "web3",
+        "regional_directory",
+        "other"
+      ]
+    },
+    "share_cell": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["count", "share"],
+      "properties": {
+        "count": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Type: integer. Required: yes. Cardinality: exactly one. Allowed values: >= 0 donor count in this cell. Absence means: the cell is invalid."
+        },
+        "share": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Type: number. Required: yes. Cardinality: exactly one. Allowed values: [0, 1] of the basis this object belongs to. Absence means: the cell is invalid."
+        }
+      }
+    },
+    "category_shares": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "crowd",
+        "articles",
+        "submits",
+        "pbn",
+        "web3",
+        "regional_directory",
+        "other"
+      ],
+      "description": "Seven ShareCells. Shares of a subject on one basis should sum to 1 when the basis has at least one donor; all zeros when the donor list is empty.",
+      "properties": {
+        "crowd": { "$ref": "#/$defs/share_cell" },
+        "articles": { "$ref": "#/$defs/share_cell" },
+        "submits": { "$ref": "#/$defs/share_cell" },
+        "pbn": { "$ref": "#/$defs/share_cell" },
+        "web3": { "$ref": "#/$defs/share_cell" },
+        "regional_directory": { "$ref": "#/$defs/share_cell" },
+        "other": { "$ref": "#/$defs/share_cell" }
+      }
+    },
+    "average_share_cell": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["count", "share"],
+      "properties": {
+        "count": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Type: number. Required: yes. Cardinality: exactly one. Allowed values: non-negative arithmetic mean of competitor donor counts; fractional means are legal. Absence means: the cell is invalid."
+        },
+        "share": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Type: number. Required: yes. Cardinality: exactly one. Allowed values: [0, 1], the arithmetic mean of competitor shares on this basis. Absence means: the cell is invalid."
+        }
+      }
+    },
+    "average_category_shares": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "crowd",
+        "articles",
+        "submits",
+        "pbn",
+        "web3",
+        "regional_directory",
+        "other"
+      ],
+      "description": "Seven AverageShareCells, used only for competitor_average. Subject sample counts remain integer ShareCells.",
+      "properties": {
+        "crowd": { "$ref": "#/$defs/average_share_cell" },
+        "articles": { "$ref": "#/$defs/average_share_cell" },
+        "submits": { "$ref": "#/$defs/average_share_cell" },
+        "pbn": { "$ref": "#/$defs/average_share_cell" },
+        "web3": { "$ref": "#/$defs/average_share_cell" },
+        "regional_directory": { "$ref": "#/$defs/average_share_cell" },
+        "other": { "$ref": "#/$defs/average_share_cell" }
+      }
+    },
+    "subject_shares": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["domain", "categories"],
+      "properties": {
+        "domain": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Type: string. Required: yes. Cardinality: exactly one. Allowed values: a subject domain. Absence means: the object is invalid."
+        },
+        "categories": {
+          "$ref": "#/$defs/category_shares"
+        },
+        "spam": {
+          "$ref": "#/$defs/share_cell",
+          "description": "Type: ShareCell. Required: no. Cardinality: 0..1. Allowed values: the is_spam overlay on this subject (not a seventh category). Presence on the with_spam basis is expected. Absence means: the spam overlay was not persisted on this subject."
+        }
+      }
+    },
+    "share_basis": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["client", "competitors", "competitor_average"],
+      "properties": {
+        "client": {
+          "$ref": "#/$defs/subject_shares"
+        },
+        "competitors": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 6,
+          "description": "Type: array of SubjectShares. Required: yes. Cardinality: N, N in [3, 6], same N as the document. Absence means: the basis is invalid.",
+          "items": {
+            "$ref": "#/$defs/subject_shares"
+          }
+        },
+        "competitor_average": {
+          "$ref": "#/$defs/average_category_shares",
+          "description": "Type: AverageCategoryShares. Required: yes. Cardinality: exactly one. Allowed values: arithmetic mean of competitor shares (and of counts, which need not be integer). Absence means: the basis is invalid."
+        }
+      }
+    },
+    "type_shares": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["with_spam", "without_spam"],
+      "properties": {
+        "with_spam": {
+          "$ref": "#/$defs/share_basis",
+          "description": "Type: ShareBasis. Required: yes. Cardinality: exactly one. Allowed values: category shares over all donors, spam included. Absence means: type_shares is invalid."
+        },
+        "without_spam": {
+          "$ref": "#/$defs/share_basis",
+          "description": "Type: ShareBasis. Required: yes. Cardinality: exactly one. Allowed values: category shares over donors with is_spam=false, renormalised to 1. Absence means: type_shares is invalid."
+        }
+      }
+    },
+    "dr_bucket": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["dr_min", "dr_max", "count", "share"],
+      "properties": {
+        "dr_min": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100,
+          "description": "Type: number. Required: yes. Cardinality: exactly one. Allowed values: [0, 100], inclusive lower edge. Absence means: the bucket is invalid."
+        },
+        "dr_max": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100,
+          "description": "Type: number. Required: yes. Cardinality: exactly one. Allowed values: [0, 100], exclusive upper edge except the last bucket which includes 100. Absence means: the bucket is invalid. Widths are not specified."
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Type: integer. Required: yes. Cardinality: exactly one. Allowed values: >= 0 referring domains in this bucket. Absence means: the bucket is invalid."
+        },
+        "share": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Type: number. Required: yes. Cardinality: exactly one. Allowed values: [0, 1] of this subject's referring domains. Absence means: the bucket is invalid."
+        }
+      }
+    },
+    "subject_dr": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["domain", "buckets"],
+      "properties": {
+        "domain": {
+          "type": "string",
+          "minLength": 1
+        },
+        "buckets": {
+          "type": "array",
+          "minItems": 1,
+          "description": "Type: array of DrBucket. Required: yes. Cardinality: 1..n. Allowed values: contiguous coverage of 0..100. Absence means: the subject histogram is invalid.",
+          "items": {
+            "$ref": "#/$defs/dr_bucket"
+          }
+        }
+      }
+    },
+    "dr_distribution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["client", "competitors"],
+      "properties": {
+        "client": {
+          "$ref": "#/$defs/subject_dr"
+        },
+        "competitors": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 6,
+          "description": "Type: array of SubjectDr. Required: yes. Cardinality: N, N in [3, 6]. Absence means: dr_distribution is invalid.",
+          "items": {
+            "$ref": "#/$defs/subject_dr"
+          }
+        }
+      }
+    },
+    "forecast_inputs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "age_difference_years",
+        "assortment_ratio",
+        "link_mass_ratio",
+        "average_competitor_organic_traffic",
+        "client_organic_traffic"
+      ],
+      "properties": {
+        "age_difference_years": {
+          "$ref": "#/$defs/metric_value",
+          "description": "Type: MetricValue. Required: yes. Cardinality: exactly one. Allowed values: max(0, mean competitor age - client age) in years. Subjects with missing age are excluded from the mean, they are not replaced with 0. available=false means no usable age remained. Internal calculations preserve exact fractional years while display rounds upward to 0.1 year under resolved decision policy."
+        },
+        "age_excluded_subjects": {
+          "type": "array",
+          "description": "Type: array of domain strings. Required: no. Cardinality: 0..n. Allowed values: subjects dropped from the age mean. Absence means: no subject was excluded, or the list was not persisted.",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "assortment_ratio": {
+          "$ref": "#/$defs/metric_value",
+          "description": "Type: MetricValue. Required: yes. Cardinality: exactly one. Allowed values: client indexed pages / mean competitor indexed pages, D of specification, before the R transform. available=false means indexed pages were missing; module 5 then takes K_ассортимент = 1."
+        },
+        "link_mass_ratio": {
+          "$ref": "#/$defs/metric_value",
+          "description": "Type: MetricValue. Required: yes. Cardinality: exactly one. Allowed values: client donors / mean competitor donors. All 11 delivered forecasts and the current implementation default use ordinary referring domains, while specification names non-spam referring domains first for further calculations. Compound policy now owns both this basis choice and fixed-versus-growing competitor denominator; policy resolves tariff gap G only."
+        },
+        "link_mass_basis": {
+          "type": "string",
+          "enum": ["referring_domains", "referring_domains_non_spam"],
+          "description": "Type: string enum. Required: no. Cardinality: 0..1. Allowed values: referring_domains, referring_domains_non_spam. referring_domains is the current source-parity default; referring_domains_non_spam is not the current source-parity basis and is not separately approved for this forecast input. The unresolved counter-evidence and scope boundaries are recorded in specificationO-17. Absence means the basis was not recorded."
+        },
+        "average_competitor_organic_traffic": {
+          "$ref": "#/$defs/metric_value",
+          "description": "Type: MetricValue. Required: yes. Cardinality: exactly one. Allowed values: mean of competitor url_traffic. A zero value is not a valid analysis document."
+        },
+        "client_organic_traffic": {
+          "$ref": "#/$defs/metric_value",
+          "description": "Type: MetricValue. Required: yes. Cardinality: exactly one. Allowed values: client url_traffic. Absence of the property is invalid."
+        },
+        "average_competitor_age_years": {
+          "$ref": "#/$defs/metric_value",
+          "description": "Type: MetricValue. Required: no. Cardinality: 0..1. Allowed values: mean competitor age after exclusions. Absence means: not persisted."
+        },
+        "client_age_years": {
+          "$ref": "#/$defs/metric_value",
+          "description": "Type: MetricValue. Required: no. Cardinality: 0..1. Allowed values: client age. Absence means: not persisted."
+        },
+        "average_competitor_indexed_pages": {
+          "$ref": "#/$defs/metric_value",
+          "description": "Type: MetricValue. Required: no. Cardinality: 0..1. Allowed values: mean competitor indexed-page count. Absence means: not persisted."
+        },
+        "client_indexed_pages": {
+          "$ref": "#/$defs/metric_value",
+          "description": "Type: MetricValue. Required: no. Cardinality: 0..1. Allowed values: client indexed-page count. Absence means: not persisted."
+        }
+      }
+    }
+  }
+}

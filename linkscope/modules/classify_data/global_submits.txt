@@ -1,0 +1,9 @@
+# Global directories and document-sharing platforms without regional focus.
+# tuugo.* обрабатывается суффиксом в коде.
+hotfrog.com
+brownbook.net
+tuugo.com
+europages.com
+kompass.com
+issuu.com
+calameo.com

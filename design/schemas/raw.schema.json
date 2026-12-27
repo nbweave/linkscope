@@ -1,0 +1,952 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://linkscope.example/schemas/raw.schema.json",
+  "title": "raw.json",
+  "description": "Output of module 1 (collection). Client and N competitor profiles, N in [3, 6], with Ahrefs source metrics, donors carrying the ten classification fields of specification / appendix B, organic keywords, top pages, the client anchor list, site structure for the no-visibility case, domain age (RDAP) and indexed page count per subject. Settings needed by later modules are snapshotted here. schema_version of this file is 1.0.0.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "run_id",
+    "produced_at",
+    "ahrefs_date",
+    "settings",
+    "competitor_count",
+    "client",
+    "competitors"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "description": "Type: string (semver). Required: yes. Cardinality: exactly one. Allowed values: producers of this schema emit 1.0.0. Absence means: the document is invalid."
+    },
+    "run_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Type: string. Required: yes. Cardinality: exactly one. Allowed values: the launch run identifier. Absence means: the document is invalid."
+    },
+    "produced_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Type: string, RFC 3339 date-time. Required: yes. Cardinality: exactly one. Allowed values: any timezone-aware timestamp. Absence means: the document is invalid."
+    },
+    "ahrefs_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Type: string, ISO 8601 date. Required: yes. Cardinality: exactly one. Allowed values: the Site Explorer date used for the live snapshot. Absence means: the document is invalid."
+    },
+    "ahrefs_date_year_ago": {
+      "type": "string",
+      "format": "date",
+      "description": "Type: string, ISO 8601 date. Required: no. Cardinality: 0..1. Allowed values: the date used for the year-ago backlinks-stats call. Absence means: year-ago metrics are missing or the date was not persisted."
+    },
+    "diagnostics": {
+      "type": "array",
+      "description": "Type: array of Diagnostic. Required: no. Cardinality: 0..n. Allowed values: see Diagnostic. Absence means: collection raised no named warning.",
+      "items": {
+        "$ref": "#/$defs/diagnostic"
+      }
+    },
+    "settings": {
+      "$ref": "#/$defs/settings",
+      "description": "Type: Settings. Required: yes. Cardinality: exactly one. Allowed values: the launch-form snapshot (geography, currency, vertical, client budget, horizon N, monotonicity, languages, priority pages, excluded types). Absence means: later modules cannot read settings from this document."
+    },
+    "competitor_count": {
+      "type": "integer",
+      "minimum": 3,
+      "maximum": 6,
+      "description": "Type: integer. Required: yes. Cardinality: exactly one. Allowed values: N, an integer from 3 to 6 inclusive (customer decision 17.08). Must equal the length of competitors. Absence means: the document is invalid."
+    },
+    "client": {
+      "$ref": "#/$defs/subject_profile",
+      "description": "Type: SubjectProfile. Required: yes. Cardinality: exactly one. Allowed values: the promoted site. Client-only collections (organic_keywords, anchors, site_structure) live on this object. Absence means: the document is invalid."
+    },
+    "competitors": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 6,
+      "description": "Type: array of SubjectProfile. Required: yes. Cardinality: N, N in [3, 6]. Allowed values: the analysis set after selection. The launch form may name 10..100 candidates; only the selected N belong here. Absence of the array is invalid.",
+      "items": {
+        "$ref": "#/$defs/subject_profile"
+      }
+    },
+    "competitor_candidates": {
+      "type": "array",
+      "description": "Type: array of Candidate. Required: no. Cardinality: 0..n. Allowed values: the organic-competitors shortlist before selection. Absence means: candidates were not persisted (the operator supplied the N domains, or the shortlist was discarded).",
+      "items": {
+        "$ref": "#/$defs/candidate"
+      }
+    }
+  },
+  "$defs": {
+    "diagnostic": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "code"
+      ],
+      "properties": {
+        "code": {
+          "type": "string",
+          "enum": [
+            "MISSING_DOMAIN_AGE",
+            "MISSING_INDEXED_PAGES",
+            "API_PARTIAL_DATA",
+            "INSUFFICIENT_COMPETITORS",
+            "OUTSIDE_CALIBRATION_RANGE"
+          ],
+          "description": "Type: string enum. Required: yes. Cardinality: exactly one. Allowed values: the five codes this module can raise. Absence means: the diagnostic is invalid."
+        },
+        "subjects": {
+          "type": "array",
+          "description": "Type: array of domain strings. Required: no. Cardinality: 0..n. Allowed values: domains this diagnostic applies to. Absence means: run-wide.",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "detail": {
+          "type": "string",
+          "description": "Type: string. Required: no. Cardinality: 0..1. Allowed values: free text. Absence means: code alone is the message."
+        }
+      }
+    },
+    "currency": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}$"
+    },
+    "vertical": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sold_link_type": {
+      "type": "string",
+      "enum": [
+        "crowd",
+        "articles",
+        "submits",
+        "regional_directory",
+        "homepage",
+        "pbn"
+      ]
+    },
+    "settings": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "geography",
+        "currency",
+        "vertical",
+        "horizon_months",
+        "monotonicity"
+      ],
+      "properties": {
+        "geography": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "price_geo"
+          ],
+          "description": "Type: object. Required: yes. Cardinality: exactly one. Allowed values: country / region / language plus the price column. Absence means: settings are invalid.",
+          "properties": {
+            "country_code": {
+              "type": "string",
+              "pattern": "^[A-Z]{2}$",
+              "description": "Type: string. Required: no. Cardinality: 0..1. Allowed values: ISO 3166-1 alpha-2, used as the Ahrefs organic country. Absence means: organic calls used a default recorded elsewhere, or only price_geo is known."
+            },
+            "region": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Type: string or null. Required: no. Cardinality: 0..1. Allowed values: free text. Absence or null means: no region was named on the launch form."
+            },
+            "language_code": {
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 3,
+              "description": "Type: string. Required: no. Cardinality: 0..1. Allowed values: ISO 639. Absence means: language was not persisted."
+            },
+            "price_geo": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "currency": {
+          "$ref": "#/$defs/currency",
+          "description": "Type: string (ISO-4217 3-letter code). Required: yes. Cardinality: exactly one. Allowed values: any 3-letter ISO-4217 code (e.g. USD, EUR, GBP). Absence means: settings are invalid."
+        },
+        "vertical": {
+          "$ref": "#/$defs/vertical",
+          "description": "Type: string. Required: yes. Cardinality: exactly one. Allowed values: standard, competitive, high_competition, or any custom lowercase vertical slug (e.g. saas, fintech). Absence means: settings are invalid; module 4 cannot pick an outreach price."
+        },
+        "client_budget": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": false,
+          "required": [
+            "amount",
+            "currency",
+            "period"
+          ],
+          "description": "Type: object or null. Required: no. Cardinality: 0..1. Allowed values: a positive monthly amount in a 3-letter ISO-4217 currency. Absence or null means: the launch form named no budget; module 4 computes the fork without it.",
+          "properties": {
+            "amount": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "description": "Type: number. Required: yes when the object is present. Cardinality: exactly one. Allowed values: positive finite numbers. Absence means: the budget object is invalid."
+            },
+            "currency": {
+              "$ref": "#/$defs/currency"
+            },
+            "period": {
+              "type": "string",
+              "const": "month",
+              "description": "Type: string const. Required: yes when the object is present. Cardinality: exactly one. Allowed values: month. Absence means: the budget object is invalid."
+            }
+          }
+        },
+        "horizon_months": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Type: integer. Required: yes. Cardinality: exactly one. Allowed values: positive integers, N of specification as used for this run. Absence means: settings are invalid. Defaults (12, or 18 for heavy niches) are policy; the schema does not freeze them."
+        },
+        "monotonicity": {
+          "type": "boolean",
+          "description": "Type: boolean. Required: yes. Cardinality: exactly one. Allowed values: true or false. Absence means: settings are invalid."
+        },
+        "max_pages_in_plan": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Type: integer. Required: no. Cardinality: 0..1. Allowed values: positive integers. Absence means: the value lives only in global config. No default is specified."
+        },
+        "excluded_link_types": {
+          "type": "array",
+          "uniqueItems": true,
+          "description": "Type: array of sold_link_type. Required: no. Cardinality: 0..6 unique. Allowed values: the sold-type enum. Absence or empty means: no type was excluded.",
+          "items": {
+            "$ref": "#/$defs/sold_link_type"
+          }
+        },
+        "languages": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "description": "Type: array of language codes. Required: no. Cardinality: 0..1 array of 1..3. Allowed values: ISO 639, the top languages of a multilingual site. Absence means: a single language. How keywords are keyed by language is specification",
+          "items": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 3
+          }
+        },
+        "priority_pages": {
+          "type": "array",
+          "description": "Type: array of URI strings. Required: no. Cardinality: 0..n. Allowed values: absolute URLs from the launch form. Absence or empty means: module 6 derives pages from organic keywords or site structure.",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "anchor_wishes": {
+          "type": "array",
+          "description": "Type: array of strings. Required: no. Cardinality: 0..n. Allowed values: free phrases from the launch form. Absence or empty means: anchors come from the Ahrefs dump.",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "backlink_sample_limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100,
+          "description": "Explicit per-run classification backlink row depth, limited to 1..100 by resolved decision policy. The returned unique-donor count may be lower; this sample never represents the full-population G. Absence resolves to the approved MVP default 100."
+        },
+        "top_pages_limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 25,
+          "description": "Explicit per-run top-pages row limit used for collection and preflight, limited to 1..25 by resolved decision policy. Absence resolves to the approved MVP default 25."
+        },
+        "organic_keywords_limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 25,
+          "description": "Explicit per-run organic-keywords row limit used for collection and preflight, limited to 1..25 by resolved decision policy. Absence resolves to the approved MVP default 25."
+        }
+      }
+    },
+    "candidate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "domain"
+      ],
+      "properties": {
+        "domain": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Type: string. Required: yes. Cardinality: exactly one. Allowed values: a host. Absence means: the candidate is invalid."
+        },
+        "keywords_common": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "Type: integer or null. Required: no. Cardinality: 0..1. Allowed values: >= 0 common organic keywords. Absence or null means: the organic-competitors row did not include this field."
+        },
+        "domain_rating": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 100,
+          "description": "Type: number or null. Required: no. Cardinality: 0..1. Allowed values: [0, 100]. Absence or null means: not returned."
+        },
+        "traffic": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "Type: number or null. Required: no. Cardinality: 0..1. Allowed values: >= 0. Absence or null means: not returned."
+        }
+      }
+    },
+    "optional_number": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "available",
+        "value"
+      ],
+      "properties": {
+        "available": {
+          "type": "boolean",
+          "description": "Type: boolean. Required: yes. Cardinality: exactly one. Allowed values: true or false. Absence means: the metric object is invalid."
+        },
+        "value": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Type: number or null. Required: yes. Cardinality: exactly one. Allowed values: a finite number when available is true; null when available is false. Absence of the property is invalid."
+        },
+        "absence_reason": {
+          "type": "string",
+          "description": "Type: string. Required: no. Cardinality: 0..1. Allowed values: a diagnostic code or short reason. Absence when available is false means: no reason recorded."
+        }
+      }
+    },
+    "exact_population_number": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "available",
+        "value",
+        "basis",
+        "source"
+      ],
+      "properties": {
+        "available": {
+          "type": "boolean",
+          "const": true
+        },
+        "value": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "basis": {
+          "type": "string",
+          "const": "exact_population"
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "source_metrics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "backlinks",
+        "referring_domains",
+        "url_rating",
+        "domain_rating",
+        "organic_traffic",
+        "organic_keywords_count"
+      ],
+      "description": "Source numbers that feed the thirteen analysis metrics. Sample-derived non-spam rows and dynamics are not stored here. An explicitly sourced exact-population non-spam count may be carried with mandatory provenance.",
+      "properties": {
+        "backlinks": {
+          "$ref": "#/$defs/optional_number",
+          "description": "Type: OptionalNumber. Required: yes. Cardinality: exactly one. Allowed values: live backlink count (Ahrefs backlinks-stats.live). Absence of the property is invalid. available=false means the endpoint omitted the field."
+        },
+        "backlinks_year_ago": {
+          "$ref": "#/$defs/optional_number",
+          "description": "Type: OptionalNumber. Required: no. Cardinality: 0..1. Allowed values: live backlink count one year ago. Absence means: year-ago stats were not collected."
+        },
+        "referring_domains": {
+          "$ref": "#/$defs/optional_number",
+          "description": "Type: OptionalNumber. Required: yes. Cardinality: exactly one. Allowed values: live referring-domain count (backlinks-stats.live_refdomains). Absence of the property is invalid."
+        },
+        "referring_domains_year_ago": {
+          "$ref": "#/$defs/optional_number",
+          "description": "Type: OptionalNumber. Required: no. Cardinality: 0..1. Allowed values: live referring-domain count one year ago. Absence means: year-ago stats were not collected."
+        },
+        "referring_domains_non_spam": {
+          "$ref": "#/$defs/exact_population_number",
+          "description": "Exact full-population non-spam referring-domain count. A sampled count is forbidden here. Absence means the population basis is unavailable."
+        },
+        "referring_domains_non_spam_year_ago": {
+          "$ref": "#/$defs/exact_population_number",
+          "description": "Exact historical full-population non-spam referring-domain count. Absence means exact historical population data is unavailable."
+        },
+        "url_rating": {
+          "$ref": "#/$defs/optional_number",
+          "description": "Type: OptionalNumber. Required: yes. Cardinality: exactly one. Allowed values: homepage URL Rating, 0-100. Absence of the property is invalid. Which URL is measured is policy."
+        },
+        "url_rating_url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Type: string or null. Required: no. Cardinality: 0..1. Allowed values: the URL url_rating was read from. Absence or null means: not persisted."
+        },
+        "domain_rating": {
+          "$ref": "#/$defs/optional_number",
+          "description": "Type: OptionalNumber. Required: yes. Cardinality: exactly one. Allowed values: Domain Rating, 0-100. Absence of the property is invalid."
+        },
+        "organic_traffic": {
+          "$ref": "#/$defs/optional_number",
+          "description": "Type: OptionalNumber. Required: yes. Cardinality: exactly one. Allowed values: Ahrefs org_traffic. Absence of the property is invalid."
+        },
+        "organic_keywords_count": {
+          "$ref": "#/$defs/optional_number",
+          "description": "Type: OptionalNumber. Required: yes. Cardinality: exactly one. Allowed values: Ahrefs org_keywords. Absence of the property is invalid."
+        },
+        "dofollow_sample": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "available"
+          ],
+          "description": "Type: object. Required: no. Cardinality: 0..1. Allowed values: counts from the all-backlinks sample used for metric 8. Absence means: the sample was not collected.",
+          "properties": {
+            "available": {
+              "type": "boolean",
+              "description": "Type: boolean. Required: yes. Cardinality: exactly one. Allowed values: true or false. Absence means: the sample object is invalid."
+            },
+            "dofollow_count": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0,
+              "description": "Type: integer or null. Required: no. Cardinality: 0..1. Allowed values: >= 0. Absence or null means: not available."
+            },
+            "nofollow_count": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0,
+              "description": "Type: integer or null. Required: no. Cardinality: 0..1. Allowed values: >= 0. Absence or null means: not available."
+            },
+            "sample_size": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0,
+              "description": "Type: integer or null. Required: no. Cardinality: 0..1. Allowed values: >= 0. Absence or null means: not available."
+            }
+          }
+        }
+      }
+    },
+    "domain_age": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "available"
+      ],
+      "description": "Type: object. Required: yes on each subject. Cardinality: exactly one. Allowed values: RDAP registration, with Wayback as a recorded fallback. Absence of the object is invalid. available=false is the MISSING_DOMAIN_AGE state; do not store 0 years.",
+      "properties": {
+        "available": {
+          "type": "boolean",
+          "description": "Type: boolean. Required: yes. Cardinality: exactly one. Allowed values: true or false. Absence means: the object is invalid."
+        },
+        "registration_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date",
+          "description": "Type: string (date) or null. Required: no. Cardinality: 0..1. Allowed values: ISO 8601 date. Must be null when available is false. Absence or null means: no date."
+        },
+        "age_years": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "Type: number or null. Required: no. Cardinality: 0..1. Allowed values: >= 0. Must be null when available is false. Internal calculations preserve exact fractional years while display rounds upward to 0.1 year under resolved decision policy."
+        },
+        "source": {
+          "type": "string",
+          "enum": [
+            "rdap",
+            "wayback",
+            "unknown"
+          ],
+          "description": "Type: string enum. Required: no. Cardinality: 0..1. Allowed values: rdap, wayback (fallback), unknown. Absence means: source was not persisted."
+        }
+      }
+    },
+    "indexed_pages": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "available"
+      ],
+      "description": "Type: object. Required: yes on each subject. Cardinality: exactly one. Allowed values: the indexed-page estimate used by K_ассортимент. Absence of the object is invalid. available=false is the MISSING_INDEXED_PAGES state.",
+      "properties": {
+        "available": {
+          "type": "boolean",
+          "description": "Type: boolean. Required: yes. Cardinality: exactly one. Allowed values: true or false. Absence means: the object is invalid."
+        },
+        "count": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "Type: integer or null. Required: no. Cardinality: 0..1. Allowed values: >= 0. Must be null when available is false. Google CSE totalResults is an estimate; store the value captured at generation time."
+        },
+        "source": {
+          "type": "string",
+          "enum": [
+            "google_cse",
+            "serper",
+            "unknown"
+          ],
+          "description": "Type: string enum. Required: no. Cardinality: 0..1. Allowed values: google_cse (current normative temporary source, closes 2027-01-01), serper (structurally retained for backward compatibility, not a current provider decision), unknown. Replacement source policy remains open. Absence means: source was not persisted."
+        },
+        "captured_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time",
+          "description": "Type: string (date-time) or null. Required: no. Cardinality: 0..1. Allowed values: when this count was read. Absence or null means: not persisted."
+        }
+      }
+    },
+    "ahrefs_link_type": {
+      "type": "string",
+      "enum": [
+        "redirect",
+        "frame",
+        "text",
+        "form",
+        "canonical",
+        "alternate",
+        "rss",
+        "image"
+      ],
+      "description": "Type: string enum. Allowed values: Ahrefs API v3 all-backlinks.link_type (docs.ahrefs.com, retrieved 17.08.2026)."
+    },
+    "donor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "url_from",
+        "root_name_source"
+      ],
+      "description": "One live backlink row (or 1_per_domain representative) with the ten classification fields of specification / appendix B. Other Ahrefs columns are out of this contract.",
+      "properties": {
+        "url_from": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Type: string (URL). Required: yes. Cardinality: exactly one. Allowed values: the referring page URL (Ahrefs url_from). Absence means: the donor row is invalid."
+        },
+        "root_name_source": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Type: string. Required: yes. Cardinality: exactly one. Allowed values: the referring root domain, no subdomain (Ahrefs root_name_source). Absence means: the donor row is invalid."
+        },
+        "is_content": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "Type: boolean or null. Required: no. Cardinality: 0..1. Allowed values: true if the link sits in the main content, false otherwise. Absence or null means: Ahrefs did not return the field (API_PARTIAL_DATA on this row)."
+        },
+        "link_type": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ahrefs_link_type"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Type: string enum or null. Required: no. Cardinality: 0..1. Allowed values: redirect, frame, text, form, canonical, alternate, rss, image. Absence or null means: Ahrefs did not return the field."
+        },
+        "is_dofollow": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "Type: boolean or null. Required: no. Cardinality: 0..1. Allowed values: true if the link has no nofollow, false otherwise. Absence or null means: Ahrefs did not return the field."
+        },
+        "page_type_source": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Type: string or null. Required: no. Cardinality: 0..1. Allowed values: Ahrefs AI page-type paths, comma-separated, slash-prefixed (example: /Article/How_to). No closed vocabulary is published. Absence or null means: no prediction."
+        },
+        "page_category_source": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Type: string or null. Required: no. Cardinality: 0..1. Allowed values: Ahrefs AI category paths, comma-separated, slash-prefixed. No closed vocabulary is published. Absence or null means: no prediction."
+        },
+        "powered_by": {
+          "type": "array",
+          "description": "Type: array of strings. Required: no. Cardinality: 0..1 array of 0..n. Allowed values: web technologies detected on the referring page (Ahrefs powered_by is an array). Absence means: not requested or not returned. An empty array means: Ahrefs returned no technologies.",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "is_spam": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "Type: boolean or null. Required: no. Cardinality: 0..1. Allowed values: true if Ahrefs marked the donor as spam. Absence or null means: the field was not returned; module 3 then cannot compute non-spam metrics for this row."
+        },
+        "domain_rating_source": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 100,
+          "description": "Type: number or null. Required: no. Cardinality: 0..1. Allowed values: referring-domain DR, [0, 100]. Absence or null means: not returned."
+        }
+      }
+    },
+    "organic_keyword": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "keyword"
+      ],
+      "description": "One organic-keywords row. Section 3.2 names the list, not the row; fields follow the collector select list plus the Ahrefs types. See specification",
+      "properties": {
+        "keyword": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Type: string or null. Required: yes (property present). Cardinality: exactly one. Allowed values: the query; Ahrefs types this as string or null. A null keyword is a dropped row for module 6. Absence of the property is invalid."
+        },
+        "best_position": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "description": "Type: integer or null. Required: no. Cardinality: 0..1. Allowed values: 1, 2, 3, ... Null means: the vendor returned null. Absence means: the vendor row omitted this selected field (since 2026-09-23 counted in an API_PARTIAL_DATA note whose count text an earlier detail may mask, while the client stays listed in its subjects; older raw may have dropped a null)."
+        },
+        "best_position_url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Type: string (URL) or null. Required: no. Cardinality: 0..1. Allowed values: the ranking URL. Null means: the vendor returned null. Absence means: the vendor row omitted this selected field (since 2026-09-23 counted in an API_PARTIAL_DATA note whose count text an earlier detail may mask, while the client stays listed in its subjects; older raw may have dropped a null)."
+        },
+        "volume": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "Type: integer or null. Required: no. Cardinality: 0..1. Allowed values: >= 0 monthly searches. Null means: the vendor returned null. Absence means: the vendor row omitted this selected field (since 2026-09-23 counted in an API_PARTIAL_DATA note whose count text an earlier detail may mask, while the client stays listed in its subjects; older raw may have dropped a null)."
+        },
+        "sum_traffic": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "Type: integer or null. Required: no. Cardinality: 0..1. Allowed values: >= 0 estimated organic visits from this keyword. Null means: the vendor returned null. Absence means: the vendor row omitted this selected field (since 2026-09-23 counted in an API_PARTIAL_DATA note whose count text an earlier detail may mask, while the client stays listed in its subjects; older raw may have dropped a null)."
+        },
+        "is_branded": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "Type: boolean or null. Required: no. Cardinality: 0..1. Allowed values: true or false. Null means: the vendor returned null. Absence means: the vendor row omitted this selected field (since 2026-09-23 counted in an API_PARTIAL_DATA note whose count text an earlier detail may mask, while the client stays listed in its subjects; older raw may have dropped a null)."
+        },
+        "is_commercial": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "Type: boolean or null. Required: no. Cardinality: 0..1. Allowed values: Ahrefs commercial intent. Absence or null means: not requested. Keyword-level intent is not page-level commerciality."
+        },
+        "is_informational": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "Type: boolean or null. Required: no. Cardinality: 0..1. Allowed values: Ahrefs informational intent. Absence or null means: not requested."
+        },
+        "keyword_country": {
+          "type": "string",
+          "description": "Type: string. Required: no. Cardinality: 0..1. Allowed values: ISO country of the keyword. Absence means: the request country applies."
+        },
+        "language": {
+          "type": "string",
+          "description": "Type: string. Required: no. Cardinality: 0..1. Allowed values: SERP language. Absence means: not requested. Needed if the pipeline is ever keyed by language."
+        }
+      }
+    },
+    "top_page": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "url"
+      ],
+      "description": "One top-pages row. specification names url and ur as the fields the collector uses.",
+      "properties": {
+        "url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Type: string (URL) or null. Required: yes (property present). Cardinality: exactly one. Allowed values: the ranking page URL. Absence of the property is invalid."
+        },
+        "url_rating": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 100,
+          "description": "Type: number or null. Required: no. Cardinality: 0..1. Allowed values: UR [0, 100] (Ahrefs field ur). Absence or null means: not returned."
+        },
+        "sum_traffic": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "Type: integer or null. Required: no. Cardinality: 0..1. Allowed values: >= 0 page organic traffic. Absence or null means: not requested (the collector currently selects url,ur only)."
+        },
+        "keywords": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "Type: integer or null. Required: no. Cardinality: 0..1. Allowed values: >= 0 keywords on the page. Absence or null means: not requested."
+        }
+      }
+    },
+    "anchor_row": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "anchor"
+      ],
+      "description": "One anchors row for the client. Section 3.2 names the list, not the row; fields follow Ahrefs API v3 /anchors. See specification",
+      "properties": {
+        "anchor": {
+          "type": "string",
+          "description": "Type: string. Required: yes. Cardinality: exactly one. Allowed values: the clickable text, including empty string for some unanchored cases. Absence means: the row is invalid."
+        },
+        "links_to_target": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "Type: integer or null. Required: no. Cardinality: 0..1. Allowed values: >= 0 backlinks with this anchor. Absence or null means: not returned."
+        },
+        "refdomains": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "Type: integer or null. Required: no. Cardinality: 0..1. Allowed values: >= 0 referring domains with this anchor. Absence or null means: not returned."
+        },
+        "dofollow_links": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "Type: integer or null. Required: no. Cardinality: 0..1. Allowed values: >= 0. Absence or null means: not returned."
+        },
+        "first_seen": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time",
+          "description": "Type: string (date-time) or null. Required: no. Cardinality: 0..1. Allowed values: first seen of this anchor. Absence or null means: not returned."
+        },
+        "is_spam": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "Type: boolean or null. Required: no. Cardinality: 0..1. Allowed values: Ahrefs spam flag on this anchor group. Absence or null means: not returned."
+        }
+      }
+    },
+    "site_structure": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "available",
+        "source"
+      ],
+      "description": "Type: object. Required: no on the client; ignored on competitors. Cardinality: 0..1. Allowed values: the page list used when Ahrefs has no organic visibility. Absence on a client that has organic keywords means: structure was not collected because it was not needed. Absence on a client with zero keywords means: module 6 has no page source.",
+      "properties": {
+        "available": {
+          "type": "boolean",
+          "description": "Type: boolean. Required: yes. Cardinality: exactly one. Allowed values: true if pages is non-empty, false otherwise. Absence means: the object is invalid."
+        },
+        "source": {
+          "type": "string",
+          "enum": [
+            "sitemap",
+            "menu_crawl",
+            "none"
+          ],
+          "description": "Type: string enum. Required: yes. Cardinality: exactly one. Allowed values: sitemap, menu_crawl, none. Absence means: the object is invalid. This enum is the specification proposal, not an agency closed list."
+        },
+        "pages": {
+          "type": "array",
+          "description": "Type: array of StructurePage. Required: no. Cardinality: 0..n. Allowed values: discovered client URLs. Absence or empty is required when source is none.",
+          "items": {
+            "$ref": "#/$defs/structure_page"
+          }
+        }
+      }
+    },
+    "structure_page": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "url"
+      ],
+      "properties": {
+        "url": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Type: string (absolute URL). Required: yes. Cardinality: exactly one. Allowed values: a page on the client host. Absence means: the page is invalid."
+        },
+        "path": {
+          "type": "string",
+          "description": "Type: string. Required: no. Cardinality: 0..1. Allowed values: the URL path. Absence means: parse from url."
+        },
+        "depth": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Type: integer. Required: no. Cardinality: 0..1. Allowed values: >= 0, 0 = homepage. Absence means: depth was not recorded."
+        }
+      }
+    },
+    "subject_profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "domain",
+        "metrics",
+        "domain_age",
+        "indexed_pages",
+        "donors",
+        "top_pages"
+      ],
+      "properties": {
+        "domain": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Type: string (host, no scheme). Required: yes. Cardinality: exactly one. Allowed values: the domain metrics were pulled for. Absence means: the profile is invalid."
+        },
+        "input_host": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Type: string. Required: no. Cardinality: 0..1. Allowed values: the original launch-form string, which may include a section path. Absence means: input_host equals domain."
+        },
+        "selection": {
+          "type": "string",
+          "enum": [
+            "client_list",
+            "auto_visibility",
+            "other_geo",
+            "operator"
+          ],
+          "description": "Type: string enum. Required: no. Cardinality: 0..1. Allowed values: how this competitor entered the set. Absence on the client is expected. Absence on a competitor means: not persisted."
+        },
+        "metrics": {
+          "$ref": "#/$defs/source_metrics"
+        },
+        "domain_age": {
+          "$ref": "#/$defs/domain_age"
+        },
+        "indexed_pages": {
+          "$ref": "#/$defs/indexed_pages"
+        },
+        "donors": {
+          "type": "array",
+          "description": "Type: array of Donor. Required: yes. Cardinality: 0..n. Allowed values: live donor rows with the ten 3.2 fields. An empty array is valid (new site, or zero referring domains). Absence of the property is invalid. Sampling protocol and depth are not in this contract.",
+          "items": {
+            "$ref": "#/$defs/donor"
+          }
+        },
+        "top_pages": {
+          "type": "array",
+          "description": "Type: array of TopPage. Required: yes. Cardinality: 0..n. Allowed values: Ahrefs top-pages rows (url, ur). An empty array is valid. Absence of the property is invalid.",
+          "items": {
+            "$ref": "#/$defs/top_page"
+          }
+        },
+        "organic_keywords": {
+          "type": "array",
+          "maxItems": 250,
+          "description": "Type: array of OrganicKeyword. Required: no. Cardinality: 0..1 array of 0..250. Allowed values: client organic keywords. Must be absent on competitors. With the Ahrefs source since 2026-09-23 an empty array means: the vendor returned an explicit empty keywords array, i.e. no visibility, and a body without that array or with an invalid row stops the collection instead. An Ahrefs raw.json collected before that was read permissively, so its empty array does not prove this, and the manual source always writes an empty array without any response behind it. Absence on the client means: the dump was not collected or the call returned no data. In both cases site_structure feeds module 6.",
+          "items": {
+            "$ref": "#/$defs/organic_keyword"
+          }
+        },
+        "anchors": {
+          "type": "array",
+          "description": "Type: array of AnchorRow. Required: no. Cardinality: 0..1 array of 0..n. Allowed values: client anchor list. Must be absent on competitors. Absence on the client means: the list was not collected.",
+          "items": {
+            "$ref": "#/$defs/anchor_row"
+          }
+        },
+        "site_structure": {
+          "$ref": "#/$defs/site_structure"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,59 @@
+# Five-tier agency profile demonstrating fixed budgets, interpolation, and benchmark multipliers (TOML).
+id = "five_tier_agency"
+name = "Five-tier agency suite (USD)"
+
+[volume_policy]
+retention_rate_k = 0.65
+nature_cap_rate = 0.25
+default_horizon_months = 12
+heavy_vertical_horizon_months = 18
+heavy_verticals = ["high_competition"]
+
+[volume_policy.type_caps]
+submits = 200
+
+[pricing]
+currency = "USD"
+currency_symbol = "$"
+min_budget = 500
+homepage_uses_outreach = true
+
+[pricing.unit_prices]
+crowd = 10
+submits = 2.5
+regional_directory = 15
+
+[pricing.outreach_by_vertical]
+standard = 150
+competitive = 250
+high_competition = 300
+default = 150
+
+[[tiers]]
+id = "pilot"
+label = "Pilot"
+role = "anchor"
+fixed_budget = 750
+
+[[tiers]]
+id = "starter"
+label = "Starter"
+role = "interpolated"
+interpolation_position = 0.25
+
+[[tiers]]
+id = "growth"
+label = "Growth"
+role = "interpolated"
+interpolation_position = 0.60
+
+[[tiers]]
+id = "scale"
+label = "Scale"
+role = "benchmark"
+
+[[tiers]]
+id = "aggressive"
+label = "Aggressive"
+role = "interpolated"
+budget_multiplier = 1.25

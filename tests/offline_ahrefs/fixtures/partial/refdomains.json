@@ -1,0 +1,8 @@
+{
+  "refdomains": [
+    {
+      "domain": "donor-1.example",
+      "is_spam": false
+    }
+  ]
+}

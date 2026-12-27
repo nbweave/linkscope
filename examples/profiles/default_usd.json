@@ -1,0 +1,68 @@
+{
+  "id": "default_usd",
+  "name": "Default 4-Tier USD Benchmark",
+  "tiers": [
+    {
+      "id": "starter",
+      "label": "Starter",
+      "role": "anchor",
+      "interpolation_position": 0
+    },
+    {
+      "id": "standard",
+      "label": "Standard",
+      "role": "interpolated",
+      "interpolation_position": 0.3333333333
+    },
+    {
+      "id": "growth",
+      "label": "Growth",
+      "role": "interpolated",
+      "interpolation_position": 0.6666666667
+    },
+    {
+      "id": "scale",
+      "label": "Scale",
+      "role": "benchmark",
+      "interpolation_position": 1
+    }
+  ],
+  "pricing": {
+    "currency": "USD",
+    "currency_symbol": "$",
+    "min_budget": 500,
+    "unit_prices": {
+      "crowd": 10,
+      "submits": 5,
+      "regional_directory": 10,
+      "articles": 250,
+      "homepage": 250
+    },
+    "outreach_by_vertical": {
+      "standard": 250,
+      "competitive": 300,
+      "high_competition": 350
+    },
+    "homepage_uses_outreach": true
+  },
+  "volume_policy": {
+    "retention_rate_k": 0.625,
+    "nature_cap_rate": 0.15,
+    "default_horizon_months": 12,
+    "heavy_vertical_horizon_months": 18,
+    "heavy_verticals": ["high_competition"],
+    "type_caps": {
+      "submits": 200
+    },
+    "fallback_shares": {
+      "crowd": 0.25,
+      "articles": 0.5,
+      "submits": 0.15,
+      "regional_directory": 0.08,
+      "homepage": 0.02,
+      "pbn": 0
+    }
+  },
+  "anchor_tier_id": "starter",
+  "benchmark_tier_id": "scale"
+}

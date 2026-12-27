@@ -1,0 +1,177 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://linkscope.example/schemas/tier-profile.schema.json",
+  "title": "Tier Profile",
+  "description": "Configuration schema for a custom 1..8 tier profile with unit pricing, currency, markets, and volume policy.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "tiers"],
+  "anyOf": [
+    {"required": ["pricing"]},
+    {"required": ["markets"]}
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_-]{0,31}$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "tiers": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 8,
+      "items": {
+        "$ref": "#/$defs/tier_spec"
+      }
+    },
+    "pricing": {
+      "$ref": "#/$defs/pricing_table"
+    },
+    "markets": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "$ref": "#/$defs/pricing_table"
+      }
+    },
+    "market_aliases": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "volume_policy": {
+      "$ref": "#/$defs/volume_policy"
+    },
+    "anchor_tier_id": {
+      "type": ["string", "null"],
+      "pattern": "^[a-z][a-z0-9_-]{0,31}$"
+    },
+    "benchmark_tier_id": {
+      "type": ["string", "null"],
+      "pattern": "^[a-z][a-z0-9_-]{0,31}$"
+    }
+  },
+  "$defs": {
+    "tier_spec": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "label"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_-]{0,31}$"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "role": {
+          "type": "string",
+          "enum": ["anchor", "interpolated", "benchmark", "fixed", "multiplier"],
+          "default": "interpolated"
+        },
+        "interpolation_position": {
+          "type": ["number", "null"],
+          "minimum": 0,
+          "maximum": 1
+        },
+        "fixed_budget": {
+          "type": ["number", "null"],
+          "exclusiveMinimum": 0
+        },
+        "budget_multiplier": {
+          "type": ["number", "null"],
+          "exclusiveMinimum": 0
+        }
+      }
+    },
+    "pricing_table": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["currency", "min_budget", "unit_prices"],
+      "properties": {
+        "currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        },
+        "currency_symbol": {
+          "type": ["string", "null"],
+          "minLength": 1
+        },
+        "min_budget": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "unit_prices": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": ["number", "null"],
+            "exclusiveMinimum": 0
+          }
+        },
+        "outreach_by_vertical": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          }
+        },
+        "homepage_uses_outreach": {
+          "type": "boolean",
+          "default": true
+        }
+      }
+    },
+    "volume_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "retention_rate_k": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1
+        },
+        "nature_cap_rate": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "default_horizon_months": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "heavy_vertical_horizon_months": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "heavy_verticals": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "type_caps": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "fallback_shares": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "number",
+            "minimum": 0
+          }
+        }
+      }
+    }
+  }
+}

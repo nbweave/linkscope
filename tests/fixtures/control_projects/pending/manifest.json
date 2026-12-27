@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0.0",
+  "authority": "engineer_proposed_acknowledged",
+  "purpose": "Schema-valid pending control project with no acceptance authority",
+  "cases": [
+    {
+      "project_id": "pending-control-01",
+      "client_domain": "client.example",
+      "mode": "client",
+      "competitors_used": [
+        "rival-a.example",
+        "rival-b.example",
+        "rival-c.example"
+      ],
+      "inputs": {
+        "path": "raw.json",
+        "sha256": "e744aecbbb7f4811790d1cd8e9af0e72d725c04592813138ae97532f6b32c8de"
+      },
+      "oracle": {
+        "path": "oracle.json",
+        "sha256": "8717c63a0e4ad6cbff3d6061253661c42f8cd820d5fc2ba3c091375deaa5bd9e",
+        "approval": {
+          "status": "pending",
+          "source": null,
+          "actor": null,
+          "at": null
+        }
+      },
+      "export_date": "2026-09-01T00:00:00Z",
+      "methodology_version": "pending"
+    }
+  ]
+}

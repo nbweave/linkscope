@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://linkscope.example/schemas/vendor-classification-response.schema.json",
+  "title": "Bound vendor-classification v2 response with explicit local-only v1 compatibility",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["contract", "invocation_id", "raw_sha256", "context_sha256", "baseline_sha256", "packet_sha256", "prompt_sha256", "schema_sha256", "results"],
+  "properties": {
+    "contract": {
+      "type": "object", "additionalProperties": false, "required": ["id", "version"],
+      "properties": {"id": {"const": "vendor-classification"}, "version": {"type": "integer", "enum": [1, 2]}}
+    },
+    "invocation_id": {"type": "string", "pattern": "^[0-9a-f]{32}$"},
+    "raw_sha256": {"$ref": "#/$defs/hash"},
+    "context_sha256": {"$ref": "#/$defs/hash"},
+    "baseline_sha256": {"$ref": "#/$defs/hash"},
+    "packet_sha256": {"$ref": "#/$defs/hash"},
+    "prompt_sha256": {"$ref": "#/$defs/hash"},
+    "schema_sha256": {"$ref": "#/$defs/hash"},
+    "results": {
+      "type": "array", "maxItems": 700,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["donor_id", "category", "confidence", "reason", "evidence_refs"],
+        "properties": {
+          "donor_id": {"type": "string", "minLength": 1},
+          "category": {"enum": ["crowd", "articles", "submits", "pbn", "web3", "regional_directory", "other"]},
+          "confidence": {"enum": ["high", "medium", "low"]},
+          "reason": {"type": "string", "minLength": 1, "maxLength": 1000},
+          "network_refs": {
+            "type": "array", "maxItems": 3, "uniqueItems": true,
+            "items": {
+              "type": "object", "additionalProperties": false,
+              "required": ["family_id", "summary_sha256"],
+              "properties": {
+                "family_id": {"type": "string", "pattern": "^f:[0-9a-f]{64}$"},
+                "summary_sha256": {"$ref": "#/$defs/hash"}
+              }
+            }
+          },
+          "evidence_refs": {
+            "type": "array", "maxItems": 8,
+            "items": {
+              "type": "object", "additionalProperties": false, "required": ["row_id", "field"],
+              "oneOf": [{"required": ["quote"]}, {"required": ["value"]}],
+              "properties": {
+                "row_id": {"type": "string", "minLength": 1},
+                "field": {"enum": ["url_from", "root_name_source", "is_content", "link_type", "is_dofollow", "page_type_source", "page_category_source", "powered_by", "is_spam", "domain_rating_source", "url_to", "snippet_left", "snippet_right"]},
+                "quote": {"type": "string", "minLength": 1, "maxLength": 200},
+                "value": {"type": ["string", "number", "boolean", "array", "null"]}
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"contract": {"properties": {"version": {"const": 2}}}}},
+      "then": {"properties": {"results": {"items": {"required": ["network_refs"]}}}},
+      "else": {"properties": {"results": {"items": {"not": {"required": ["network_refs"]}}}}}
+    }
+  ],
+  "$defs": {"hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"}}
+}

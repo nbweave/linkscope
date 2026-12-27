@@ -1,0 +1,8 @@
+{
+  "backlinks": [
+    {
+      "url_from": "https://old-donor.example/gone",
+      "url_to": "https://client.example/retired"
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "keywords": [
+    {
+      "keyword": "client example",
+      "best_position": 1,
+      "best_position_url": "https://client.example/",
+      "volume": 1600,
+      "sum_traffic": 720,
+      "is_branded": true,
+      "keyword_country": "US",
+      "best_position_kind": "organic",
+      "best_position_set": "top_3"
+    },
+    {
+      "keyword": "buy widgets online",
+      "best_position": 7,
+      "best_position_url": "https://client.example/widgets",
+      "volume": 2400,
+      "sum_traffic": 180,
+      "is_branded": false,
+      "keyword_country": "US",
+      "best_position_kind": "organic",
+      "best_position_set": "top_4_10"
+    },
+    {
+      "keyword": "widget pricing",
+      "best_position": 12,
+      "best_position_url": "https://client.example/pricing",
+      "volume": 880,
+      "sum_traffic": 40,
+      "is_branded": false,
+      "keyword_country": "US",
+      "best_position_kind": "organic",
+      "best_position_set": "top_11_50"
+    },
+    {
+      "keyword": "industrial widgets",
+      "best_position": 4,
+      "best_position_url": "https://client.example/widgets",
+      "volume": 510,
+      "sum_traffic": 95,
+      "is_branded": false,
+      "keyword_country": "US",
+      "best_position_kind": "organic",
+      "best_position_set": "top_4_10"
+    },
+    {
+      "keyword": "how to choose widgets",
+      "best_position": 18,
+      "best_position_url": "https://client.example/guide",
+      "volume": 320,
+      "sum_traffic": 12,
+      "is_branded": false,
+      "keyword_country": "US",
+      "best_position_kind": "organic",
+      "best_position_set": "top_11_50"
+    }
+  ]
+}

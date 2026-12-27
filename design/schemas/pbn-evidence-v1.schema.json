@@ -1,0 +1,729 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://linkscope.example/schemas/pbn-evidence-v1.schema.json",
+  "title": "Optional offline PBN evidence v1",
+  "type": "object",
+  "additionalProperties": false,
+  "description": "A separate deterministic sidecar, not raw donor fields or a paid collection profile. Runtime verifies complete input digest, run, row index/digest, live membership, time windows and subject-scoped peer identities. No ownership or category is inferred from an identity token without a reviewed qualifying scope.",
+  "required": [
+    "contract",
+    "profile",
+    "run_id",
+    "source_sha256",
+    "captured_at",
+    "history",
+    "cost",
+    "observations"
+  ],
+  "properties": {
+    "contract": {
+      "const": {
+        "id": "pbn-evidence",
+        "version": 1
+      }
+    },
+    "profile": {
+      "const": {
+        "id": "offline-pbn-v1",
+        "feature_order": [
+          "traffic_domain",
+          "positions",
+          "ip_identity",
+          "whois_identity",
+          "analytics_identity",
+          "cms_identity",
+          "thin_templated_content",
+          "no_social_no_brand_search",
+          "cross_linking"
+        ],
+        "sha256": "fa3475de259b7cc4958aa4bcb38386010621241eb88591e871176a808752e783"
+      }
+    },
+    "run_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+    },
+    "source_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "captured_at": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:Z|[+-]\\d{2}:\\d{2})$"
+    },
+    "history": {
+      "const": "live"
+    },
+    "cost": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "additional_calls",
+        "additional_units"
+      ],
+      "properties": {
+        "additional_calls": {
+          "type": "integer",
+          "const": 0
+        },
+        "additional_units": {
+          "type": "integer",
+          "const": 0
+        }
+      }
+    },
+    "observations": {
+      "type": "array",
+      "maxItems": 10000,
+      "items": {
+        "$ref": "#/$defs/observation"
+      }
+    }
+  },
+  "$defs": {
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "method",
+        "artifact_sha256",
+        "capture_id",
+        "observed_at",
+        "valid_until",
+        "complete"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "retained_vendor",
+            "retained_dns",
+            "retained_rdap",
+            "retained_dom",
+            "reviewed_offline"
+          ]
+        },
+        "method": {
+          "enum": [
+            "domain_traffic_metric",
+            "page_organic_positions",
+            "address_scope_review",
+            "registrant_review",
+            "tracking_account_review",
+            "cms_configuration_compare",
+            "content_compare",
+            "social_and_brand_review",
+            "outlink_graph_review"
+          ]
+        },
+        "artifact_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "capture_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        "observed_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:Z|[+-]\\d{2}:\\d{2})$"
+        },
+        "valid_until": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:Z|[+-]\\d{2}:\\d{2})$"
+        },
+        "complete": {
+          "type": "boolean"
+        }
+      },
+      "description": "Reviewed producer attribution. Runtime also requires observed_at < valid_until <= observed_at + 7 days. Artifact hashes identify retained evidence; they do not attest its truth."
+    },
+    "identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sha256",
+        "scope"
+      ],
+      "properties": {
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "scope": {
+          "enum": [
+            "dedicated",
+            "registrant",
+            "owner_account",
+            "specific_configuration",
+            "shared_service",
+            "privacy_proxy",
+            "generic",
+            "unknown"
+          ]
+        }
+      }
+    },
+    "observation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "subject_domain",
+        "row_index",
+        "row_sha256",
+        "feature",
+        "state",
+        "value",
+        "provenance"
+      ],
+      "properties": {
+        "subject_domain": {
+          "type": "string",
+          "maxLength": 253,
+          "minLength": 1
+        },
+        "row_index": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "row_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "feature": {
+          "enum": [
+            "traffic_domain",
+            "positions",
+            "ip_identity",
+            "whois_identity",
+            "analytics_identity",
+            "cms_identity",
+            "thin_templated_content",
+            "no_social_no_brand_search",
+            "cross_linking"
+          ]
+        },
+        "state": {
+          "enum": [
+            "observed",
+            "missing",
+            "null",
+            "empty",
+            "unavailable",
+            "conflict",
+            "partial"
+          ]
+        },
+        "value": {},
+        "provenance": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/provenance"
+            }
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "const": "observed"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "provenance": {
+                "type": "object"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "feature": {
+                "const": "traffic_domain"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "provenance": {
+                "anyOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "allOf": [
+                      {
+                        "$ref": "#/$defs/provenance"
+                      },
+                      {
+                        "properties": {
+                          "method": {
+                            "const": "domain_traffic_metric"
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "state": {
+                      "const": "observed"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "value": {
+                      "type": "number",
+                      "minimum": 0
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "feature": {
+                "const": "positions"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "provenance": {
+                "anyOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "allOf": [
+                      {
+                        "$ref": "#/$defs/provenance"
+                      },
+                      {
+                        "properties": {
+                          "method": {
+                            "const": "page_organic_positions"
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "state": {
+                      "const": "observed"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "value": {
+                      "type": "integer",
+                      "minimum": 0
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "feature": {
+                "const": "ip_identity"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "provenance": {
+                "anyOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "allOf": [
+                      {
+                        "$ref": "#/$defs/provenance"
+                      },
+                      {
+                        "properties": {
+                          "method": {
+                            "const": "address_scope_review"
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "state": {
+                      "const": "observed"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "value": {
+                      "$ref": "#/$defs/identity"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "feature": {
+                "const": "whois_identity"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "provenance": {
+                "anyOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "allOf": [
+                      {
+                        "$ref": "#/$defs/provenance"
+                      },
+                      {
+                        "properties": {
+                          "method": {
+                            "const": "registrant_review"
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "state": {
+                      "const": "observed"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "value": {
+                      "$ref": "#/$defs/identity"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "feature": {
+                "const": "analytics_identity"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "provenance": {
+                "anyOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "allOf": [
+                      {
+                        "$ref": "#/$defs/provenance"
+                      },
+                      {
+                        "properties": {
+                          "method": {
+                            "const": "tracking_account_review"
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "state": {
+                      "const": "observed"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "value": {
+                      "$ref": "#/$defs/identity"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "feature": {
+                "const": "cms_identity"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "provenance": {
+                "anyOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "allOf": [
+                      {
+                        "$ref": "#/$defs/provenance"
+                      },
+                      {
+                        "properties": {
+                          "method": {
+                            "const": "cms_configuration_compare"
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "state": {
+                      "const": "observed"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "value": {
+                      "$ref": "#/$defs/identity"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "feature": {
+                "const": "thin_templated_content"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "provenance": {
+                "anyOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "allOf": [
+                      {
+                        "$ref": "#/$defs/provenance"
+                      },
+                      {
+                        "properties": {
+                          "method": {
+                            "const": "content_compare"
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "state": {
+                      "const": "observed"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "value": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "feature": {
+                "const": "no_social_no_brand_search"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "provenance": {
+                "anyOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "allOf": [
+                      {
+                        "$ref": "#/$defs/provenance"
+                      },
+                      {
+                        "properties": {
+                          "method": {
+                            "const": "social_and_brand_review"
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "state": {
+                      "const": "observed"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "value": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "feature": {
+                "const": "cross_linking"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "provenance": {
+                "anyOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "allOf": [
+                      {
+                        "$ref": "#/$defs/provenance"
+                      },
+                      {
+                        "properties": {
+                          "method": {
+                            "const": "outlink_graph_review"
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "state": {
+                      "const": "observed"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "value": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

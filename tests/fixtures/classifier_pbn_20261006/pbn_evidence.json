@@ -1,0 +1,139 @@
+{
+  "captured_at": "2026-10-06T18:00:00Z",
+  "contract": {
+    "id": "pbn-evidence",
+    "version": 1
+  },
+  "cost": {
+    "additional_calls": 0,
+    "additional_units": 0
+  },
+  "history": "live",
+  "observations": [
+    {
+      "feature": "traffic_domain",
+      "provenance": {
+        "artifact_sha256": "96ae44efd87cac7144e4cab24e62deb7b9df5886e2d6f4b871a8c2bff3ddf3b7",
+        "capture_id": "synthetic-comparison-20261006",
+        "complete": true,
+        "kind": "reviewed_offline",
+        "method": "domain_traffic_metric",
+        "observed_at": "2026-10-06T18:00:00Z",
+        "valid_until": "2026-10-07T18:00:00Z"
+      },
+      "row_index": 0,
+      "row_sha256": "2aa867df4b9588b676cff216545433e81a48d25d6f04fa3a259aef31de989aff",
+      "state": "observed",
+      "subject_domain": "subject.example",
+      "value": 0
+    },
+    {
+      "feature": "ip_identity",
+      "provenance": {
+        "artifact_sha256": "96ae44efd87cac7144e4cab24e62deb7b9df5886e2d6f4b871a8c2bff3ddf3b7",
+        "capture_id": "synthetic-comparison-20261006",
+        "complete": true,
+        "kind": "reviewed_offline",
+        "method": "address_scope_review",
+        "observed_at": "2026-10-06T18:00:00Z",
+        "valid_until": "2026-10-07T18:00:00Z"
+      },
+      "row_index": 0,
+      "row_sha256": "2aa867df4b9588b676cff216545433e81a48d25d6f04fa3a259aef31de989aff",
+      "state": "observed",
+      "subject_domain": "subject.example",
+      "value": {
+        "scope": "dedicated",
+        "sha256": "fa30a09676145031fa1c71c20e299ffa0402776233fa9e191740b43fd2c41a72"
+      }
+    },
+    {
+      "feature": "thin_templated_content",
+      "provenance": {
+        "artifact_sha256": "96ae44efd87cac7144e4cab24e62deb7b9df5886e2d6f4b871a8c2bff3ddf3b7",
+        "capture_id": "synthetic-comparison-20261006",
+        "complete": true,
+        "kind": "reviewed_offline",
+        "method": "content_compare",
+        "observed_at": "2026-10-06T18:00:00Z",
+        "valid_until": "2026-10-07T18:00:00Z"
+      },
+      "row_index": 0,
+      "row_sha256": "2aa867df4b9588b676cff216545433e81a48d25d6f04fa3a259aef31de989aff",
+      "state": "observed",
+      "subject_domain": "subject.example",
+      "value": true
+    },
+    {
+      "feature": "traffic_domain",
+      "provenance": {
+        "artifact_sha256": "96ae44efd87cac7144e4cab24e62deb7b9df5886e2d6f4b871a8c2bff3ddf3b7",
+        "capture_id": "synthetic-comparison-20261006",
+        "complete": true,
+        "kind": "reviewed_offline",
+        "method": "domain_traffic_metric",
+        "observed_at": "2026-10-06T18:00:00Z",
+        "valid_until": "2026-10-07T18:00:00Z"
+      },
+      "row_index": 1,
+      "row_sha256": "cbe929861b2c48ef844d8c63fb0c6e310c033266651c945580853b2cdcde737d",
+      "state": "observed",
+      "subject_domain": "subject.example",
+      "value": 0
+    },
+    {
+      "feature": "ip_identity",
+      "provenance": {
+        "artifact_sha256": "96ae44efd87cac7144e4cab24e62deb7b9df5886e2d6f4b871a8c2bff3ddf3b7",
+        "capture_id": "synthetic-comparison-20261006",
+        "complete": true,
+        "kind": "reviewed_offline",
+        "method": "address_scope_review",
+        "observed_at": "2026-10-06T18:00:00Z",
+        "valid_until": "2026-10-07T18:00:00Z"
+      },
+      "row_index": 1,
+      "row_sha256": "cbe929861b2c48ef844d8c63fb0c6e310c033266651c945580853b2cdcde737d",
+      "state": "observed",
+      "subject_domain": "subject.example",
+      "value": {
+        "scope": "dedicated",
+        "sha256": "fa30a09676145031fa1c71c20e299ffa0402776233fa9e191740b43fd2c41a72"
+      }
+    },
+    {
+      "feature": "thin_templated_content",
+      "provenance": {
+        "artifact_sha256": "96ae44efd87cac7144e4cab24e62deb7b9df5886e2d6f4b871a8c2bff3ddf3b7",
+        "capture_id": "synthetic-comparison-20261006",
+        "complete": true,
+        "kind": "reviewed_offline",
+        "method": "content_compare",
+        "observed_at": "2026-10-06T18:00:00Z",
+        "valid_until": "2026-10-07T18:00:00Z"
+      },
+      "row_index": 1,
+      "row_sha256": "cbe929861b2c48ef844d8c63fb0c6e310c033266651c945580853b2cdcde737d",
+      "state": "observed",
+      "subject_domain": "subject.example",
+      "value": true
+    }
+  ],
+  "profile": {
+    "feature_order": [
+      "traffic_domain",
+      "positions",
+      "ip_identity",
+      "whois_identity",
+      "analytics_identity",
+      "cms_identity",
+      "thin_templated_content",
+      "no_social_no_brand_search",
+      "cross_linking"
+    ],
+    "id": "offline-pbn-v1",
+    "sha256": "fa3475de259b7cc4958aa4bcb38386010621241eb88591e871176a808752e783"
+  },
+  "run_id": "SYNTHETIC-PBN-AUDIT",
+  "source_sha256": "eee34f2f737bc5a7579ff0ed61abf160398e541baed3971c2b64ab37e2e71dd0"
+}

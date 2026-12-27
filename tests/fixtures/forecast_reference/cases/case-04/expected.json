@@ -1,0 +1,15 @@
+{
+  "case_id": "case-04",
+  "approval": {
+    "status": "pending",
+    "source": null,
+    "approved_by": null,
+    "approved_at": null
+  },
+  "assertions": {
+    "$.status": null,
+    "$.forecast_mode": null,
+    "$.potential_ratio": null,
+    "$.document": null
+  }
+}

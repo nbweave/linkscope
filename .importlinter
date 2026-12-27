@@ -1,0 +1,60 @@
+[importlinter]
+root_package = linkscope
+
+[importlinter:contract:domain-does-not-import-runner]
+name = Domain and internal packages do not import the pipeline runner
+type = forbidden
+source_modules =
+    linkscope.acceptance
+    linkscope.analysis
+    linkscope.budget
+    linkscope.collect
+    linkscope.forecast
+    linkscope.modules
+    linkscope.narrative
+    linkscope.plan
+    linkscope.reporting
+    linkscope.sources
+    linkscope.tariffs
+forbidden_modules =
+    linkscope.pipeline.runner
+
+[importlinter:contract:pipeline-policy-does-not-import-runner]
+name = Pipeline policy and identity modules do not import the pipeline runner
+type = forbidden
+source_modules =
+    linkscope.pipeline.delivery
+    linkscope.pipeline.forecast_delivery
+    linkscope.pipeline.io
+    linkscope.pipeline.manifest
+    linkscope.pipeline.page_delivery
+    linkscope.pipeline.report_binding
+    linkscope.pipeline.tariff_delivery
+forbidden_modules =
+    linkscope.pipeline.runner
+as_packages = false
+
+[importlinter:contract:pipeline-settings-and-identity-do-not-import-disposition]
+name = Pipeline settings and identity do not import the delivery disposition layer
+type = forbidden
+source_modules =
+    linkscope.pipeline.delivery_policy
+    linkscope.pipeline.manifest
+    linkscope.pipeline.settings
+forbidden_modules =
+    linkscope.pipeline.delivery
+as_packages = false
+
+[importlinter:contract:pagereads-is-a-leaf]
+name = The shared page-read package imports no pipeline, collection, module, source, launch, narrative or reporting code
+type = forbidden
+source_modules =
+    linkscope.pagereads
+forbidden_modules =
+    linkscope.pipeline
+    linkscope.collect
+    linkscope.modules
+    linkscope.sources
+    linkscope.launch
+    linkscope.narrative
+    linkscope.reporting

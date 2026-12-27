@@ -1,0 +1,18 @@
+# Decentralized and blockchain publishing platforms (gateways and crypto TLDs are handled in code).
+mirror.xyz
+paragraph.xyz
+paragraph.com
+hive.blog
+steemit.com
+publish0x.com
+t2.world
+lens.xyz
+farcaster.xyz
+warpcast.com
+deso.org
+minds.com
+snapshot.org
+ipfs.io
+cloudflare-ipfs.com
+arweave.net
+arweave.app

@@ -1,0 +1,92 @@
+{
+  "competitors": [
+    {
+      "competitor_domain": "rival-a.example",
+      "competitor_url": null,
+      "domain_rating": 71.4,
+      "group_mode": "domains",
+      "keywords_common": 520,
+      "keywords_competitor": 600,
+      "keywords_target": 420,
+      "share": 0.5532,
+      "traffic": 48000
+    },
+    {
+      "competitor_domain": "rival-b.example",
+      "competitor_url": null,
+      "domain_rating": 64.0,
+      "group_mode": "domains",
+      "keywords_common": 410,
+      "keywords_competitor": 490,
+      "keywords_target": 420,
+      "share": 0.494,
+      "traffic": 31000
+    },
+    {
+      "competitor_domain": "rival-c.example",
+      "competitor_url": null,
+      "domain_rating": 55.2,
+      "group_mode": "domains",
+      "keywords_common": 280,
+      "keywords_competitor": 360,
+      "keywords_target": 420,
+      "share": 0.4,
+      "traffic": 19000
+    },
+    {
+      "competitor_domain": "rival-d.example",
+      "competitor_url": null,
+      "domain_rating": 48.8,
+      "group_mode": "domains",
+      "keywords_common": 190,
+      "keywords_competitor": 270,
+      "keywords_target": 420,
+      "share": 0.3115,
+      "traffic": 12000
+    },
+    {
+      "competitor_domain": "rival-e.example",
+      "competitor_url": null,
+      "domain_rating": 44.1,
+      "group_mode": "domains",
+      "keywords_common": 140,
+      "keywords_competitor": 220,
+      "keywords_target": 420,
+      "share": 0.25,
+      "traffic": 8000
+    },
+    {
+      "competitor_domain": "rival-f.example",
+      "competitor_url": null,
+      "domain_rating": 39.0,
+      "group_mode": "domains",
+      "keywords_common": 95,
+      "keywords_competitor": 175,
+      "keywords_target": 420,
+      "share": 0.1845,
+      "traffic": 4500
+    },
+    {
+      "competitor_domain": "directory-hub.example",
+      "competitor_url": null,
+      "domain_rating": 82.0,
+      "group_mode": "domains",
+      "keywords_common": 800,
+      "keywords_competitor": 880,
+      "keywords_target": 420,
+      "share": 0.6557,
+      "traffic": 220000
+    },
+    {
+      "competitor_domain": "news-portal.example",
+      "competitor_url": null,
+      "domain_rating": 90.1,
+      "group_mode": "domains",
+      "keywords_common": 60,
+      "keywords_competitor": 140,
+      "keywords_target": 420,
+      "share": 0.125,
+      "traffic": 900000
+    }
+  ]
+}

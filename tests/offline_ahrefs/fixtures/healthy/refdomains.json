@@ -1,0 +1,55 @@
+{
+  "refdomains": [
+    {
+      "domain": "donor-1.example",
+      "domain_rating": 54.2,
+      "dofollow_links": 3,
+      "dofollow_linked_domains": 80,
+      "dofollow_refdomains": 210,
+      "first_seen": "2024-03-11T10:00:00Z",
+      "ip_source": "192.0.2.10",
+      "is_root_domain": true,
+      "is_spam": false,
+      "last_seen": null,
+      "links_to_target": 4,
+      "lost_links": 0,
+      "new_links": 1,
+      "positions_source_domain": 120,
+      "traffic_domain": 1800
+    },
+    {
+      "domain": "donor-2.example",
+      "domain_rating": 21.0,
+      "dofollow_links": 0,
+      "dofollow_linked_domains": 12,
+      "dofollow_refdomains": 40,
+      "first_seen": "2025-01-08T08:15:00Z",
+      "ip_source": "192.0.2.20",
+      "is_root_domain": true,
+      "is_spam": false,
+      "last_seen": null,
+      "links_to_target": 1,
+      "lost_links": 0,
+      "new_links": 0,
+      "positions_source_domain": 9,
+      "traffic_domain": 90
+    },
+    {
+      "domain": "spam-host.example",
+      "domain_rating": 5.0,
+      "dofollow_links": 0,
+      "dofollow_linked_domains": 400,
+      "dofollow_refdomains": 2,
+      "first_seen": "2026-02-01T00:00:00Z",
+      "ip_source": null,
+      "is_root_domain": true,
+      "is_spam": true,
+      "last_seen": null,
+      "links_to_target": 1,
+      "lost_links": 0,
+      "new_links": 1,
+      "positions_source_domain": 0,
+      "traffic_domain": 0
+    }
+  ]
+}

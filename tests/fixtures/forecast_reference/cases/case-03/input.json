@@ -1,0 +1,28 @@
+{
+  "case_id": "case-03",
+  "status": "placeholder_offline_input",
+  "analysis": {
+    "forecast_inputs": {
+      "client_organic_traffic": 1000.0,
+      "average_competitor_organic_traffic": 20000.0,
+      "age_difference_years": 0.0,
+      "assortment_ratio": 1.0,
+      "link_mass_ratio": 1.0,
+      "client_donors": 100.0,
+      "average_competitor_donors": 100.0
+    }
+  },
+  "tariffs": {
+    "volume": {"k": 0.62},
+    "tariffs": {
+      "minimum": {"L": 10.0},
+      "basic": {"L": 25.0},
+      "maximum": {"L": 50.0},
+      "real": {"L": 40.0}
+    }
+  },
+  "settings": {
+    "run_id": "forecast-reference-case-03",
+    "produced_at": "2026-08-20T00:00:00+00:00"
+  }
+}

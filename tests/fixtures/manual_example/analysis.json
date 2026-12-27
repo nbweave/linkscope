@@ -1,0 +1,549 @@
+{
+  "contract": "analysis.json",
+  "tz_section": "3.2 / 5.2 / 5.3 / 5.4",
+  "source": {
+    "file": "sample-manual-analysis.xlsx",
+    "canonical_sheet": "Сравнение на равные страницы",
+    "dashboard_sheet": "Сравнение с конкурентами"
+  },
+  "client": "client-gaming.example",
+  "indicator_order_tz_5_2": [
+    "backlinks",
+    "referring_domains",
+    "referring_domains_non_spam",
+    "url_rating",
+    "domain_rating",
+    "url_traffic",
+    "keywords",
+    "dofollow_nofollow",
+    "links_growth",
+    "referring_domains_growth",
+    "referring_domains_growth_non_spam",
+    "dinamika_f",
+    "dinamika_f_non_spam"
+  ],
+  "competitors": [
+    "peer-beta.example",
+    "peer-gamma.example",
+    "peer-delta.example",
+    "peer-epsilon.example",
+    "peer-zeta.example",
+    "peer-eta.example",
+    "peer-theta.example"
+  ],
+  "competitor_count": 7,
+  "metrics": {
+    "client-gaming.example": {
+      "backlinks": 14600,
+      "referring_domains": 3700,
+      "referring_domains_non_spam": 1454,
+      "url_rating": 10,
+      "domain_rating": 69,
+      "url_traffic": 5900,
+      "keywords": 178,
+      "dofollow_nofollow": "70,1%/29,9%",
+      "dofollow_share": 0.701,
+      "nofollow_share": 0.299,
+      "links_growth": 5900,
+      "referring_domains_growth": 2600,
+      "referring_domains_growth_non_spam": 1079,
+      "dinamika_f": 0.7027027027,
+      "dinamika_f_non_spam": 0.2916216216,
+      "site_trust": 26
+    },
+    "peer-beta.example": {
+      "backlinks": 1600000,
+      "referring_domains": 7300,
+      "referring_domains_non_spam": 3042,
+      "url_rating": 21,
+      "domain_rating": 74,
+      "url_traffic": 598000,
+      "keywords": 917,
+      "dofollow_nofollow": "54%/46%",
+      "dofollow_share": 0.54,
+      "nofollow_share": 0.46,
+      "links_growth": 1400000,
+      "referring_domains_growth": 4900,
+      "referring_domains_growth_non_spam": 1640,
+      "dinamika_f": 0.6712328767,
+      "dinamika_f_non_spam": 0.2246575342,
+      "site_trust": 26
+    },
+    "peer-gamma.example": {
+      "backlinks": 869000,
+      "referring_domains": 4900,
+      "referring_domains_non_spam": 1338,
+      "url_rating": 23,
+      "domain_rating": 71,
+      "url_traffic": 47800,
+      "keywords": 796,
+      "dofollow_nofollow": "62%/38%",
+      "dofollow_share": 0.62,
+      "nofollow_share": 0.38,
+      "links_growth": 849000,
+      "referring_domains_growth": 4200,
+      "referring_domains_growth_non_spam": 1595,
+      "dinamika_f": 0.8571428571,
+      "dinamika_f_non_spam": 0.3255102041,
+      "site_trust": 27
+    },
+    "peer-delta.example": {
+      "backlinks": 664000,
+      "referring_domains": 7100,
+      "referring_domains_non_spam": 3170,
+      "url_rating": 17,
+      "domain_rating": 71,
+      "url_traffic": 280000,
+      "keywords": 556,
+      "dofollow_nofollow": "55,5%/44,5%",
+      "dofollow_share": 0.555,
+      "nofollow_share": 0.445,
+      "links_growth": -413000,
+      "referring_domains_growth": 3400,
+      "referring_domains_growth_non_spam": 2794,
+      "dinamika_f": 0.4788732394,
+      "dinamika_f_non_spam": 0.3935211268,
+      "site_trust": 21
+    },
+    "peer-epsilon.example": {
+      "backlinks": 22100,
+      "referring_domains": 3400,
+      "referring_domains_non_spam": 672,
+      "url_rating": 17,
+      "domain_rating": 48,
+      "url_traffic": 14700,
+      "keywords": 453,
+      "dofollow_nofollow": "68,5%/31,5%",
+      "dofollow_share": 0.685,
+      "nofollow_share": 0.315,
+      "links_growth": -173000,
+      "referring_domains_growth": 2800,
+      "referring_domains_growth_non_spam": 609,
+      "dinamika_f": 0.8235294118,
+      "dinamika_f_non_spam": 0.1791176471,
+      "site_trust": 29
+    },
+    "peer-zeta.example": {
+      "backlinks": 65100,
+      "referring_domains": 4100,
+      "referring_domains_non_spam": 1171,
+      "url_rating": 39,
+      "domain_rating": 59,
+      "url_traffic": 55400,
+      "keywords": 919,
+      "dofollow_nofollow": "60,9%/39,1%",
+      "dofollow_share": 0.609,
+      "nofollow_share": 0.391,
+      "links_growth": 34400,
+      "referring_domains_growth": 2900,
+      "referring_domains_growth_non_spam": 806,
+      "dinamika_f": 0.7073170732,
+      "dinamika_f_non_spam": 0.1965853659,
+      "site_trust": 26
+    },
+    "peer-eta.example": {
+      "backlinks": 798000,
+      "referring_domains": 11300,
+      "referring_domains_non_spam": 7344,
+      "url_rating": 21,
+      "domain_rating": 71,
+      "url_traffic": 1100000,
+      "keywords": 2800,
+      "dofollow_nofollow": "46,9%/53,1%",
+      "dofollow_share": 0.469,
+      "nofollow_share": 0.531,
+      "links_growth": -892000,
+      "referring_domains_growth": 2400,
+      "referring_domains_growth_non_spam": 1064,
+      "dinamika_f": 0.2123893805,
+      "dinamika_f_non_spam": 0.09415929204,
+      "site_trust": 41
+    },
+    "peer-theta.example": {
+      "backlinks": 309000,
+      "referring_domains": 3900,
+      "referring_domains_non_spam": 900,
+      "url_rating": 17,
+      "domain_rating": 61,
+      "url_traffic": 35400,
+      "keywords": 122,
+      "dofollow_nofollow": "64,7%/35,3%",
+      "dofollow_share": 0.647,
+      "nofollow_share": 0.353,
+      "links_growth": 283000,
+      "referring_domains_growth": 3100,
+      "referring_domains_growth_non_spam": 743,
+      "dinamika_f": 0.7948717949,
+      "dinamika_f_non_spam": 0.1905128205,
+      "site_trust": 26
+    }
+  },
+  "averages": {
+    "scope": "all_seven_competitors",
+    "formula": "AVERAGE(C:I) on equal-pages sheet",
+    "values": {
+      "backlinks": 618171.4286,
+      "referring_domains": 6000,
+      "referring_domains_non_spam": 2519.571429,
+      "url_rating": 22.14285714,
+      "domain_rating": 65,
+      "url_traffic": 304471.4286,
+      "keywords": 937.5714286,
+      "dofollow_nofollow": null,
+      "links_growth": null,
+      "referring_domains_growth": null,
+      "referring_domains_growth_non_spam": null,
+      "dinamika_f": null,
+      "dinamika_f_non_spam": null
+    },
+    "cells": {
+      "backlinks": "Сравнение на равные страницы!J2",
+      "referring_domains": "Сравнение на равные страницы!J3",
+      "referring_domains_non_spam": "Сравнение на равные страницы!J4",
+      "url_rating": "Сравнение на равные страницы!J5",
+      "domain_rating": "Сравнение на равные страницы!J6",
+      "url_traffic": "Сравнение на равные страницы!J7",
+      "keywords": "Сравнение на равные страницы!J8"
+    },
+    "missing_average_for": [
+      "dofollow_nofollow",
+      "links_growth",
+      "referring_domains_growth",
+      "referring_domains_growth_non_spam",
+      "dinamika_f",
+      "dinamika_f_non_spam"
+    ]
+  },
+  "gaps": {
+    "rule": "average_competitors - client, TZ 5.3. Null where the sheet has no average (dofollow, both growth rows, both dinamika rows)",
+    "values": {
+      "backlinks": 603571.4286,
+      "referring_domains": 2300,
+      "referring_domains_non_spam": 1065.571429,
+      "url_rating": 12.14285714,
+      "domain_rating": -4,
+      "url_traffic": 298571.4286,
+      "keywords": 759.5714286,
+      "dofollow_nofollow": null,
+      "links_growth": null,
+      "referring_domains_growth": null,
+      "referring_domains_growth_non_spam": null,
+      "dinamika_f": null,
+      "dinamika_f_non_spam": null
+    }
+  },
+  "type_counts": {
+    "client-gaming.example": {
+      "crowd": 364,
+      "article": 789,
+      "submit": 218,
+      "homepage": 11,
+      "pbn": 0,
+      "web3": 0,
+      "catalog": 72,
+      "spam": 2246
+    },
+    "peer-beta.example": {
+      "crowd": 594,
+      "article": 891,
+      "submit": 1335,
+      "homepage": 74,
+      "pbn": 0,
+      "web3": 0,
+      "catalog": 148,
+      "spam": 4258
+    },
+    "peer-gamma.example": {
+      "crowd": 326,
+      "article": 325,
+      "submit": 456,
+      "homepage": 36,
+      "pbn": 130,
+      "web3": 0,
+      "catalog": 65,
+      "spam": 3562
+    },
+    "peer-delta.example": {
+      "crowd": 937,
+      "article": 936,
+      "submit": 781,
+      "homepage": 48,
+      "pbn": 312,
+      "web3": 0,
+      "catalog": 156,
+      "spam": 3930
+    },
+    "peer-epsilon.example": {
+      "crowd": 132,
+      "article": 296,
+      "submit": 198,
+      "homepage": 13,
+      "pbn": 0,
+      "web3": 0,
+      "catalog": 33,
+      "spam": 2728
+    },
+    "peer-zeta.example": {
+      "crowd": 289,
+      "article": 404,
+      "submit": 403,
+      "homepage": 17,
+      "pbn": 0,
+      "web3": 0,
+      "catalog": 58,
+      "spam": 2929
+    },
+    "peer-eta.example": {
+      "crowd": 2129,
+      "article": 1774,
+      "submit": 2839,
+      "homepage": 247,
+      "pbn": 0,
+      "web3": 0,
+      "catalog": 355,
+      "spam": 3956
+    },
+    "peer-theta.example": {
+      "crowd": 202,
+      "article": 409,
+      "submit": 189,
+      "homepage": 87,
+      "pbn": 0,
+      "web3": 0,
+      "catalog": 13,
+      "spam": 3000
+    }
+  },
+  "type_shares": {
+    "with_spam": {
+      "basis": "type_count / referring_domains, spam included in the denominator (TZ 5.4 / B6-07 showcase)",
+      "by_domain": {
+        "client-gaming.example": {
+          "crowd": 0.09837837837837837,
+          "article": 0.21324324324324323,
+          "submit": 0.05891891891891892,
+          "homepage": 0.002972972972972973,
+          "pbn": 0.0,
+          "web3": 0.0,
+          "catalog": 0.01945945945945946,
+          "spam": 0.607027027027027
+        },
+        "peer-beta.example": {
+          "crowd": 0.08136986301369863,
+          "article": 0.12205479452054795,
+          "submit": 0.18287671232876712,
+          "homepage": 0.010136986301369864,
+          "pbn": 0.0,
+          "web3": 0.0,
+          "catalog": 0.020273972602739727,
+          "spam": 0.5832876712328767
+        },
+        "peer-gamma.example": {
+          "crowd": 0.06653061224489797,
+          "article": 0.0663265306122449,
+          "submit": 0.09306122448979592,
+          "homepage": 0.007346938775510204,
+          "pbn": 0.026530612244897958,
+          "web3": 0.0,
+          "catalog": 0.013265306122448979,
+          "spam": 0.726938775510204
+        },
+        "peer-delta.example": {
+          "crowd": 0.1319718309859155,
+          "article": 0.13183098591549297,
+          "submit": 0.11,
+          "homepage": 0.0067605633802816905,
+          "pbn": 0.043943661971830986,
+          "web3": 0.0,
+          "catalog": 0.021971830985915493,
+          "spam": 0.5535211267605634
+        },
+        "peer-epsilon.example": {
+          "crowd": 0.03882352941176471,
+          "article": 0.08705882352941176,
+          "submit": 0.05823529411764706,
+          "homepage": 0.003823529411764706,
+          "pbn": 0.0,
+          "web3": 0.0,
+          "catalog": 0.009705882352941177,
+          "spam": 0.8023529411764706
+        },
+        "peer-zeta.example": {
+          "crowd": 0.07048780487804877,
+          "article": 0.09853658536585366,
+          "submit": 0.09829268292682927,
+          "homepage": 0.004146341463414634,
+          "pbn": 0.0,
+          "web3": 0.0,
+          "catalog": 0.014146341463414635,
+          "spam": 0.714390243902439
+        },
+        "peer-eta.example": {
+          "crowd": 0.1884070796460177,
+          "article": 0.15699115044247788,
+          "submit": 0.2512389380530973,
+          "homepage": 0.02185840707964602,
+          "pbn": 0.0,
+          "web3": 0.0,
+          "catalog": 0.031415929203539826,
+          "spam": 0.35008849557522126
+        },
+        "peer-theta.example": {
+          "crowd": 0.05179487179487179,
+          "article": 0.10487179487179488,
+          "submit": 0.04846153846153846,
+          "homepage": 0.022307692307692306,
+          "pbn": 0.0,
+          "web3": 0.0,
+          "catalog": 0.0033333333333333335,
+          "spam": 0.7692307692307693
+        }
+      }
+    },
+    "without_spam": {
+      "basis": "type_count / referring_domains_non_spam, spam excluded and remaining types renormalised (TZ 7.4 tariff basis)",
+      "by_domain": {
+        "client-gaming.example": {
+          "crowd": 0.25034387895460797,
+          "article": 0.5426409903713892,
+          "submit": 0.1499312242090784,
+          "homepage": 0.007565337001375516,
+          "pbn": 0.0,
+          "web3": 0.0,
+          "catalog": 0.04951856946354883
+        },
+        "peer-beta.example": {
+          "crowd": 0.1952662721893491,
+          "article": 0.29289940828402367,
+          "submit": 0.4388560157790927,
+          "homepage": 0.024326101249178174,
+          "pbn": 0.0,
+          "web3": 0.0,
+          "catalog": 0.04865220249835635
+        },
+        "peer-gamma.example": {
+          "crowd": 0.2436472346786248,
+          "article": 0.2428998505231689,
+          "submit": 0.34080717488789236,
+          "homepage": 0.026905829596412557,
+          "pbn": 0.09715994020926756,
+          "web3": 0.0,
+          "catalog": 0.04857997010463378
+        },
+        "peer-delta.example": {
+          "crowd": 0.295583596214511,
+          "article": 0.29526813880126185,
+          "submit": 0.24637223974763406,
+          "homepage": 0.015141955835962145,
+          "pbn": 0.09842271293375394,
+          "web3": 0.0,
+          "catalog": 0.04921135646687697
+        },
+        "peer-epsilon.example": {
+          "crowd": 0.19642857142857142,
+          "article": 0.44047619047619047,
+          "submit": 0.29464285714285715,
+          "homepage": 0.019345238095238096,
+          "pbn": 0.0,
+          "web3": 0.0,
+          "catalog": 0.049107142857142856
+        },
+        "peer-zeta.example": {
+          "crowd": 0.24679760888129804,
+          "article": 0.34500426985482496,
+          "submit": 0.3441502988898377,
+          "homepage": 0.014517506404782237,
+          "pbn": 0.0,
+          "web3": 0.0,
+          "catalog": 0.04953031596925705
+        },
+        "peer-eta.example": {
+          "crowd": 0.28989651416122003,
+          "article": 0.24155773420479304,
+          "submit": 0.38657407407407407,
+          "homepage": 0.03363289760348584,
+          "pbn": 0.0,
+          "web3": 0.0,
+          "catalog": 0.04833877995642701
+        },
+        "peer-theta.example": {
+          "crowd": 0.22444444444444445,
+          "article": 0.45444444444444443,
+          "submit": 0.21,
+          "homepage": 0.09666666666666666,
+          "pbn": 0.0,
+          "web3": 0.0,
+          "catalog": 0.014444444444444444
+        }
+      }
+    }
+  },
+  "type_count_averages": {
+    "values": {
+      "crowd": 837.6,
+      "article": 867,
+      "submit": 1120,
+      "homepage": 98.4,
+      "pbn": 88.4,
+      "web3": 0,
+      "catalog": 147.4,
+      "spam": 3741.2
+    },
+    "formula": "AVERAGE(C,D,E,H,I) - peer-epsilon.example and peer-zeta.example excluded",
+    "excluded_competitors": [
+      "peer-epsilon.example",
+      "peer-zeta.example"
+    ]
+  },
+  "donor_dr_distribution": {
+    "client-gaming.example": {
+      "kind": "chart_screenshot",
+      "url": "https://screenshots.example/chart-06.png"
+    },
+    "peer-beta.example": {
+      "kind": "chart_screenshot",
+      "url": "https://screenshots.example/chart-03.png"
+    },
+    "peer-gamma.example": {
+      "kind": "chart_screenshot",
+      "url": "https://screenshots.example/chart-08.png"
+    },
+    "peer-delta.example": {
+      "kind": "chart_screenshot",
+      "url": "https://screenshots.example/chart-04.png"
+    },
+    "peer-epsilon.example": {
+      "kind": "chart_screenshot",
+      "url": "https://screenshots.example/chart-05.png"
+    },
+    "peer-zeta.example": {
+      "kind": "chart_screenshot",
+      "url": "https://screenshots.example/chart-02.png"
+    },
+    "peer-eta.example": {
+      "kind": "chart_screenshot",
+      "url": "https://screenshots.example/chart-07.png"
+    },
+    "peer-theta.example": {
+      "kind": "chart_screenshot",
+      "url": "https://screenshots.example/chart-01.png"
+    }
+  },
+  "forecast_inputs": {
+    "age_difference_years": null,
+    "assortment_ratio": null,
+    "link_mass_ratio_referring_domains": 0.6166666666666667,
+    "link_mass_ratio_non_spam": 0.577082270129203,
+    "_unresolved": [
+      "age_difference_years needs domain_age for client and competitors; not in this workbook",
+      "assortment_ratio needs indexed_pages for client and competitors; not in this workbook"
+    ]
+  },
+  "conclusions": [],
+  "_unresolved": [
+    "no conclusion / recommendation text in the workbook",
+    "DR distribution is screenshots",
+    "type-count averages drop two competitors",
+    "dashboard H7 dofollow formula references the wrong column"
+  ]
+}

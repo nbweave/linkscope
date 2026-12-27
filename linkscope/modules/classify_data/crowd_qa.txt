@@ -1,0 +1,6 @@
+# Public Q&A platforms classified as crowd.
+reddit.com
+quora.com
+stackexchange.com
+stackoverflow.com
+otvet.mail.ru

@@ -1,0 +1,301 @@
+{
+  "version": 1,
+  "rules": [
+    "C901",
+    "PLR0912",
+    "PLR0915"
+  ],
+  "counts": {
+    "C901": 15,
+    "PLR0912": 8,
+    "PLR0915": 3
+  },
+  "entries": [
+    {
+      "fingerprint": "linkscope/pagereads/evidence.py:_page_metadata:C901",
+      "path": "linkscope/pagereads/evidence.py",
+      "qualname": "_page_metadata",
+      "code": "C901",
+      "observed": 12,
+      "limit": 10,
+      "line": 536,
+      "column": 5,
+      "message": "`_page_metadata` is too complex (12 > 10)"
+    },
+    {
+      "fingerprint": "linkscope/pagereads/evidence.py:_page_metadata:PLR0912",
+      "path": "linkscope/pagereads/evidence.py",
+      "qualname": "_page_metadata",
+      "code": "PLR0912",
+      "observed": 13,
+      "limit": 12,
+      "line": 536,
+      "column": 5,
+      "message": "Too many branches (13 > 12)"
+    },
+    {
+      "fingerprint": "linkscope/pagereads/evidence.py:_parse_worker:C901",
+      "path": "linkscope/pagereads/evidence.py",
+      "qualname": "_parse_worker",
+      "code": "C901",
+      "observed": 17,
+      "limit": 10,
+      "line": 844,
+      "column": 5,
+      "message": "`_parse_worker` is too complex (17 > 10)"
+    },
+    {
+      "fingerprint": "linkscope/pagereads/evidence.py:_parse_worker:PLR0912",
+      "path": "linkscope/pagereads/evidence.py",
+      "qualname": "_parse_worker",
+      "code": "PLR0912",
+      "observed": 18,
+      "limit": 12,
+      "line": 844,
+      "column": 5,
+      "message": "Too many branches (18 > 12)"
+    },
+    {
+      "fingerprint": "linkscope/pagereads/evidence.py:_parse_worker:PLR0915",
+      "path": "linkscope/pagereads/evidence.py",
+      "qualname": "_parse_worker",
+      "code": "PLR0915",
+      "observed": 60,
+      "limit": 50,
+      "line": 844,
+      "column": 5,
+      "message": "Too many statements (60 > 50)"
+    },
+    {
+      "fingerprint": "linkscope/pagereads/evidence.py:_scoped_json_ld:C901",
+      "path": "linkscope/pagereads/evidence.py",
+      "qualname": "_scoped_json_ld",
+      "code": "C901",
+      "observed": 13,
+      "limit": 10,
+      "line": 487,
+      "column": 5,
+      "message": "`_scoped_json_ld` is too complex (13 > 10)"
+    },
+    {
+      "fingerprint": "linkscope/pagereads/evidence.py:target_safety:C901",
+      "path": "linkscope/pagereads/evidence.py",
+      "qualname": "target_safety",
+      "code": "C901",
+      "observed": 11,
+      "limit": 10,
+      "line": 250,
+      "column": 5,
+      "message": "`target_safety` is too complex (11 > 10)"
+    },
+    {
+      "fingerprint": "linkscope/pagereads/fetch.py:Fetcher._fetch_page:C901",
+      "path": "linkscope/pagereads/fetch.py",
+      "qualname": "Fetcher._fetch_page",
+      "code": "C901",
+      "observed": 20,
+      "limit": 10,
+      "line": 1216,
+      "column": 9,
+      "message": "`_fetch_page` is too complex (20 > 10)"
+    },
+    {
+      "fingerprint": "linkscope/pagereads/fetch.py:Fetcher._fetch_page:PLR0912",
+      "path": "linkscope/pagereads/fetch.py",
+      "qualname": "Fetcher._fetch_page",
+      "code": "PLR0912",
+      "observed": 17,
+      "limit": 12,
+      "line": 1216,
+      "column": 9,
+      "message": "Too many branches (17 > 12)"
+    },
+    {
+      "fingerprint": "linkscope/pagereads/fetch.py:Fetcher._read_robots:C901",
+      "path": "linkscope/pagereads/fetch.py",
+      "qualname": "Fetcher._read_robots",
+      "code": "C901",
+      "observed": 11,
+      "limit": 10,
+      "line": 1064,
+      "column": 9,
+      "message": "`_read_robots` is too complex (11 > 10)"
+    },
+    {
+      "fingerprint": "linkscope/pagereads/fetch.py:Fetcher._send:C901",
+      "path": "linkscope/pagereads/fetch.py",
+      "qualname": "Fetcher._send",
+      "code": "C901",
+      "observed": 28,
+      "limit": 10,
+      "line": 872,
+      "column": 9,
+      "message": "`_send` is too complex (28 > 10)"
+    },
+    {
+      "fingerprint": "linkscope/pagereads/fetch.py:Fetcher._send:PLR0912",
+      "path": "linkscope/pagereads/fetch.py",
+      "qualname": "Fetcher._send",
+      "code": "PLR0912",
+      "observed": 31,
+      "limit": 12,
+      "line": 872,
+      "column": 9,
+      "message": "Too many branches (31 > 12)"
+    },
+    {
+      "fingerprint": "linkscope/pagereads/fetch.py:Fetcher._send:PLR0915",
+      "path": "linkscope/pagereads/fetch.py",
+      "qualname": "Fetcher._send",
+      "code": "PLR0915",
+      "observed": 127,
+      "limit": 50,
+      "line": 872,
+      "column": 9,
+      "message": "Too many statements (127 > 50)"
+    },
+    {
+      "fingerprint": "linkscope/pagereads/fetch.py:RobotsCache.answer:C901",
+      "path": "linkscope/pagereads/fetch.py",
+      "qualname": "RobotsCache.answer",
+      "code": "C901",
+      "observed": 11,
+      "limit": 10,
+      "line": 534,
+      "column": 9,
+      "message": "`answer` is too complex (11 > 10)"
+    },
+    {
+      "fingerprint": "linkscope/plan/inputs.py:_extract_tariff_quantities:C901",
+      "path": "linkscope/plan/inputs.py",
+      "qualname": "_extract_tariff_quantities",
+      "code": "C901",
+      "observed": 15,
+      "limit": 10,
+      "line": 34,
+      "column": 5,
+      "message": "`_extract_tariff_quantities` is too complex (15 > 10)"
+    },
+    {
+      "fingerprint": "linkscope/plan/inputs.py:_extract_tariff_quantities:PLR0912",
+      "path": "linkscope/plan/inputs.py",
+      "qualname": "_extract_tariff_quantities",
+      "code": "PLR0912",
+      "observed": 14,
+      "limit": 12,
+      "line": 34,
+      "column": 5,
+      "message": "Too many branches (14 > 12)"
+    },
+    {
+      "fingerprint": "linkscope/reporting/comparison.py:_equal_tariff_target_note:C901",
+      "path": "linkscope/reporting/comparison.py",
+      "qualname": "_equal_tariff_target_note",
+      "code": "C901",
+      "observed": 11,
+      "limit": 10,
+      "line": 351,
+      "column": 5,
+      "message": "`_equal_tariff_target_note` is too complex (11 > 10)"
+    },
+    {
+      "fingerprint": "linkscope/tariffs/document.py:build_document:C901",
+      "path": "linkscope/tariffs/document.py",
+      "qualname": "build_document",
+      "code": "C901",
+      "observed": 14,
+      "limit": 10,
+      "line": 93,
+      "column": 5,
+      "message": "`build_document` is too complex (14 > 10)"
+    },
+    {
+      "fingerprint": "linkscope/tariffs/document.py:build_document:PLR0912",
+      "path": "linkscope/tariffs/document.py",
+      "qualname": "build_document",
+      "code": "PLR0912",
+      "observed": 15,
+      "limit": 12,
+      "line": 93,
+      "column": 5,
+      "message": "Too many branches (15 > 12)"
+    },
+    {
+      "fingerprint": "linkscope/tariffs/profiles.py:tier_metadata:C901",
+      "path": "linkscope/tariffs/profiles.py",
+      "qualname": "tier_metadata",
+      "code": "C901",
+      "observed": 12,
+      "limit": 10,
+      "line": 810,
+      "column": 5,
+      "message": "`tier_metadata` is too complex (12 > 10)"
+    },
+    {
+      "fingerprint": "linkscope/tariffs/profiles.py:tier_metadata:PLR0912",
+      "path": "linkscope/tariffs/profiles.py",
+      "qualname": "tier_metadata",
+      "code": "PLR0912",
+      "observed": 14,
+      "limit": 12,
+      "line": 810,
+      "column": 5,
+      "message": "Too many branches (14 > 12)"
+    },
+    {
+      "fingerprint": "linkscope/tariffs/settings.py:parse_settings:C901",
+      "path": "linkscope/tariffs/settings.py",
+      "qualname": "parse_settings",
+      "code": "C901",
+      "observed": 14,
+      "limit": 10,
+      "line": 51,
+      "column": 5,
+      "message": "`parse_settings` is too complex (14 > 10)"
+    },
+    {
+      "fingerprint": "linkscope/tariffs/settings.py:parse_settings:PLR0912",
+      "path": "linkscope/tariffs/settings.py",
+      "qualname": "parse_settings",
+      "code": "PLR0912",
+      "observed": 18,
+      "limit": 12,
+      "line": 51,
+      "column": 5,
+      "message": "Too many branches (18 > 12)"
+    },
+    {
+      "fingerprint": "linkscope/tariffs/settings.py:parse_settings:PLR0915",
+      "path": "linkscope/tariffs/settings.py",
+      "qualname": "parse_settings",
+      "code": "PLR0915",
+      "observed": 52,
+      "limit": 50,
+      "line": 51,
+      "column": 5,
+      "message": "Too many statements (52 > 50)"
+    },
+    {
+      "fingerprint": "linkscope/tariffs/submit_cap.py:build_capped_option:C901",
+      "path": "linkscope/tariffs/submit_cap.py",
+      "qualname": "build_capped_option",
+      "code": "C901",
+      "observed": 12,
+      "limit": 10,
+      "line": 240,
+      "column": 5,
+      "message": "`build_capped_option` is too complex (12 > 10)"
+    },
+    {
+      "fingerprint": "linkscope/tariffs/targets.py:_geometric_interp:C901",
+      "path": "linkscope/tariffs/targets.py",
+      "qualname": "_geometric_interp",
+      "code": "C901",
+      "observed": 11,
+      "limit": 10,
+      "line": 138,
+      "column": 5,
+      "message": "`_geometric_interp` is too complex (11 > 10)"
+    }
+  ]
+}

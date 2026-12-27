@@ -1,0 +1,278 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://linkscope.example/schemas/acceptance-summary.schema.json",
+  "title": "acceptance-summary.json",
+  "description": "Provisional acceptance summary schema (1.0.0). Captures per-case validation results, missing components, missing expected elements, difference records, tolerances, and per-check statuses. Omits unauthorized sign-off and default tolerance thresholds. schema_version of this file is 1.0.0.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "provisional",
+    "authority",
+    "intent",
+    "manifest",
+    "overall_status",
+    "checks",
+    "cases"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0",
+      "description": "Type: string (semver). Required: yes. Cardinality: exactly one. Allowed values: producers emit 1.0.0. Absence means: the document is invalid."
+    },
+    "provisional": {
+      "type": "boolean",
+      "description": "Type: boolean. Required: yes. True for every provisional or non-passing result; false is permitted only for a formal PASS produced from ten approved client-mode cases."
+    },
+    "authority": {
+      "type": "string",
+      "const": "none",
+      "description": "Type: string const. Required: yes. Cardinality: exactly one. Allowed values: none. Absence or any other value means: the document claims unauthorized sign-off authority."
+    },
+    "intent": {
+      "type": "string",
+      "enum": ["provisional", "formal"],
+      "description": "Type: string enum. Required: yes. Comparison intent; it never grants stakeholder authority."
+    },
+    "manifest": {
+      "$ref": "#/$defs/manifest_reference",
+      "description": "Type: ManifestReference. Required: yes. Cardinality: exactly one. Allowed values: filesystem path and SHA-256 digest of the control-project manifest."
+    },
+    "overall_status": {
+      "type": "string",
+      "enum": [
+        "PASS",
+        "FAIL",
+        "UNAPPROVED",
+        "ERROR"
+      ],
+      "description": "Type: string enum. Required: yes. Cardinality: exactly one. Allowed values: PASS, FAIL, UNAPPROVED, ERROR."
+    },
+    "checks": {
+      "type": "array",
+      "description": "Bundle-level checks, including classifier metrics aggregated across all control projects.",
+      "items": {"$ref": "#/$defs/check"}
+    },
+    "cases": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 10,
+      "description": "Type: array of CaseSummary. Required: yes. Cardinality: 1..10. Allowed values: summary results for 1 to 10 control cases.",
+      "items": {
+        "$ref": "#/$defs/case_summary"
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"provisional": {"const": false}}, "required": ["provisional"]},
+      "then": {
+        "properties": {
+          "intent": {"const": "formal"},
+          "overall_status": {"const": "PASS"},
+          "cases": {"minItems": 10, "maxItems": 10}
+        }
+      }
+    },
+    {
+      "if": {"properties": {"intent": {"const": "provisional"}}, "required": ["intent"]},
+      "then": {"properties": {"provisional": {"const": true}}}
+    }
+  ],
+  "$defs": {
+    "manifest_reference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "sha256"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Type: string. Required: yes. Cardinality: exactly one. Allowed values: filesystem path to the validated control-project manifest."
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "description": "Type: string (hex). Required: yes. Cardinality: exactly one. Allowed values: 64-character lowercase SHA-256 hex digest."
+        }
+      }
+    },
+    "case_summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "project_id",
+        "status",
+        "missing_components",
+        "missing_expected",
+        "differences",
+        "tolerances",
+        "competitor_overlap_ratio",
+        "overlap_threshold",
+        "checks",
+        "error"
+      ],
+      "properties": {
+        "project_id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Type: string. Required: yes. Cardinality: exactly one. Allowed values: unique control case project identifier."
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "PASS",
+            "FAIL",
+            "UNAPPROVED",
+            "ERROR"
+          ],
+          "description": "Type: string enum. Required: yes. Cardinality: exactly one. Allowed values: PASS, FAIL, UNAPPROVED, ERROR."
+        },
+        "missing_components": {
+          "type": "array",
+          "description": "Type: array of component identifiers missing in current run.",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "missing_expected": {
+          "type": "array",
+          "description": "Type: array of expected keys/artifacts missing from comparison.",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "differences": {
+          "type": "array",
+          "description": "Type: array of Difference. Required: yes. Cardinality: 0..n.",
+          "items": {
+            "$ref": "#/$defs/difference"
+          }
+        },
+        "tolerances": {
+          "type": "array",
+          "description": "Type: array of Tolerance. Required: yes. Cardinality: 0..n.",
+          "items": {
+            "$ref": "#/$defs/tolerance"
+          }
+        },
+        "competitor_overlap_ratio": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Type: number or null. Required: yes. Cardinality: exactly one. Allowed values: overlap ratio [0, 1] or null if unmeasured."
+        },
+        "overlap_threshold": {
+          "type": "null",
+          "const": null,
+          "description": "Type: null const. Required: yes. Cardinality: exactly one. Allowed values: null. Setting a default numerical threshold is forbidden until stakeholder approval."
+        },
+        "checks": {
+          "type": "array",
+          "description": "Type: ordered array of named check results. Required: yes.",
+          "items": {"$ref": "#/$defs/check"}
+        },
+        "error": {
+          "type": ["string", "null"],
+          "description": "Type: string or null. Exact loader/comparison error when case status is ERROR."
+        }
+      }
+    },
+    "check": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "group", "status", "blocking"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "group": {"type": "string", "minLength": 1},
+        "status": {
+          "type": "string",
+          "enum": ["PASS", "FAIL", "UNAPPROVED", "NOT_MEASURED", "NOT_APPLICABLE"]
+        },
+        "blocking": {"type": "boolean"},
+        "value": {"type": ["number", "null"]},
+        "threshold": {"type": ["number", "null"]},
+        "authority": {"type": "string", "minLength": 1}
+      }
+    },
+    "difference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "expected",
+        "actual",
+        "delta"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Type: string. JSON/attribute path where difference was observed."
+        },
+        "expected": {
+          "description": "Expected value from oracle or contract specification."
+        },
+        "actual": {
+          "description": "Actual value produced by pipeline execution."
+        },
+        "delta": {
+          "type": [
+            "number",
+            "string",
+            "null"
+          ],
+          "description": "Numerical difference or textual description of difference, or null."
+        }
+      }
+    },
+    "tolerance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "class",
+        "value",
+        "authority",
+        "decision"
+      ],
+      "properties": {
+        "class": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Type: string. Classification category of the tolerance rule."
+        },
+        "value": {
+          "type": [
+            "number",
+            "string",
+            "null"
+          ],
+          "description": "Applied tolerance magnitude or formula, or null."
+        },
+        "authority": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Type: string or null. Governing authority or null if provisional/none."
+        },
+        "decision": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Type: string or null. Reference in decision register or null if unapproved."
+        }
+      }
+    }
+  }
+}

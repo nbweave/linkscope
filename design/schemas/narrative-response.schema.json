@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://linkscope.example/schemas/narrative-response.schema.json",
+  "title": "narrative response",
+  "description": "Structured narrative response (3.1.0). Placeholders render whole code-owned clauses with whitespace separation. Model prose is subject to finite quantity, Unicode, host and readiness checks, not semantic proof. This is not a numerical stage schema or a report-binding upstream.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "prompt_version", "run_id", "evidence_sha256", "blocks"],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "3.1.0",
+      "description": "Type: string const. Required: yes. Allowed values: 3.1.0. Absence means: the document is invalid."
+    },
+    "prompt_version": {
+      "type": "string",
+      "const": "3.1.0",
+      "description": "Type: string const. Required: yes. Allowed values: 3.1.0, matching identity.prompt_version. Absence means: the document is invalid."
+    },
+    "run_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Type: string. Required: yes. Must match identity.run_id and the evidence packet run_id. Absence means: the document is invalid."
+    },
+    "evidence_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$",
+      "description": "Type: string. Required: yes. SHA-256 hex digest of evidence.json bytes for this identity. Absence means: the document is invalid."
+    },
+    "blocks": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["resume", "budget", "gap", "risk", "recommendations"],
+      "description": "Type: object. Required: yes. All five blocks must have meaningful rendered content before mandatory boilerplate. Extra block names are invalid.",
+      "properties": {
+        "resume": {"$ref": "#/$defs/block"},
+        "budget": {"$ref": "#/$defs/block"},
+        "gap": {"$ref": "#/$defs/block"},
+        "risk": {"$ref": "#/$defs/block"},
+        "recommendations": {"$ref": "#/$defs/block"}
+      }
+    }
+  },
+  "$defs": {
+    "block": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["text", "fact_ids"],
+      "description": "One nonblank narrative block. text may contain whole-clause {fact_id} placeholders listed in fact_ids. The renderer additionally rejects invisible-only or punctuation-only content.",
+      "properties": {
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "description": "Type: string. Required: yes. Nonblank Russian client-facing template. Quantities must use code-owned clauses, not model-authored digits, Unicode numerals or quantity words."
+        },
+        "fact_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {"type": "string", "minLength": 1},
+          "description": "Type: array of unique strings. Required: yes. Each id must exist in the evidence packet and be allowed for this block. An empty list is permitted for meaningful qualitative prose, never for an empty rendered block."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "purpose": "V-4 forecast reference harness; expected values require customer approval",
+  "approval_required": true,
+  "cases": [
+    {
+      "case_id": "case-01",
+      "input": "cases/case-01/input.json",
+      "expected": "cases/case-01/expected.json"
+    },
+    {
+      "case_id": "case-02",
+      "input": "cases/case-02/input.json",
+      "expected": "cases/case-02/expected.json"
+    },
+    {
+      "case_id": "case-03",
+      "input": "cases/case-03/input.json",
+      "expected": "cases/case-03/expected.json"
+    },
+    {
+      "case_id": "case-04",
+      "input": "cases/case-04/input.json",
+      "expected": "cases/case-04/expected.json"
+    },
+    {
+      "case_id": "case-05",
+      "input": "cases/case-05/input.json",
+      "expected": "cases/case-05/expected.json"
+    }
+  ]
+}

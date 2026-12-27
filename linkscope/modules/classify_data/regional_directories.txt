@@ -1,0 +1,31 @@
+# Regional business directories keyed by target market.
+# Формат: хост и рынок (ISO 3166-1 alpha-2); хост без рынка никогда не региональный. Каталог региональный только для
+# проекта с тем же рынком (0.1.3); для другого рынка или без рынка это сабмит.
+panoramafirm.pl PL
+pkt.pl PL
+zumi.pl PL
+biznesfinder.pl PL
+cylex.pl PL
+targeo.pl PL
+# infobel.com: specification names only its PL section, so the host has no single market.
+infobel.com
+firmy.net PL
+naszemiasto.pl PL
+goldenline.pl PL
+aleo.com PL
+warszawaonline.pl PL
+krakowonline.pl PL
+poznanonline.pl PL
+yell.com GB
+thomsonlocal.com GB
+scoot.co.uk GB
+gelbeseiten.de DE
+11880.com DE
+dasoertliche.de DE
+yelp.com US
+bbb.org US
+yellowpages.com US
+pagesjaunes.fr FR
+2gis.ru RU
+# 2gis.com serves several countries; only 2gis.ru carries the RU ccTLD.
+2gis.com

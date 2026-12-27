@@ -1,0 +1,398 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://linkscope.example/schemas/forecast.schema.json",
+  "title": "forecast.json",
+  "description": "Output of module 5 (forecast). Version 3.0.0 displays four scenarios over 13 months per tariff plus a no-links baseline whenever calculation is valid, with an explicit warning-only potential policy. Historical 1.0.0 and 2.0.0 full and potential_only artifacts remain readable. Owner authority and migration: docs/forecast-display-policy.xml (2026-10-06).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "run_id",
+    "produced_at",
+    "forecast_mode",
+    "potential_ratio",
+    "baseline",
+    "by_tariff"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "enum": ["1.0.0", "2.0.0", "3.0.0"],
+      "description": "Type: string enum (semver). Required: yes. The current producer emits 3.0.0 with a required display policy and complete monthly series. Historical 1.0.0 and 2.0.0 retain their full/potential_only contract. Absence means: invalid."
+    },
+    "run_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Type: string. Required: yes. Cardinality: exactly one. Allowed values: the launch run identifier. Absence means: the document is invalid."
+    },
+    "produced_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Type: string, RFC 3339 date-time. Required: yes. Cardinality: exactly one. Allowed values: any timezone-aware timestamp. Absence means: the document is invalid."
+    },
+    "diagnostics": {
+      "type": "array",
+      "description": "Type: array of Diagnostic. Required in 3.0.0, optional in historical versions. FORECAST_HIGH_POTENTIAL accompanies a true display_policy.high_potential in 3.0.0. FORECAST_SCENARIO_ORDER_BROKEN is durable in 3.0.0 and still blocks delivery; FORECAST_POTENTIAL_ONLY belongs to historical withheld artifacts.",
+      "items": {
+        "$ref": "#/$defs/diagnostic"
+      }
+    },
+    "forecast_mode": {
+      "type": "string",
+      "enum": ["full", "potential_only"],
+      "description": "Type: string enum. Required: yes. Version 3.0.0 permits full only; failed calculations produce no document. Historical versions also permit potential_only (monthly series absent, potential figures only). Absence means: invalid."
+    },
+    "display_policy": {
+      "$ref": "#/$defs/display_policy",
+      "description": "Required in 3.0.0 and forbidden in historical versions. Names the warning-only policy and the actual configured threshold."
+    },
+    "potential_ratio": {
+      "type": ["number", "null"],
+      "minimum": 0,
+      "description": "Type: number or null. Required: yes. Initial/base achievable organic traffic at month zero divided by current organic traffic; never the maximum of displayed monthly scenario values or a ceiling on them. Null when current traffic is zero or the ratio is non-finite/undefined; finite absolute series can remain valid. Historical 1.0.0 requires a number. Absence means: invalid."
+    },
+    "withheld_reason": {
+      "type": ["string", "null"],
+      "description": "Type: string or null. Required: when forecast_mode is potential_only; otherwise optional. Cardinality: 0..1. Allowed values: free text naming why monthly series are withheld. Absence in full mode means: nothing was withheld. Absence in potential_only is invalid."
+    },
+    "current_organic_traffic": {
+      "type": ["number", "null"],
+      "minimum": 0,
+      "description": "Type: number or null. Required: no. Cardinality: 0..1. Allowed values: >= 0, Ahrefs organic traffic of the client at month 0. Absence or null means: the figure lives only inside the monthly series (full) or was not persisted."
+    },
+    "achievable_organic_traffic": {
+      "type": ["number", "null"],
+      "minimum": 0,
+      "description": "Type: number or null. Required as a number in 3.0.0. Base achievable traffic at month zero before purchase, after the configured IF/overshoot rule. It is an intermediate model quantity, not a maximum or upper bound of the displayed scenarios. Historical absence/null means: not persisted."
+    },
+    "model": {
+      "$ref": "#/$defs/model_snapshot",
+      "description": "Type: ModelSnapshot. Required: no. Cardinality: 0..1. Allowed values: the coefficients actually used, so the forecast is auditable. Absence means: recompute from analysis.json, tariffs.json and the settings of module 5."
+    },
+    "scenario_weights": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Type: object. Required: no. Cardinality: 0..1. Allowed values: four weights in [0, 1]. specification / policy names 0.05 / 0.20 / 0.55 / 0.20 as display weights, not measured frequencies. Absence means: the report module uses the display weights from settings, not from this document.",
+      "properties": {
+        "very_pessimistic": { "$ref": "#/$defs/weight" },
+        "pessimistic": { "$ref": "#/$defs/weight" },
+        "realistic": { "$ref": "#/$defs/weight" },
+        "optimistic": { "$ref": "#/$defs/weight" }
+      }
+    },
+    "baseline": {
+      "description": "Type: ScenarioSet. Required: yes. Cardinality: exactly one set of four scenarios. Allowed values: the no-purchase forecast (D_growth = 0). In full mode each scenario has monthly_organic_traffic of length 13. In potential_only those arrays are absent. Absence of baseline is invalid.",
+      "oneOf": [
+        { "$ref": "#/$defs/scenario_set_full" },
+        { "$ref": "#/$defs/scenario_set_potential_only" }
+      ]
+    },
+    "by_tariff": {
+      "type": "object",
+      "minProperties": 1,
+      "maxProperties": 8,
+      "propertyNames": { "type": "string", "pattern": "^[a-z][a-z0-9_-]{0,31}$" },
+      "additionalProperties": {
+        "oneOf": [
+          { "$ref": "#/$defs/scenario_set_full" },
+          { "$ref": "#/$defs/scenario_set_potential_only" }
+        ]
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "schema_version": { "const": "3.0.0" } } },
+      "then": {
+        "required": ["display_policy", "diagnostics", "withheld_reason", "current_organic_traffic", "achievable_organic_traffic", "model", "scenario_weights"],
+        "properties": {
+          "forecast_mode": { "const": "full" },
+          "withheld_reason": { "type": "null" },
+          "current_organic_traffic": { "type": "number" },
+          "achievable_organic_traffic": { "type": "number" },
+          "model": {
+            "required": ["s_curve", "pessimistic_shift", "very_pessimistic_shift"],
+            "properties": {
+              "s_curve": { "const": [0, 0, 0.003, 0.007, 0.02, 0.04, 0.12, 0.18, 0.27, 0.18, 0.12, 0.03, 0.03] }
+            }
+          },
+          "baseline": { "$ref": "#/$defs/scenario_set_v3" },
+          "by_tariff": {
+            "additionalProperties": { "$ref": "#/$defs/scenario_set_v3" }
+          },
+          "scenario_weights": { "required": ["very_pessimistic", "pessimistic", "realistic", "optimistic"] },
+          "diagnostics": { "items": { "properties": { "code": { "not": { "const": "FORECAST_POTENTIAL_ONLY" } } } } }
+        },
+        "allOf": [{
+          "if": { "properties": { "display_policy": { "properties": { "high_potential": { "const": true } } } } },
+          "then": { "properties": { "diagnostics": { "contains": { "properties": { "code": { "const": "FORECAST_HIGH_POTENTIAL" } }, "required": ["code"] } } } },
+          "else": { "properties": { "diagnostics": { "items": { "properties": { "code": { "not": { "const": "FORECAST_HIGH_POTENTIAL" } } } } } } }
+        }]
+      },
+      "else": {
+        "not": { "required": ["display_policy"] },
+        "properties": {
+          "diagnostics": { "items": { "properties": { "code": { "not": { "enum": ["FORECAST_HIGH_POTENTIAL", "FORECAST_SCENARIO_ORDER_BROKEN"] } } } } },
+          "model": { "not": { "anyOf": [{ "required": ["pessimistic_shift"] }, { "required": ["very_pessimistic_shift"] }] } }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "schema_version": { "const": "1.0.0" }
+        },
+        "required": ["schema_version"]
+      },
+      "then": {
+        "properties": {
+          "potential_ratio": { "type": "number" }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "forecast_mode": { "const": "potential_only" }
+        },
+        "required": ["forecast_mode"]
+      },
+      "then": {
+        "required": ["withheld_reason"],
+        "properties": {
+          "withheld_reason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "baseline": { "$ref": "#/$defs/scenario_set_potential_only" },
+          "by_tariff": {
+            "type": "object",
+            "minProperties": 1,
+            "maxProperties": 8,
+            "additionalProperties": { "$ref": "#/$defs/scenario_set_potential_only" }
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "baseline": { "$ref": "#/$defs/scenario_set_full" },
+          "by_tariff": {
+            "type": "object",
+            "minProperties": 1,
+            "maxProperties": 8,
+            "additionalProperties": { "$ref": "#/$defs/scenario_set_full" }
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "display_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "potential_threshold", "high_potential", "intermediate_achievable_traffic"],
+      "properties": {
+        "id": { "const": "finite_monthly_series_v1" },
+        "potential_threshold": { "type": "number", "exclusiveMinimum": 0 },
+        "high_potential": { "type": "boolean" },
+        "intermediate_achievable_traffic": {
+          "type": "object",
+          "required": ["baseline"],
+          "minProperties": 2,
+          "maxProperties": 9,
+          "propertyNames": { "type": "string", "pattern": "^[a-z][a-z0-9_-]{0,31}$" },
+          "additionalProperties": { "$ref": "#/$defs/intermediate_trace" }
+        }
+      }
+    },
+    "intermediate_trace": {
+      "type": "array",
+      "minItems": 13,
+      "maxItems": 13,
+      "items": { "type": "number", "minimum": 0 },
+      "description": "The unchanged model's intermediate achievable traffic at months 0 through 12. Month zero equals the root achievable_organic_traffic; month 12 equals each scenario's achievable_organic_traffic for this block. Every displayed series must reproduce the unchanged recurrence using this trace and the persisted shifts. Arithmetic consistency and the exact warning flag are checked after schema validation."
+    },
+    "weight": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "Type: number. Cardinality: 0..1 per scenario. Allowed values: [0, 1]. Absence of a key means: that scenario's display weight was not persisted."
+    },
+    "diagnostic": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["code"],
+      "properties": {
+        "code": {
+          "type": "string",
+          "enum": [
+            "FORECAST_POTENTIAL_ONLY",
+            "FORECAST_HIGH_POTENTIAL",
+            "FORECAST_SCENARIO_ORDER_BROKEN",
+            "MISSING_DOMAIN_AGE",
+            "MISSING_INDEXED_PAGES",
+            "API_PARTIAL_DATA"
+          ],
+          "description": "Type: string enum. Required: yes. FORECAST_HIGH_POTENTIAL and persisted FORECAST_SCENARIO_ORDER_BROKEN are new in 3.0.0; FORECAST_POTENTIAL_ONLY is legacy-only. The readiness gate also reconstructs v3 order warnings from actual curve starts, including flat series. Absence means: invalid."
+        },
+        "detail": {
+          "type": "string",
+          "description": "Type: string. Required: no. Cardinality: 0..1. Allowed values: free text. Absence means: code alone is the message."
+        }
+      }
+    },
+    "model_snapshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Coefficients actually used. Numeric defaults from specification are not frozen here.",
+      "properties": {
+        "k_age": {
+          "type": ["number", "null"],
+          "description": "Type: number or null. Required: no. Cardinality: 0..1. Allowed values: any finite number, K_возраст of specification Absence or null means: age was excluded from the product (MISSING_DOMAIN_AGE) or not persisted."
+        },
+        "k_assortment": {
+          "type": ["number", "null"],
+          "description": "Type: number or null. Required: no. Cardinality: 0..1. Allowed values: any finite number, K_ассортимент. Absence or null means: the assortment multiplier was taken as 1 or not persisted."
+        },
+        "k_links_month0": {
+          "type": ["number", "null"],
+          "description": "Type: number or null. Required: no. Cardinality: 0..1. Allowed values: any finite number, K_ссылки at month 0. Absence or null means: not persisted."
+        },
+        "delta_assortment": {
+          "type": ["number", "null"],
+          "description": "Type: number or null. Required: no. Cardinality: 0..1. Allowed values: any finite number, δ of specification Absence or null means: the 8.3 correction was not applied or not persisted. The source value 0.3 is not a schema constant."
+        },
+        "gamma_assortment": {
+          "type": ["number", "null"],
+          "description": "Type: number or null. Required: no. Cardinality: 0..1. Allowed values: any finite number, γ of specification Absence or null means: γ was not chosen or not persisted. The schema does not default it."
+        },
+        "overshoot_multiplier": {
+          "type": ["number", "null"],
+          "exclusiveMinimum": 0,
+          "description": "Type: number or null. Required: no. Cardinality: 0..1. Allowed values: positive finite numbers, the 1.3 branch of specification / 8.4. Absence or null means: not persisted. Origin of 1.3 is policy."
+        },
+        "s_curve": {
+          "type": "array",
+          "minItems": 13,
+          "maxItems": 13,
+          "description": "Type: array of number, exactly 13. Version 3 requires the unchanged realistic curve used by its producer and checks the recurrence against it; the pure ForecastSettings API configures shifts, not a different base curve. Historical versions retain optional arbitrary finite coefficient snapshots.",
+          "items": {
+            "type": "number"
+          }
+        },
+        "pessimistic_shift": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Required in 3.0.0, forbidden in legacy versions. Actual configured pessimistic coefficient shift, used with s_curve to reproduce the engine's order safeguard even for flat monthly arrays."
+        },
+        "very_pessimistic_shift": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Required in 3.0.0, forbidden in legacy versions. Actual configured very-pessimistic coefficient shift; no shift is inferred from changes in traffic."
+        }
+      }
+    },
+    "scenario_id": {
+      "type": "string",
+      "enum": [
+        "very_pessimistic",
+        "pessimistic",
+        "realistic",
+        "optimistic"
+      ],
+      "description": "Type: string enum. Allowed values: the four scenario names used by this contract. Section 3.2 says four scenarios and does not name them; names follow specification and the template column. Construction of the fourth scenario is policy."
+    },
+    "scenario_set_full": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "very_pessimistic",
+        "pessimistic",
+        "realistic",
+        "optimistic"
+      ],
+      "description": "Four scenarios, each with a 13-month series. Month index 0 is the current observed traffic.",
+      "properties": {
+        "very_pessimistic": { "$ref": "#/$defs/scenario_full" },
+        "pessimistic": { "$ref": "#/$defs/scenario_full" },
+        "realistic": { "$ref": "#/$defs/scenario_full" },
+        "optimistic": { "$ref": "#/$defs/scenario_full" }
+      }
+    },
+    "scenario_set_v3": {
+      "allOf": [{ "$ref": "#/$defs/scenario_set_full" }],
+      "properties": {
+        "very_pessimistic": { "$ref": "#/$defs/scenario_v3" },
+        "pessimistic": { "$ref": "#/$defs/scenario_v3" },
+        "realistic": { "$ref": "#/$defs/scenario_v3" },
+        "optimistic": { "$ref": "#/$defs/scenario_v3" }
+      },
+      "description": "Version 3 keeps the final intermediate achievable quantity for each scenario so the warning trace can be checked against its block."
+    },
+    "scenario_v3": {
+      "allOf": [{ "$ref": "#/$defs/scenario_full" }],
+      "required": ["achievable_organic_traffic"],
+      "properties": {
+        "monthly_organic_traffic": { "items": { "minimum": 0 } },
+        "achievable_organic_traffic": { "type": "number" }
+      },
+      "description": "Version 3 requires nonnegative monthly traffic. Historical full artifacts preserve their finite signed monthly values."
+    },
+    "scenario_set_potential_only": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "very_pessimistic",
+        "pessimistic",
+        "realistic",
+        "optimistic"
+      ],
+      "description": "Four scenarios without monthly arrays. Valid only when forecast_mode is potential_only.",
+      "properties": {
+        "very_pessimistic": { "$ref": "#/$defs/scenario_potential_only" },
+        "pessimistic": { "$ref": "#/$defs/scenario_potential_only" },
+        "realistic": { "$ref": "#/$defs/scenario_potential_only" },
+        "optimistic": { "$ref": "#/$defs/scenario_potential_only" }
+      }
+    },
+    "scenario_full": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["monthly_organic_traffic"],
+      "properties": {
+        "monthly_organic_traffic": {
+          "type": "array",
+          "minItems": 13,
+          "maxItems": 13,
+          "description": "Type: array of number. Required: yes in full mode. Cardinality: exactly 13. Allowed values: finite numbers, estimated monthly organic traffic. Historical 1.0.0 and 2.0.0 preserve signed model output; version 3 additionally requires nonnegative values. Index 0 is the current value; indices 1..12 are the twelve forecast months. Absence in full mode is invalid.",
+          "items": {
+            "type": "number"
+          }
+        },
+        "achievable_organic_traffic": {
+          "type": ["number", "null"],
+          "minimum": 0,
+          "description": "Type: number or null. Required: no. Cardinality: 0..1. Allowed values: >= 0. Absence or null means: not persisted on this scenario."
+        }
+      }
+    },
+    "scenario_potential_only": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["achievable_organic_traffic"],
+      "not": {
+        "required": ["monthly_organic_traffic"]
+      },
+      "properties": {
+        "achievable_organic_traffic": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Type: number. Required: yes in potential_only. Cardinality: exactly one. Allowed values: >= 0, the potential figure shown instead of a monthly series. Absence means: the scenario is invalid."
+        },
+        "monthly_organic_traffic": {
+          "description": "Must be absent in potential_only. Presence is invalid. An empty array is also invalid."
+        }
+      }
+    }
+  }
+}

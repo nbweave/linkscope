@@ -1,0 +1,15 @@
+# Social networks and media-sharing platforms classified as submits.
+# Pinterest в таксономии tza добавляется кодом: в b501 он в web3_extended_proposed.
+facebook.com
+fb.com
+linkedin.com
+twitter.com
+x.com
+instagram.com
+vk.com
+vk.ru
+tiktok.com
+youtube.com
+youtu.be
+vimeo.com
+soundcloud.com

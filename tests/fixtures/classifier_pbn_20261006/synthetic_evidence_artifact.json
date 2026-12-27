@@ -1,0 +1,23 @@
+{
+  "capture_id": "synthetic-comparison-20261006",
+  "contract": "synthetic-pbn-evidence-fixture-v1",
+  "facts": [
+    {
+      "donor_domain": "one.example",
+      "reviewed_address_scope": "dedicated",
+      "synthetic_address_identity": "same-fixture-network",
+      "thin_templated_content": true,
+      "traffic_domain": 0
+    },
+    {
+      "donor_domain": "two.example",
+      "reviewed_address_scope": "dedicated",
+      "synthetic_address_identity": "same-fixture-network",
+      "thin_templated_content": true,
+      "traffic_domain": 0
+    }
+  ],
+  "observed_at": "2026-10-06T18:00:00Z",
+  "subject_domain": "subject.example",
+  "warning": "Invented regression evidence, not real ownership observations or independent gold labels. Never use for client detection."
+}

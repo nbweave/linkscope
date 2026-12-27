@@ -1,0 +1,243 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://linkscope.example/schemas/control-project.schema.json",
+  "title": "control-project.json",
+  "description": "Provisional acceptance control project specification (1.0.0). Defines 1..10 control cases with client domain, competitor set, input/oracle artifact references with digests, mode and approval metadata under engineer_proposed_acknowledged authority. schema_version of this file is 1.0.0.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "authority",
+    "purpose",
+    "cases"
+  ],
+  "properties": {
+        "schema_version": {
+            "type": "string",
+            "const": "1.0.0",
+      "description": "Type: string (semver). Required: yes. Cardinality: exactly one. Allowed values: 1.0.0. Absence means: the document is invalid."
+    },
+    "authority": {
+      "type": "string",
+      "const": "engineer_proposed_acknowledged",
+      "description": "Type: string const. Required: yes. Cardinality: exactly one. Allowed values: engineer_proposed_acknowledged. Absence or any other value means: the document claims unauthorized authority."
+    },
+    "purpose": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Type: string. Required: yes. Cardinality: exactly one. Allowed values: non-empty string explaining the control purpose."
+    },
+    "cases": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 10,
+      "description": "Type: array of ControlCase. Required: yes. Cardinality: 1..10. Allowed values: 1 to 10 control cases.",
+      "items": {
+        "$ref": "#/$defs/control_case"
+      }
+    }
+  },
+  "$defs": {
+    "control_case": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "project_id",
+        "client_domain",
+        "mode",
+        "competitors_used",
+        "inputs",
+        "oracle",
+        "export_date",
+        "methodology_version"
+      ],
+      "properties": {
+        "project_id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Type: string. Required: yes. Cardinality: exactly one. Allowed values: unique control case project identifier."
+        },
+        "client_domain": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Type: string (host). Required: yes. Cardinality: exactly one. Allowed values: promoted domain under test."
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "client",
+            "reference_only"
+          ],
+          "description": "Type: string enum. Required: yes. Cardinality: exactly one. Allowed values: client or reference_only."
+        },
+        "competitors_used": {
+          "type": "array",
+          "uniqueItems": true,
+          "description": "Type: array of unique domain strings. Required: yes. Cardinality: 3..6 for client mode, min 3 for reference_only mode.",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "inputs": {
+          "$ref": "#/$defs/artifact_reference",
+          "description": "Type: ArtifactReference. Required: yes. Cardinality: exactly one. Allowed values: relative path and SHA-256 digest of the exact frozen raw.json bytes used as the control input."
+        },
+        "oracle": {
+          "$ref": "#/$defs/oracle_reference",
+          "description": "Type: OracleReference. Required: yes. Cardinality: exactly one. Allowed values: relative path, SHA-256 digest, and approval record of an artifact validated by acceptance-oracle.schema.json."
+        },
+        "export_date": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Type: string (RFC 3339 date-time). Required: yes. Cardinality: exactly one. Allowed values: timezone-aware timestamp of case export."
+        },
+        "methodology_version": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Type: string. Required: yes. Cardinality: exactly one. Allowed values: version string of the methodology used for the case."
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "mode": {
+                "const": "client"
+              }
+            },
+            "required": [
+              "mode"
+            ]
+          },
+          "then": {
+            "properties": {
+              "competitors_used": {
+                "minItems": 3,
+                "maxItems": 6
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "mode": {
+                "const": "reference_only"
+              }
+            },
+            "required": [
+              "mode"
+            ]
+          },
+          "then": {
+            "properties": {
+              "competitors_used": {
+                "minItems": 3
+              }
+            }
+          }
+        }
+      ]
+    },
+    "artifact_reference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "sha256"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Type: string. Required: yes. Cardinality: exactly one. Allowed values: relative filesystem path to artifact."
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "description": "Type: string (hex). Required: yes. Cardinality: exactly one. Allowed values: 64-character lowercase SHA-256 hex digest."
+        }
+      }
+    },
+    "oracle_reference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "sha256",
+        "approval"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Type: string. Required: yes. Cardinality: exactly one. Allowed values: relative filesystem path to oracle artifact."
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "description": "Type: string (hex). Required: yes. Cardinality: exactly one. Allowed values: 64-character lowercase SHA-256 hex digest."
+        },
+        "approval": {
+          "$ref": "#/$defs/approval_record",
+          "description": "Type: ApprovalRecord. Required: yes. Cardinality: exactly one. Allowed values: approval status and nullable provenance."
+        }
+      }
+    },
+        "approval_record": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "source",
+        "actor",
+        "at"
+      ],
+            "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "pending",
+            "approved"
+          ],
+          "description": "Type: string enum. Required: yes. Cardinality: exactly one. Allowed values: pending or approved. Absence means: the approval record is invalid."
+        },
+        "source": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Type: string or null. Required: yes. Cardinality: exactly one. Allowed values: identifier or provenance reference for approval, or null when pending."
+        },
+        "actor": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Type: string or null. Required: yes. Cardinality: exactly one. Allowed values: approver identifier or username, or null when pending."
+        },
+                "at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time",
+          "description": "Type: string (RFC 3339 date-time) or null. Required: yes. Cardinality: exactly one. Allowed values: timezone-aware timestamp of approval, or null when pending."
+                }
+            },
+            "allOf": [
+                {
+                    "if": {"properties": {"status": {"const": "approved"}}, "required": ["status"]},
+                    "then": {
+                        "properties": {
+                            "source": {"type": "string", "minLength": 1},
+                            "actor": {"type": "string", "minLength": 1},
+                            "at": {"type": "string", "format": "date-time"}
+                        }
+                    }
+                }
+            ]
+        }
+  }
+}

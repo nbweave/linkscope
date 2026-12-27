@@ -1,0 +1,43 @@
+{
+  "anchors": [
+    {
+      "anchor": "client example",
+      "dofollow_links": 8,
+      "first_seen": "2024-03-11T10:00:00Z",
+      "is_spam": false,
+      "last_seen": null,
+      "links_to_target": 10,
+      "lost_links": 1,
+      "new_links": 2,
+      "refdomains": 6,
+      "refpages": 9,
+      "top_domain_rating": 54.2
+    },
+    {
+      "anchor": "https://client.example/",
+      "dofollow_links": 20,
+      "first_seen": "2023-08-01T00:00:00Z",
+      "is_spam": false,
+      "last_seen": null,
+      "links_to_target": 40,
+      "lost_links": 4,
+      "new_links": 3,
+      "refdomains": 22,
+      "refpages": 35,
+      "top_domain_rating": 61.0
+    },
+    {
+      "anchor": "best widgets",
+      "dofollow_links": 2,
+      "first_seen": "2025-06-19T09:40:00Z",
+      "is_spam": false,
+      "last_seen": null,
+      "links_to_target": 3,
+      "lost_links": 0,
+      "new_links": 1,
+      "refdomains": 2,
+      "refpages": 3,
+      "top_domain_rating": 47.0
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "limits_and_usage": {
+    "subscription": "standard",
+    "units_limit_workspace": 400000,
+    "units_usage_workspace": 21437,
+    "units_limit_api_key": null,
+    "units_usage_api_key": 0,
+    "usage_reset_date": "2026-09-14",
+    "api_key_expiration_date": "2027-08-08T00:00:00Z"
+  }
+}

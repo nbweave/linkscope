@@ -1,0 +1,193 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://linkscope.example/schemas/classified.schema.json",
+  "title": "classified.json",
+  "description": "Output of module 2 (classifier). One record per donor domain per subject (client or competitor), reduced to the core contract fields plus is_spam and method. schema_version of this file is 1.0.0.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "run_id",
+    "produced_at",
+    "donors"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "description": "Type: string (semver MAJOR.MINOR.PATCH). Required: yes. Cardinality: exactly one. Allowed values: producers of this schema emit 1.0.0. Absence means: the document is invalid; consumers must not guess a version."
+    },
+    "run_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Type: string. Required: yes. Cardinality: exactly one. Allowed values: the run identifier assigned at launch. Absence means: the document is invalid. This is the document-level run id; per-donor run_id is not part of this reduction."
+    },
+    "produced_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Type: string, RFC 3339 date-time. Required: yes. Cardinality: exactly one. Allowed values: any timezone-aware timestamp. Absence means: the document is invalid."
+    },
+    "diagnostics": {
+      "type": "array",
+      "description": "Type: array of Diagnostic. Required: no. Cardinality: 0..n, unique codes recommended but not enforced. Allowed values: see Diagnostic. Absence means: the classifier raised no named warning.",
+      "items": {
+        "$ref": "#/$defs/diagnostic"
+      }
+    },
+    "donors": {
+      "type": "array",
+      "description": "Type: array of ClassifiedDonor. Required: yes. Cardinality: 0..n. Allowed values: one object per (subject_domain, donor_domain); duplicates are invalid. An empty array is a valid contract state (the subject profile has no live donors). Absence of the property itself is invalid. Repeat links from the same donor are not separate records.",
+      "items": {
+        "$ref": "#/$defs/classified_donor"
+      }
+    }
+  },
+  "$defs": {
+    "diagnostic": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["code"],
+      "properties": {
+        "code": {
+          "type": "string",
+          "enum": [
+            "OTHER_SHARE_ABOVE_THRESHOLD",
+            "LOW_CLASSIFICATION_COVERAGE",
+            "API_PARTIAL_DATA",
+            "NOT_MEASURED"
+          ],
+          "description": "Type: string enum. Required: yes. Cardinality: exactly one per diagnostic. Allowed values: the four codes this module can raise. Absence means: the diagnostic is invalid."
+        },
+        "subjects": {
+          "type": "array",
+          "description": "Type: array of domain strings. Required: no. Cardinality: 0..n. Allowed values: subject domains this diagnostic applies to. Absence means: the diagnostic is run-wide.",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "metric": {
+          "type": "string",
+          "enum": ["macro_f1", "pbn_precision"],
+          "description": "Type: string enum. Required: no. Cardinality: 0..1. Allowed values: macro_f1, pbn_precision. Present when code is NOT_MEASURED. Absence means: the diagnostic is not metric-specific."
+        },
+        "detail": {
+          "type": "string",
+          "description": "Type: string. Required: no. Cardinality: 0..1. Allowed values: free text, no closed vocabulary. Absence means: code alone is the message."
+        }
+      }
+    },
+    "classification_category": {
+      "type": "string",
+      "enum": [
+        "crowd",
+        "articles",
+        "submits",
+        "pbn",
+        "web3",
+        "regional_directory",
+        "other"
+      ],
+      "description": "Type: string enum. Allowed values: the six primary donor taxonomy categories plus other. homepage is a placement flag, not a category."
+    },
+    "classified_donor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "subject_domain",
+        "donor_domain",
+        "primary_category",
+        "all_categories",
+        "placement",
+        "is_spam",
+        "is_sitewide",
+        "confidence",
+        "pbn_score",
+        "needs_human_review",
+        "evidence",
+        "method",
+        "rules_version"
+      ],
+      "properties": {
+        "subject_domain": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Type: string (host, no scheme). Required: yes. Cardinality: exactly one. Allowed values: the client or competitor domain whose backlink profile this donor belongs to. Absence means: the record cannot be attributed and type shares in analysis.json cannot be computed."
+        },
+        "donor_domain": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Type: string (registrable domain, eTLD+1, or free-platform subdomain). Required: yes. Cardinality: exactly one. Allowed values: a host, no scheme. Absence means: the record is invalid. Classification unit is the donor domain, not the individual link."
+        },
+        "primary_category": {
+          "$ref": "#/$defs/classification_category",
+          "description": "Type: string enum (classification_category). Required: yes. Cardinality: exactly one. Allowed values: crowd, articles, submits, pbn, web3, regional_directory, other. Assigned by the cascade and the priority pbn > web3 > regional_directory > crowd > articles > submits. Absence means: the record is invalid. other means the donor was not recognised."
+        },
+        "all_categories": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "description": "Type: array of classification_category. Required: yes. Cardinality: 1..7, unique. Allowed values: the same enum as primary_category. Must include primary_category. Absence of the property is invalid. An array of one means no secondary types were found.",
+          "items": {
+            "$ref": "#/$defs/classification_category"
+          }
+        },
+        "subcategory": {
+          "type": ["string", "null"],
+          "description": "Type: string or null. Required: no. Cardinality: 0..1. Allowed values: a subtype token when one was assigned (examples include forum, qa, guest_post, pr_news, business_directory, social, article, blockchain_publishing, web2_property). Absence or null means: no subtype was assigned."
+        },
+        "placement": {
+          "type": "string",
+          "enum": ["homepage", "inner"],
+          "description": "Type: string enum. Required: yes. Cardinality: exactly one. Allowed values: homepage (normalised url_from is the donor root), inner (any other page). Absence means: the record is invalid. This is a placement flag, not a seventh category. When a donor has mixed placements, the representative link's placement is stored."
+        },
+        "is_spam": {
+          "type": "boolean",
+          "description": "Type: boolean. Required: yes. Cardinality: exactly one. Allowed values: true if Ahrefs marked the donor is_spam, false otherwise. Absence means: the record is invalid. Spam is a segment overlay, not a category. This classification sample feeds category and spam type shares, but never supplies population metrics 3 and 11 or tariff gap G."
+        },
+        "is_sitewide": {
+          "type": "boolean",
+          "description": "Type: boolean. Required: yes. Cardinality: exactly one. Allowed values: true if the link is treated as sitewide (footer/sidebar / many pages), false otherwise. Absence means: the record is invalid."
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Type: number. Required: yes. Cardinality: exactly one. Allowed values: closed interval [0, 1]. Absence means: the record is invalid. Thresholds that flip needs_human_review live in the classifier, not in this contract."
+        },
+        "pbn_score": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Type: number. Required: yes. Cardinality: exactly one. Allowed values: closed interval [0, 1], probabilistic score, not a binary flag. Absence means: the record is invalid. Always present; non-PBN donors carry a low score, not a missing field."
+        },
+        "needs_human_review": {
+          "type": "boolean",
+          "description": "Type: boolean. Required: yes. Cardinality: exactly one. Allowed values: true or false. Absence means: the record is invalid. true does not change primary_category; it marks the record for review."
+        },
+        "evidence": {
+          "type": "array",
+          "description": "Type: array of strings. Required: yes. Cardinality: 0..n. Allowed values: free-text signal names (examples: high_DR_zero_traffic, thin_content, viewtopic.php). Absence of the property is invalid. An empty array means: the decision has no recorded signal (allowed, typically with needs_human_review true).",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "method": {
+          "type": "string",
+          "enum": ["rule", "ml", "llm", "human"],
+          "description": "Type: string enum. Required: yes. Cardinality: exactly one. Allowed values: rule (deterministic layer), ml (tabular model), llm (language model), human (manual label). Absence means: the record is invalid."
+        },
+        "rules_version": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Type: string. Required: yes. Cardinality: exactly one. Allowed values: a version token of the rule set that produced this record (semver recommended). Absence means: the record is invalid."
+        },
+        "model_version": {
+          "type": ["string", "null"],
+          "description": "Type: string or null. Required: no. Cardinality: 0..1. Allowed values: a version token of the ML or LLM model. Absence or null means: no model participated (the MVP 1-4 state: rules only). Must be absent or null when method is rule or human."
+        }
+      }
+    }
+  }
+}

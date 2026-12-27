@@ -1,0 +1,5 @@
+# Remote deployment files run under bash/systemd and must keep LF on every checkout.
+deploy/**/*.sh text eol=lf
+deploy/**/*.in text eol=lf
+deploy/**/*.toml text eol=lf
+deploy/**/*.example text eol=lf

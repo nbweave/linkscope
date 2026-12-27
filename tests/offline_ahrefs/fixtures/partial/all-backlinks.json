@@ -1,0 +1,9 @@
+{
+  "backlinks": [
+    {
+      "url_from": "https://donor-1.example/post/how-to",
+      "root_name_source": "donor-1.example",
+      "link_type": "text"
+    }
+  ]
+}

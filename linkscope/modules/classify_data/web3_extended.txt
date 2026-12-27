@@ -1,0 +1,6 @@
+# Explicitly designated Web 3.0 / decentralized publishing hosts.
+# Виды "вики / доски / документы" без имён сюда не входят.
+notion.so
+notion.site
+sites.google.com
+slideshare.net

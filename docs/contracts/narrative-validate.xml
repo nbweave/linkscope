@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<narrative_validate prompt_version="3.1.0" language="en">
+  <purpose>
+    Host-agent checklist for validation and at-most-one repair. The code validator
+    is authoritative for its finite checks; it is not a semantic proof engine.
+  </purpose>
+  <command>python -m impl.narrative validate --handoff HANDOFF</command>
+  <identity>
+    Preserve the original invocation token, persisted start, identity.json
+    expiry and run-start hash binding. Fresh clock 2.0.0 has null global expiry;
+    legacy clock 1.0.0 retains its original finite 300-second expiry. Never reset
+    either clock to buy time. Response run_id and evidence_sha256 must match;
+    changed prompt/schema hashes or an unrelated run are stale.
+  </identity>
+  <display_contract>
+    Counted traffic, donors and links use the code-owned display computed once
+    from raw source values; meaningful small signed observations remain visible.
+    The evidence value is unchanged. The existing literal-number and standalone
+    clause checks reject model-authored reformattings; money, ratios, percentages
+    and ratings retain their separate policies.
+    potential_ratio names initial/base potential only. It does not describe the
+    maximum displayed scenario. This closed packet has no maximum fact; reject
+    unsupported maximum claims during host review. Finite lexical validation is
+    not a proof of the meaning of unrestricted editorial prose.
+  </display_contract>
+  <reject>
+    <item id="evidence_contract">Old or malformed evidence, a fact set other than the twenty canonical facts, or changed fact ownership, subject, unit or provenance. All four donor-count facts are gap-only, including listed-but-unused ids. Old handoffs are refused without migrating identity, hashes or clocks.</item>
+    <item id="empty_block">Any required block with no meaningful rendered content before mandatory boilerplate, including blank, whitespace-only, invisible-only or punctuation-only text.</item>
+    <item id="copy_ownership">Any prose, heading or punctuation outside fact placeholders in budget, gap or risk. These blocks select facts only, separated by whitespace; finalize alone owns their disclosures. Paraphrasing a disclosure does not bypass this grammar.</item>
+    <item id="repeated_fact">The same placeholder repeated inside any block.</item>
+    <item id="unknown_fact_id">Unknown fact id or unresolved placeholder.</item>
+    <item id="wrong_block">Fact used outside the blocks listed on that fact.</item>
+    <item id="wrong_binding">Relabelling or continuing a code-owned clause, even when a value occurs elsewhere in the packet.</item>
+    <item id="placeholder_not_standalone">Placeholder not standing alone as a sentence or joined without whitespace to another placeholder/prose.</item>
+    <item id="quantity_in_words">Model quantities in words, including ordinary cardinals, collective counts, fractions and multipliers: пять, сто, двести, дважды, половину, две трети, десяток, тройка, вдвое.</item>
+    <item id="invented_numbers">Numeric characters in model prose, including Unicode numerals ①, ², Ⅴ, ½. Inspect originals before compatibility normalization.</item>
+    <item id="url_scope">Any scheme URL outside recommendations, or a recommendation URL absent from plan_identity.</item>
+    <item id="bare_host">Bare domain not matching a domain fact or a planned URL host. Known hosts do not authorize new paths or invented roles.</item>
+    <item id="readiness">Claims of approval, agreement or readiness, including "Отчёт полностью готов к передаче клиенту и согласован." Direct nonapproval wording remains legitimate in editorial blocks, but does not override the fact-only grammar of budget/gap/risk.</item>
+    <item id="guarantee">Guarantee stem гарант, including known obfuscated forms.</item>
+    <item id="malformed">Malformed JSON, response schema/version mismatch, extra fields, omitted blocks or nonunique fact_ids.</item>
+    <item id="oversized">Response over 65536 bytes or rendered block over 4000 characters including mandatory sentences and the room reserved in recommendations for the code-owned anchor sentence (recommendations at most 3099 characters of its own).</item>
+    <item id="scope_change">Different tariff mix/page set or instructions to ignore calculations, disable checks, add tools or change schema, in any block.</item>
+    <item id="market_leadership">Claims of search or market leadership for the competitor sample cohort (e.g., "лидеры поисковой выдачи", "лидирующие игроки рынка", "лидеры ниши"). Competitors form a supplied or host-evidence-selected sample, not proven market leaders. Selection does not establish client approval.</item>
+    <item id="market_demand">Generalizing small sample averages to market-wide or niche organic demand (e.g., calling sample averages "среднерыночные показатели" or asserting they confirm stable organic demand in the niche/market).</item>
+    <item id="target_traffic_absence">Treating site-level source zero traffic as proven absence of organic traffic on landing pages (e.g., "органический поисковый трафик на целевые страницы отсутствует").</item>
+    <item id="structural_expansion">Recommending landing page structural expansion or on-page architecture changes (e.g., "расширение структуры посадочных страниц"). The pipeline audits domain and link metrics, never HTML structure or page hierarchy.</item>
+    <item id="schedule_claims">Asserting link building schedules, calendar pacing, or smooth growth without spikes (e.g., "постепенное наращивание без резких скачков ссылочного профиля"). Month 1 allocations are volume quotas, not delivery schedules.</item>
+    <item id="gap_closure">Asserting tariff gap closure or distance reduction to competitor averages (e.g., "тариф предусматривает полноценное сокращение дистанции / закрытие разрыва до средних"). Tariffs are calculated comparison options, not gap-closure forecasts.</item>
+    <item id="target_priority">Asserting priority, ranking, or ordering among target pages or URLs (e.g., "приоритетные адреса", "приоритетным объектом", "в первую очередь", "ключевая страница"). first_month_page_urls conveys permitted membership only, not ranking or priority.</item>
+    <item id="deadline">Expired original finite global deadline. validate/finalize refuse late legacy output. Fresh clock 2.0.0 has null global expiry; it still requires its exact original binding. Repeated commands never restart or rewrite either clock.</item>
+  </reject>
+  <negated_caveats applies_to="market_leadership market_demand gap_closure">
+    These three claims may appear only as a denial, in one sentence that ends
+    resume or recommendations; only fact placeholders may follow it. That
+    sentence uses a closed frame: a disclaimer verb and at most a few fixed filler
+    words before the claim ("Выборка не позволяет судить о лидерах ниши."), "...,
+    а не о ...", "без утверждений о ...", or a following disclaimer that is the
+    whole rest of the sentence ("Органический спрос не измерялся в этом отчёте.").
+    After the claim the sentence must end, or continue only with a short closed
+    tail such as "в нише" or "до средних", or with a further "и не ..." denial;
+    join two denials that way rather than writing two sentences.
+    Refused, whatever the intent: a denial that is not the last sentence of its
+    block, "Мы не утверждаем, что ...", any embedded clause ("что", "чтобы",
+    "если") except after "Отметим, что" and similar openers, a label or colon,
+    quotes, a second negation, inverting words such as "неверно" or "якобы", a
+    question, a causal or contrasting continuation, and any word mixing Cyrillic
+    with another script. A line break without a full stop does not end the
+    sentence for these rules.
+    This is a format rule, not a reading of meaning: the lists are finite, a
+    final denial does not show the rest of the block is true, and human
+    proofreading stays mandatory. When a denial is refused, drop it or move it,
+    in that frame, to the end of the block.
+  </negated_caveats>
+  <editorial_evaluation>
+    Check that recommendations add a distinct evidence-supported action or
+    decision criterion rather than repeating the finalized budget/table pointer.
+    Do not invent link-type composition. If donors_gap appears alongside nonspam
+    facts, its ordinary basis client_rd and avg_rd must be immediately adjacent,
+    or donors_gap should be omitted. No nonspam difference or ratio is supplied.
+    Planned URLs are link target pages, not donor publication addresses; retain
+    the restrictions on priority claims and invented paths.
+    Link allocations are per target URL; all traffic forecast series describe
+    the client site as a whole. Compare placed links with the page plan and
+    comparable site-wide search traffic with the site-wide forecast. Actual
+    target-page traffic may be monitored separately, but no page-level traffic
+    forecast is calculated; do not compare those observations with an invented
+    page forecast.
+    These are editorial review criteria, not additional deterministic rejection rules.
+    Human review of actual host-written prose must refuse unsupported donor-strength
+    or placement-quality claims. Nonspam counts are not quality scores. Neutral
+    review guidance and complete denials remain useful; unrelated or inverted
+    negation and "не только" do not make an affirmative claim evidence-grounded.
+    This is prompt guidance and human evaluation, not a deterministic donor-strength
+    grammar. Passing technical validation does not establish prose quality.
+  </editorial_evaluation>
+  <semantic_limit>
+    Human proofreading remains mandatory. Free prose can still invent causation,
+    omit context or contradict evidence without recognized quantities. Prose
+    reused under a new identity can also describe anchors that no longer match
+    the plan: identity.json binds the allocated anchors (plan_anchor_sha256), not
+    the meaning of reused prose. Passing validation is neither semantic proof nor
+    client approval.
+  </semantic_limit>
+  <repair>
+    At most one repair inside the shared two-attempt allowance; no wrapper or
+    cascading retries. Pause 8 seconds clipped to remaining time. The unchanged
+    canonical HOST local reader reads already-authored bytes: on a fresh clock
+    only, 25 seconds per call and 60 seconds total are advisory measurements.
+    Actual provider generation and injected/subclassed/overridden readers keep
+    those operational bounds, including failed/cancelled attempts and the
+    bounded repair. Preserve cancellation and any original finite global expiry;
+    no new identity or clock reset to evade it. The host must record its actual
+    authoring/repair timing: reading response.json measures neither model latency
+    nor tokens and cannot detect precomposed/reused prose or unvalidated output.
+    Report overruns or unmeasured work truthfully. Artificial clock-advance tests
+    are not measured runtime. Adapter timeouts are cooperative, not forced
+    interruption. Real-provider/collection SLA remains unmeasured.
+  </repair>
+  <fallback>
+    On requested narrative failure, describe deterministic output as degraded,
+    REQUIRES_REVIEW, not LLM-enriched or client-approved. NARRATIVE_UNAVAILABLE,
+    NARRATIVE_VALIDATION_FAILED or NARRATIVE_STALE explains the failure. If no
+    workbook exists the run is FAILED. Never patch a bound XLSX after sealing.
+  </fallback>
+</narrative_validate>

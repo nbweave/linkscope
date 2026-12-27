@@ -1,0 +1,345 @@
+{
+  "contract": "tariffs.json",
+  "tz_section": "3.2 / 7",
+  "source": {
+    "file": "sample-manual-analysis.xlsx",
+    "sheet": "Сравнение на равные страницы",
+    "blocks": "L2:N27 standard, P2:R27 with other types"
+  },
+  "client": "client-gaming.example",
+  "geo": "tier1",
+  "currency": "USD",
+  "vertical": "high_competition",
+  "unit_prices_implied_usd": {
+    "crowd": 6.0,
+    "article": 300.0,
+    "submit": 2.5,
+    "homepage": null,
+    "pbn": null,
+    "catalog": 6.0,
+    "homepage_drops": 120.0,
+    "quality_drops": 60.0,
+    "mini_pbn": 2.5
+  },
+  "unit_prices_high_competition_usd": {
+    "crowd": 6,
+    "submit": 2.5,
+    "catalog": 6,
+    "article": 360
+  },
+  "minimum_budget_usd": 500,
+  "packages": {
+    "standard_types": {
+      "minimal": {
+        "name": "Starter",
+        "types": {
+          "crowd": {
+            "quantity": 40,
+            "line_total_usd": 240,
+            "implied_unit_price_usd": 6.0,
+            "quantity_cell": "Сравнение на равные страницы!M3",
+            "line_total_cell": "Сравнение на равные страницы!N3"
+          },
+          "article": {
+            "quantity": 28,
+            "line_total_usd": 8400,
+            "implied_unit_price_usd": 300.0,
+            "quantity_cell": "Сравнение на равные страницы!M4",
+            "line_total_cell": "Сравнение на равные страницы!N4"
+          },
+          "submit": {
+            "quantity": 144,
+            "line_total_usd": 360,
+            "implied_unit_price_usd": 2.5,
+            "quantity_cell": "Сравнение на равные страницы!M5",
+            "line_total_cell": "Сравнение на равные страницы!N5"
+          },
+          "homepage": {
+            "quantity": 0,
+            "line_total_usd": 0,
+            "implied_unit_price_usd": null,
+            "quantity_cell": "Сравнение на равные страницы!M6",
+            "line_total_cell": "Сравнение на равные страницы!N6"
+          },
+          "pbn": {
+            "quantity": 0,
+            "line_total_usd": 0,
+            "implied_unit_price_usd": null,
+            "quantity_cell": "Сравнение на равные страницы!M7",
+            "line_total_cell": "Сравнение на равные страницы!N7"
+          },
+          "catalog": {
+            "quantity": 0,
+            "line_total_usd": 0,
+            "implied_unit_price_usd": null,
+            "quantity_cell": "Сравнение на равные страницы!M8",
+            "line_total_cell": "Сравнение на равные страницы!N8"
+          }
+        },
+        "total_usd": 9000,
+        "total_cell": "Сравнение на равные страницы!N9"
+      },
+      "basic": {
+        "name": "Standard",
+        "types": {
+          "crowd": {
+            "quantity": 40,
+            "line_total_usd": 240,
+            "implied_unit_price_usd": 6.0,
+            "quantity_cell": "Сравнение на равные страницы!M12",
+            "line_total_cell": "Сравнение на равные страницы!N12"
+          },
+          "article": {
+            "quantity": 38,
+            "line_total_usd": 11400,
+            "implied_unit_price_usd": 300.0,
+            "quantity_cell": "Сравнение на равные страницы!M13",
+            "line_total_cell": "Сравнение на равные страницы!N13"
+          },
+          "submit": {
+            "quantity": 144,
+            "line_total_usd": 360,
+            "implied_unit_price_usd": 2.5,
+            "quantity_cell": "Сравнение на равные страницы!M14",
+            "line_total_cell": "Сравнение на равные страницы!N14"
+          },
+          "homepage": {
+            "quantity": 0,
+            "line_total_usd": 0,
+            "implied_unit_price_usd": null,
+            "quantity_cell": "Сравнение на равные страницы!M15",
+            "line_total_cell": "Сравнение на равные страницы!N15"
+          },
+          "pbn": {
+            "quantity": 0,
+            "line_total_usd": 0,
+            "implied_unit_price_usd": null,
+            "quantity_cell": "Сравнение на равные страницы!M16",
+            "line_total_cell": "Сравнение на равные страницы!N16"
+          },
+          "catalog": {
+            "quantity": 0,
+            "line_total_usd": 0,
+            "implied_unit_price_usd": null,
+            "quantity_cell": "Сравнение на равные страницы!M17",
+            "line_total_cell": "Сравнение на равные страницы!N17"
+          }
+        },
+        "total_usd": 12000,
+        "total_cell": "Сравнение на равные страницы!N18"
+      },
+      "maximum": {
+        "name": "Growth",
+        "types": {
+          "crowd": {
+            "quantity": 60,
+            "line_total_usd": 360,
+            "implied_unit_price_usd": 6.0,
+            "quantity_cell": "Сравнение на равные страницы!M21",
+            "line_total_cell": "Сравнение на равные страницы!N21"
+          },
+          "article": {
+            "quantity": 47,
+            "line_total_usd": 14100,
+            "implied_unit_price_usd": 300.0,
+            "quantity_cell": "Сравнение на равные страницы!M22",
+            "line_total_cell": "Сравнение на равные страницы!N22"
+          },
+          "submit": {
+            "quantity": 168,
+            "line_total_usd": 420,
+            "implied_unit_price_usd": 2.5,
+            "quantity_cell": "Сравнение на равные страницы!M23",
+            "line_total_cell": "Сравнение на равные страницы!N23"
+          },
+          "homepage": {
+            "quantity": 0,
+            "line_total_usd": 0,
+            "implied_unit_price_usd": null,
+            "quantity_cell": "Сравнение на равные страницы!M24",
+            "line_total_cell": "Сравнение на равные страницы!N24"
+          },
+          "pbn": {
+            "quantity": 0,
+            "line_total_usd": 0,
+            "implied_unit_price_usd": null,
+            "quantity_cell": "Сравнение на равные страницы!M25",
+            "line_total_cell": "Сравнение на равные страницы!N25"
+          },
+          "catalog": {
+            "quantity": 20,
+            "line_total_usd": 120,
+            "implied_unit_price_usd": 6.0,
+            "quantity_cell": "Сравнение на равные страницы!M26",
+            "line_total_cell": "Сравнение на равные страницы!N26"
+          }
+        },
+        "total_usd": 15000,
+        "total_cell": "Сравнение на равные страницы!N27"
+      }
+    },
+    "with_other_types": {
+      "minimal": {
+        "name": "Starter",
+        "types": {
+          "crowd": {
+            "quantity": 40,
+            "line_total_usd": 240,
+            "implied_unit_price_usd": 6.0,
+            "quantity_cell": "Сравнение на равные страницы!Q3",
+            "line_total_cell": "Сравнение на равные страницы!R3"
+          },
+          "article": {
+            "quantity": 15,
+            "line_total_usd": 4500,
+            "implied_unit_price_usd": 300.0,
+            "quantity_cell": "Сравнение на равные страницы!Q4",
+            "line_total_cell": "Сравнение на равные страницы!R4"
+          },
+          "submit": {
+            "quantity": 156,
+            "line_total_usd": 390,
+            "implied_unit_price_usd": 2.5,
+            "quantity_cell": "Сравнение на равные страницы!Q5",
+            "line_total_cell": "Сравнение на равные страницы!R5"
+          },
+          "homepage_drops": {
+            "quantity": 15,
+            "line_total_usd": 1800,
+            "implied_unit_price_usd": 120.0,
+            "quantity_cell": "Сравнение на равные страницы!Q6",
+            "line_total_cell": "Сравнение на равные страницы!R6"
+          },
+          "quality_drops": {
+            "quantity": 30,
+            "line_total_usd": 1800,
+            "implied_unit_price_usd": 60.0,
+            "quantity_cell": "Сравнение на равные страницы!Q7",
+            "line_total_cell": "Сравнение на равные страницы!R7"
+          },
+          "mini_pbn": {
+            "quantity": 108,
+            "line_total_usd": 270,
+            "implied_unit_price_usd": 2.5,
+            "quantity_cell": "Сравнение на равные страницы!Q8",
+            "line_total_cell": "Сравнение на равные страницы!R8"
+          }
+        },
+        "total_usd": 9000,
+        "total_cell": "Сравнение на равные страницы!R9"
+      },
+      "basic": {
+        "name": "Standard",
+        "types": {
+          "crowd": {
+            "quantity": 40,
+            "line_total_usd": 240,
+            "implied_unit_price_usd": 6.0,
+            "quantity_cell": "Сравнение на равные страницы!Q12",
+            "line_total_cell": "Сравнение на равные страницы!R12"
+          },
+          "article": {
+            "quantity": 22,
+            "line_total_usd": 6600,
+            "implied_unit_price_usd": 300.0,
+            "quantity_cell": "Сравнение на равные страницы!Q13",
+            "line_total_cell": "Сравнение на равные страницы!R13"
+          },
+          "submit": {
+            "quantity": 130,
+            "line_total_usd": 325,
+            "implied_unit_price_usd": 2.5,
+            "quantity_cell": "Сравнение на равные страницы!Q14",
+            "line_total_cell": "Сравнение на равные страницы!R14"
+          },
+          "homepage_drops": {
+            "quantity": 20,
+            "line_total_usd": 2400,
+            "implied_unit_price_usd": 120.0,
+            "quantity_cell": "Сравнение на равные страницы!Q15",
+            "line_total_cell": "Сравнение на равные страницы!R15"
+          },
+          "quality_drops": {
+            "quantity": 36,
+            "line_total_usd": 2160,
+            "implied_unit_price_usd": 60.0,
+            "quantity_cell": "Сравнение на равные страницы!Q16",
+            "line_total_cell": "Сравнение на равные страницы!R16"
+          },
+          "mini_pbn": {
+            "quantity": 110,
+            "line_total_usd": 275,
+            "implied_unit_price_usd": 2.5,
+            "quantity_cell": "Сравнение на равные страницы!Q17",
+            "line_total_cell": "Сравнение на равные страницы!R17"
+          }
+        },
+        "total_usd": 12000,
+        "total_cell": "Сравнение на равные страницы!R18"
+      },
+      "maximum": {
+        "name": "Growth",
+        "types": {
+          "crowd": {
+            "quantity": 60,
+            "line_total_usd": 360,
+            "implied_unit_price_usd": 6.0,
+            "quantity_cell": "Сравнение на равные страницы!Q21",
+            "line_total_cell": "Сравнение на равные страницы!R21"
+          },
+          "article": {
+            "quantity": 28,
+            "line_total_usd": 8400,
+            "implied_unit_price_usd": 300.0,
+            "quantity_cell": "Сравнение на равные страницы!Q22",
+            "line_total_cell": "Сравнение на равные страницы!R22"
+          },
+          "submit": {
+            "quantity": 144,
+            "line_total_usd": 360,
+            "implied_unit_price_usd": 2.5,
+            "quantity_cell": "Сравнение на равные страницы!Q23",
+            "line_total_cell": "Сравнение на равные страницы!R23"
+          },
+          "homepage_drops": {
+            "quantity": 25,
+            "line_total_usd": 3000,
+            "implied_unit_price_usd": 120.0,
+            "quantity_cell": "Сравнение на равные страницы!Q24",
+            "line_total_cell": "Сравнение на равные страницы!R24"
+          },
+          "quality_drops": {
+            "quantity": 43,
+            "line_total_usd": 2580,
+            "implied_unit_price_usd": 60.0,
+            "quantity_cell": "Сравнение на равные страницы!Q25",
+            "line_total_cell": "Сравнение на равные страницы!R25"
+          },
+          "mini_pbn": {
+            "quantity": 120,
+            "line_total_usd": 300,
+            "implied_unit_price_usd": 2.5,
+            "quantity_cell": "Сравнение на равные страницы!Q26",
+            "line_total_cell": "Сравнение на равные страницы!R26"
+          }
+        },
+        "total_usd": 15000,
+        "total_cell": "Сравнение на равные страницы!R27"
+      }
+    }
+  },
+  "real": null,
+  "recommended": null,
+  "target_donors_D": null,
+  "retention_k": null,
+  "in_budget_range": null,
+  "_unresolved": [
+    "Scale tariff absent",
+    "D and k absent; do not back-solve them from the 9k/12k/15k totals",
+    "article implied 300 USD vs TZ 7.2 high_competition 360 USD",
+    "second package types (ломы, качественные ломы, мини PBN) have no TZ 7.2 prices",
+    "quantities are typed, not produced by the 7.3 / 7.5 algorithm",
+    "no client budget field, so in_budget_range cannot be evaluated",
+    "no recommended-tariff cell"
+  ]
+}

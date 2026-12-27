@@ -1,0 +1,1870 @@
+{
+  "contract": "classifier-rules-synthetic-audit-v1",
+  "purpose": "Exact previously reported 36 synthetic regression cases; no independent accuracy measurement. Every case is retained in both denominators.",
+  "base_sha": "22008bd4e916ece9f08ef52ac0ce0c25b906f835",
+  "baseline_module_source": "git show :linkscope/modules/classify_rules.py",
+  "baseline_rules_version": "0.1.3",
+  "baseline_module_sha256": "412b7a4cf39b6e02534c01ff6446eaececdf12d9bd73db579787c968e82a0ba2",
+  "candidate_rules_version": "0.1.4",
+  "candidate_module_sha256": "b7a3d38fdb064406e1d5ce38c1b0656f3cdb1447147a973552bdaa8bd8af217e",
+  "summary": {
+    "denominator": 36,
+    "before_named": 21,
+    "after_named": 25,
+    "changed": 18,
+    "supported_additions": 11,
+    "false_positive_removals": 7,
+    "synthetic_expected_matches_before": 18,
+    "synthetic_expected_matches_after": 36,
+    "semantic_accuracy": "NOT_MEASURED"
+  },
+  "cases": [
+    {
+      "case": "forum",
+      "url": "https://plain.example/forum",
+      "taxonomy": "b501",
+      "expected": "crowd",
+      "index": 0,
+      "input_features": {
+        "host": "plain.example",
+        "donor_domain": "plain.example",
+        "path": "/forum",
+        "query": "",
+        "fragment": "",
+        "url_from": "https://plain.example/forum",
+        "placement": "inner",
+        "is_content": true,
+        "page_types": [],
+        "page_categories": [],
+        "powered_by": [],
+        "link_type": "text",
+        "is_root_source": null,
+        "is_ugc": null,
+        "is_dofollow": true,
+        "is_form": false
+      },
+      "input_donor": {
+        "url_from": "https://plain.example/forum",
+        "root_name_source": "plain.example",
+        "is_content": true,
+        "is_dofollow": true,
+        "is_spam": false,
+        "link_type": "text"
+      },
+      "before": "other",
+      "before_hits": [],
+      "after": "crowd",
+      "after_hits": [
+        {
+          "category": "crowd",
+          "subcategory": "forum",
+          "evidence": [
+            "forum"
+          ],
+          "confidence": 0.8,
+          "rule_id": "crowd_url",
+          "needs_review": false
+        }
+      ]
+    },
+    {
+      "case": "forum/",
+      "url": "https://plain.example/forum/",
+      "taxonomy": "b501",
+      "expected": "crowd",
+      "index": 1,
+      "input_features": {
+        "host": "plain.example",
+        "donor_domain": "plain.example",
+        "path": "/forum/",
+        "query": "",
+        "fragment": "",
+        "url_from": "https://plain.example/forum/",
+        "placement": "inner",
+        "is_content": true,
+        "page_types": [],
+        "page_categories": [],
+        "powered_by": [],
+        "link_type": "text",
+        "is_root_source": null,
+        "is_ugc": null,
+        "is_dofollow": true,
+        "is_form": false
+      },
+      "input_donor": {
+        "url_from": "https://plain.example/forum/",
+        "root_name_source": "plain.example",
+        "is_content": true,
+        "is_dofollow": true,
+        "is_spam": false,
+        "link_type": "text"
+      },
+      "before": "crowd",
+      "before_hits": [
+        {
+          "category": "crowd",
+          "subcategory": "forum",
+          "evidence": [
+            "forum"
+          ],
+          "confidence": 0.8,
+          "rule_id": "crowd_url",
+          "needs_review": false
+        }
+      ],
+      "after": "crowd",
+      "after_hits": [
+        {
+          "category": "crowd",
+          "subcategory": "forum",
+          "evidence": [
+            "forum"
+          ],
+          "confidence": 0.8,
+          "rule_id": "crowd_url",
+          "needs_review": false
+        }
+      ]
+    },
+    {
+      "case": "forums",
+      "url": "https://plain.example/forums",
+      "taxonomy": "b501",
+      "expected": "crowd",
+      "index": 2,
+      "input_features": {
+        "host": "plain.example",
+        "donor_domain": "plain.example",
+        "path": "/forums",
+        "query": "",
+        "fragment": "",
+        "url_from": "https://plain.example/forums",
+        "placement": "inner",
+        "is_content": true,
+        "page_types": [],
+        "page_categories": [],
+        "powered_by": [],
+        "link_type": "text",
+        "is_root_source": null,
+        "is_ugc": null,
+        "is_dofollow": true,
+        "is_form": false
+      },
+      "input_donor": {
+        "url_from": "https://plain.example/forums",
+        "root_name_source": "plain.example",
+        "is_content": true,
+        "is_dofollow": true,
+        "is_spam": false,
+        "link_type": "text"
+      },
+      "before": "other",
+      "before_hits": [],
+      "after": "crowd",
+      "after_hits": [
+        {
+          "category": "crowd",
+          "subcategory": "forum",
+          "evidence": [
+            "forums"
+          ],
+          "confidence": 0.8,
+          "rule_id": "crowd_url",
+          "needs_review": false
+        }
+      ]
+    },
+    {
+      "case": "forums/",
+      "url": "https://plain.example/forums/",
+      "taxonomy": "b501",
+      "expected": "crowd",
+      "index": 3,
+      "input_features": {
+        "host": "plain.example",
+        "donor_domain": "plain.example",
+        "path": "/forums/",
+        "query": "",
+        "fragment": "",
+        "url_from": "https://plain.example/forums/",
+        "placement": "inner",
+        "is_content": true,
+        "page_types": [],
+        "page_categories": [],
+        "powered_by": [],
+        "link_type": "text",
+        "is_root_source": null,
+        "is_ugc": null,
+        "is_dofollow": true,
+        "is_form": false
+      },
+      "input_donor": {
+        "url_from": "https://plain.example/forums/",
+        "root_name_source": "plain.example",
+        "is_content": true,
+        "is_dofollow": true,
+        "is_spam": false,
+        "link_type": "text"
+      },
+      "before": "crowd",
+      "before_hits": [
+        {
+          "category": "crowd",
+          "subcategory": "forum",
+          "evidence": [
+            "forums"
+          ],
+          "confidence": 0.8,
+          "rule_id": "crowd_url",
+          "needs_review": false
+        }
+      ],
+      "after": "crowd",
+      "after_hits": [
+        {
+          "category": "crowd",
+          "subcategory": "forum",
+          "evidence": [
+            "forums"
+          ],
+          "confidence": 0.8,
+          "rule_id": "crowd_url",
+          "needs_review": false
+        }
+      ]
+    },
+    {
+      "case": "questions",
+      "url": "https://plain.example/questions",
+      "taxonomy": "b501",
+      "expected": "crowd",
+      "index": 4,
+      "input_features": {
+        "host": "plain.example",
+        "donor_domain": "plain.example",
+        "path": "/questions",
+        "query": "",
+        "fragment": "",
+        "url_from": "https://plain.example/questions",
+        "placement": "inner",
+        "is_content": true,
+        "page_types": [],
+        "page_categories": [],
+        "powered_by": [],
+        "link_type": "text",
+        "is_root_source": null,
+        "is_ugc": null,
+        "is_dofollow": true,
+        "is_form": false
+      },
+      "input_donor": {
+        "url_from": "https://plain.example/questions",
+        "root_name_source": "plain.example",
+        "is_content": true,
+        "is_dofollow": true,
+        "is_spam": false,
+        "link_type": "text"
+      },
+      "before": "other",
+      "before_hits": [],
+      "after": "crowd",
+      "after_hits": [
+        {
+          "category": "crowd",
+          "subcategory": "qa",
+          "evidence": [
+            "questions"
+          ],
+          "confidence": 0.8,
+          "rule_id": "crowd_url",
+          "needs_review": false
+        }
+      ]
+    },
+    {
+      "case": "questions/",
+      "url": "https://plain.example/questions/",
+      "taxonomy": "b501",
+      "expected": "crowd",
+      "index": 5,
+      "input_features": {
+        "host": "plain.example",
+        "donor_domain": "plain.example",
+        "path": "/questions/",
+        "query": "",
+        "fragment": "",
+        "url_from": "https://plain.example/questions/",
+        "placement": "inner",
+        "is_content": true,
+        "page_types": [],
+        "page_categories": [],
+        "powered_by": [],
+        "link_type": "text",
+        "is_root_source": null,
+        "is_ugc": null,
+        "is_dofollow": true,
+        "is_form": false
+      },
+      "input_donor": {
+        "url_from": "https://plain.example/questions/",
+        "root_name_source": "plain.example",
+        "is_content": true,
+        "is_dofollow": true,
+        "is_spam": false,
+        "link_type": "text"
+      },
+      "before": "crowd",
+      "before_hits": [
+        {
+          "category": "crowd",
+          "subcategory": "qa",
+          "evidence": [
+            "questions"
+          ],
+          "confidence": 0.8,
+          "rule_id": "crowd_url",
+          "needs_review": false
+        }
+      ],
+      "after": "crowd",
+      "after_hits": [
+        {
+          "category": "crowd",
+          "subcategory": "qa",
+          "evidence": [
+            "questions"
+          ],
+          "confidence": 0.8,
+          "rule_id": "crowd_url",
+          "needs_review": false
+        }
+      ]
+    },
+    {
+      "case": "profile",
+      "url": "https://plain.example/profile",
+      "taxonomy": "b501",
+      "expected": "submits",
+      "index": 6,
+      "input_features": {
+        "host": "plain.example",
+        "donor_domain": "plain.example",
+        "path": "/profile",
+        "query": "",
+        "fragment": "",
+        "url_from": "https://plain.example/profile",
+        "placement": "inner",
+        "is_content": true,
+        "page_types": [],
+        "page_categories": [],
+        "powered_by": [],
+        "link_type": "text",
+        "is_root_source": null,
+        "is_ugc": null,
+        "is_dofollow": true,
+        "is_form": false
+      },
+      "input_donor": {
+        "url_from": "https://plain.example/profile",
+        "root_name_source": "plain.example",
+        "is_content": true,
+        "is_dofollow": true,
+        "is_spam": false,
+        "link_type": "text"
+      },
+      "before": "other",
+      "before_hits": [],
+      "after": "submits",
+      "after_hits": [
+        {
+          "category": "submits",
+          "subcategory": "profile_link",
+          "evidence": [
+            "profile",
+            "profile_no_message"
+          ],
+          "confidence": 0.86,
+          "rule_id": "profile_no_message",
+          "needs_review": false
+        }
+      ]
+    },
+    {
+      "case": "profile/",
+      "url": "https://plain.example/profile/",
+      "taxonomy": "b501",
+      "expected": "submits",
+      "index": 7,
+      "input_features": {
+        "host": "plain.example",
+        "donor_domain": "plain.example",
+        "path": "/profile/",
+        "query": "",
+        "fragment": "",
+        "url_from": "https://plain.example/profile/",
+        "placement": "inner",
+        "is_content": true,
+        "page_types": [],
+        "page_categories": [],
+        "powered_by": [],
+        "link_type": "text",
+        "is_root_source": null,
+        "is_ugc": null,
+        "is_dofollow": true,
+        "is_form": false
+      },
+      "input_donor": {
+        "url_from": "https://plain.example/profile/",
+        "root_name_source": "plain.example",
+        "is_content": true,
+        "is_dofollow": true,
+        "is_spam": false,
+        "link_type": "text"
+      },
+      "before": "submits",
+      "before_hits": [
+        {
+          "category": "submits",
+          "subcategory": "profile_link",
+          "evidence": [
+            "profile",
+            "profile_no_message"
+          ],
+          "confidence": 0.86,
+          "rule_id": "profile_no_message",
+          "needs_review": false
+        }
+      ],
+      "after": "submits",
+      "after_hits": [
+        {
+          "category": "submits",
+          "subcategory": "profile_link",
+          "evidence": [
+            "profile",
+            "profile_no_message"
+          ],
+          "confidence": 0.86,
+          "rule_id": "profile_no_message",
+          "needs_review": false
+        }
+      ]
+    },
+    {
+      "case": "directory",
+      "url": "https://plain.example/directory",
+      "taxonomy": "b501",
+      "expected": "submits",
+      "index": 8,
+      "input_features": {
+        "host": "plain.example",
+        "donor_domain": "plain.example",
+        "path": "/directory",
+        "query": "",
+        "fragment": "",
+        "url_from": "https://plain.example/directory",
+        "placement": "inner",
+        "is_content": true,
+        "page_types": [],
+        "page_categories": [],
+        "powered_by": [],
+        "link_type": "text",
+        "is_root_source": null,
+        "is_ugc": null,
+        "is_dofollow": true,
+        "is_form": false
+      },
+      "input_donor": {
+        "url_from": "https://plain.example/directory",
+        "root_name_source": "plain.example",
+        "is_content": true,
+        "is_dofollow": true,
+        "is_spam": false,
+        "link_type": "text"
+      },
+      "before": "other",
+      "before_hits": [],
+      "after": "submits",
+      "after_hits": [
+        {
+          "category": "submits",
+          "subcategory": "listing",
+          "evidence": [
+            "directory"
+          ],
+          "confidence": 0.8,
+          "rule_id": "submits_url",
+          "needs_review": false
+        }
+      ]
+    },
+    {
+      "case": "directory/",
+      "url": "https://plain.example/directory/",
+      "taxonomy": "b501",
+      "expected": "submits",
+      "index": 9,
+      "input_features": {
+        "host": "plain.example",
+        "donor_domain": "plain.example",
+        "path": "/directory/",
+        "query": "",
+        "fragment": "",
+        "url_from": "https://plain.example/directory/",
+        "placement": "inner",
+        "is_content": true,
+        "page_types": [],
+        "page_categories": [],
+        "powered_by": [],
+        "link_type": "text",
+        "is_root_source": null,
+        "is_ugc": null,
+        "is_dofollow": true,
+        "is_form": false
+      },
+      "input_donor": {
+        "url_from": "https://plain.example/directory/",
+        "root_name_source": "plain.example",
+        "is_content": true,
+        "is_dofollow": true,
+        "is_spam": false,
+        "link_type": "text"
+      },
+      "before": "submits",
+      "before_hits": [
+        {
+          "category": "submits",
+          "subcategory": "listing",
+          "evidence": [
+            "directory"
+          ],
+          "confidence": 0.8,
+          "rule_id": "submits_url",
+          "needs_review": false
+        }
+      ],
+      "after": "submits",
+      "after_hits": [
+        {
+          "category": "submits",
+          "subcategory": "listing",
+          "evidence": [
+            "directory"
+          ],
+          "confidence": 0.8,
+          "rule_id": "submits_url",
+          "needs_review": false
+        }
+      ]
+    },
+    {
+      "case": "listing",
+      "url": "https://plain.example/listing",
+      "taxonomy": "b501",
+      "expected": "submits",
+      "index": 10,
+      "input_features": {
+        "host": "plain.example",
+        "donor_domain": "plain.example",
+        "path": "/listing",
+        "query": "",
+        "fragment": "",
+        "url_from": "https://plain.example/listing",
+        "placement": "inner",
+        "is_content": true,
+        "page_types": [],
+        "page_categories": [],
+        "powered_by": [],
+        "link_type": "text",
+        "is_root_source": null,
+        "is_ugc": null,
+        "is_dofollow": true,
+        "is_form": false
+      },
+      "input_donor": {
+        "url_from": "https://plain.example/listing",
+        "root_name_source": "plain.example",
+        "is_content": true,
+        "is_dofollow": true,
+        "is_spam": false,
+        "link_type": "text"
+      },
+      "before": "other",
+      "before_hits": [],
+      "after": "submits",
+      "after_hits": [
+        {
+          "category": "submits",
+          "subcategory": "listing",
+          "evidence": [
+            "listing"
+          ],
+          "confidence": 0.8,
+          "rule_id": "submits_url",
+          "needs_review": false
+        }
+      ]
+    },
+    {
+      "case": "listing/",
+      "url": "https://plain.example/listing/",
+      "taxonomy": "b501",
+      "expected": "submits",
+      "index": 11,
+      "input_features": {
+        "host": "plain.example",
+        "donor_domain": "plain.example",
+        "path": "/listing/",
+        "query": "",
+        "fragment": "",
+        "url_from": "https://plain.example/listing/",
+        "placement": "inner",
+        "is_content": true,
+        "page_types": [],
+        "page_categories": [],
+        "powered_by": [],
+        "link_type": "text",
+        "is_root_source": null,
+        "is_ugc": null,
+        "is_dofollow": true,
+        "is_form": false
+      },
+      "input_donor": {
+        "url_from": "https://plain.example/listing/",
+        "root_name_source": "plain.example",
+        "is_content": true,
+        "is_dofollow": true,
+        "is_spam": false,
+        "link_type": "text"
+      },
+      "before": "submits",
+      "before_hits": [
+        {
+          "category": "submits",
+          "subcategory": "listing",
+          "evidence": [
+            "listing"
+          ],
+          "confidence": 0.8,
+          "rule_id": "submits_url",
+          "needs_review": false
+        }
+      ],
+      "after": "submits",
+      "after_hits": [
+        {
+          "category": "submits",
+          "subcategory": "listing",
+          "evidence": [
+            "listing"
+          ],
+          "confidence": 0.8,
+          "rule_id": "submits_url",
+          "needs_review": false
+        }
+      ]
+    },
+    {
+      "case": "blog",
+      "url": "https://plain.example/blog",
+      "taxonomy": "b501",
+      "expected": "articles",
+      "index": 12,
+      "input_features": {
+        "host": "plain.example",
+        "donor_domain": "plain.example",
+        "path": "/blog",
+        "query": "",
+        "fragment": "",
+        "url_from": "https://plain.example/blog",
+        "placement": "inner",
+        "is_content": true,
+        "page_types": [],
+        "page_categories": [],
+        "powered_by": [],
+        "link_type": "text",
+        "is_root_source": null,
+        "is_ugc": null,
+        "is_dofollow": true,
+        "is_form": false
+      },
+      "input_donor": {
+        "url_from": "https://plain.example/blog",
+        "root_name_source": "plain.example",
+        "is_content": true,
+        "is_dofollow": true,
+        "is_spam": false,
+        "link_type": "text"
+      },
+      "before": "other",
+      "before_hits": [],
+      "after": "articles",
+      "after_hits": [
+        {
+          "category": "articles",
+          "subcategory": "guest_post",
+          "evidence": [
+            "blog"
+          ],
+          "confidence": 0.82,
+          "rule_id": "articles_url",
+          "needs_review": false
+        }
+      ]
+    },
+    {
+      "case": "blog/",
+      "url": "https://plain.example/blog/",
+      "taxonomy": "b501",
+      "expected": "articles",
+      "index": 13,
+      "input_features": {
+        "host": "plain.example",
+        "donor_domain": "plain.example",
+        "path": "/blog/",
+        "query": "",
+        "fragment": "",
+        "url_from": "https://plain.example/blog/",
+        "placement": "inner",
+        "is_content": true,
+        "page_types": [],
+        "page_categories": [],
+        "powered_by": [],
+        "link_type": "text",
+        "is_root_source": null,
+        "is_ugc": null,
+        "is_dofollow": true,
+        "is_form": false
+      },
+      "input_donor": {
+        "url_from": "https://plain.example/blog/",
+        "root_name_source": "plain.example",
+        "is_content": true,
+        "is_dofollow": true,
+        "is_spam": false,
+        "link_type": "text"
+      },
+      "before": "articles",
+      "before_hits": [
+        {
+          "category": "articles",
+          "subcategory": "guest_post",
+          "evidence": [
+            "blog"
+          ],
+          "confidence": 0.82,
+          "rule_id": "articles_url",
+          "needs_review": false
+        }
+      ],
+      "after": "articles",
+      "after_hits": [
+        {
+          "category": "articles",
+          "subcategory": "guest_post",
+          "evidence": [
+            "blog"
+          ],
+          "confidence": 0.82,
+          "rule_id": "articles_url",
+          "needs_review": false
+        }
+      ]
+    },
+    {
+      "case": "articles",
+      "url": "https://plain.example/articles",
+      "taxonomy": "b501",
+      "expected": "articles",
+      "index": 14,
+      "input_features": {
+        "host": "plain.example",
+        "donor_domain": "plain.example",
+        "path": "/articles",
+        "query": "",
+        "fragment": "",
+        "url_from": "https://plain.example/articles",
+        "placement": "inner",
+        "is_content": true,
+        "page_types": [],
+        "page_categories": [],
+        "powered_by": [],
+        "link_type": "text",
+        "is_root_source": null,
+        "is_ugc": null,
+        "is_dofollow": true,
+        "is_form": false
+      },
+      "input_donor": {
+        "url_from": "https://plain.example/articles",
+        "root_name_source": "plain.example",
+        "is_content": true,
+        "is_dofollow": true,
+        "is_spam": false,
+        "link_type": "text"
+      },
+      "before": "other",
+      "before_hits": [],
+      "after": "articles",
+      "after_hits": [
+        {
+          "category": "articles",
+          "subcategory": "guest_post",
+          "evidence": [
+            "article"
+          ],
+          "confidence": 0.82,
+          "rule_id": "articles_url",
+          "needs_review": false
+        }
+      ]
+    },
+    {
+      "case": "articles/",
+      "url": "https://plain.example/articles/",
+      "taxonomy": "b501",
+      "expected": "articles",
+      "index": 15,
+      "input_features": {
+        "host": "plain.example",
+        "donor_domain": "plain.example",
+        "path": "/articles/",
+        "query": "",
+        "fragment": "",
+        "url_from": "https://plain.example/articles/",
+        "placement": "inner",
+        "is_content": true,
+        "page_types": [],
+        "page_categories": [],
+        "powered_by": [],
+        "link_type": "text",
+        "is_root_source": null,
+        "is_ugc": null,
+        "is_dofollow": true,
+        "is_form": false
+      },
+      "input_donor": {
+        "url_from": "https://plain.example/articles/",
+        "root_name_source": "plain.example",
+        "is_content": true,
+        "is_dofollow": true,
+        "is_spam": false,
+        "link_type": "text"
+      },
+      "before": "articles",
+      "before_hits": [
+        {
+          "category": "articles",
+          "subcategory": "guest_post",
+          "evidence": [
+            "article"
+          ],
+          "confidence": 0.82,
+          "rule_id": "articles_url",
+          "needs_review": false
+        }
+      ],
+      "after": "articles",
+      "after_hits": [
+        {
+          "category": "articles",
+          "subcategory": "guest_post",
+          "evidence": [
+            "article"
+          ],
+          "confidence": 0.82,
+          "rule_id": "articles_url",
+          "needs_review": false
+        }
+      ]
+    },
+    {
+      "case": "news",
+      "url": "https://plain.example/news",
+      "taxonomy": "b501",
+      "expected": "articles",
+      "index": 16,
+      "input_features": {
+        "host": "plain.example",
+        "donor_domain": "plain.example",
+        "path": "/news",
+        "query": "",
+        "fragment": "",
+        "url_from": "https://plain.example/news",
+        "placement": "inner",
+        "is_content": true,
+        "page_types": [],
+        "page_categories": [],
+        "powered_by": [],
+        "link_type": "text",
+        "is_root_source": null,
+        "is_ugc": null,
+        "is_dofollow": true,
+        "is_form": false
+      },
+      "input_donor": {
+        "url_from": "https://plain.example/news",
+        "root_name_source": "plain.example",
+        "is_content": true,
+        "is_dofollow": true,
+        "is_spam": false,
+        "link_type": "text"
+      },
+      "before": "other",
+      "before_hits": [],
+      "after": "articles",
+      "after_hits": [
+        {
+          "category": "articles",
+          "subcategory": "guest_post",
+          "evidence": [
+            "news"
+          ],
+          "confidence": 0.82,
+          "rule_id": "articles_url",
+          "needs_review": false
+        }
+      ]
+    },
+    {
+      "case": "news/",
+      "url": "https://plain.example/news/",
+      "taxonomy": "b501",
+      "expected": "articles",
+      "index": 17,
+      "input_features": {
+        "host": "plain.example",
+        "donor_domain": "plain.example",
+        "path": "/news/",
+        "query": "",
+        "fragment": "",
+        "url_from": "https://plain.example/news/",
+        "placement": "inner",
+        "is_content": true,
+        "page_types": [],
+        "page_categories": [],
+        "powered_by": [],
+        "link_type": "text",
+        "is_root_source": null,
+        "is_ugc": null,
+        "is_dofollow": true,
+        "is_form": false
+      },
+      "input_donor": {
+        "url_from": "https://plain.example/news/",
+        "root_name_source": "plain.example",
+        "is_content": true,
+        "is_dofollow": true,
+        "is_spam": false,
+        "link_type": "text"
+      },
+      "before": "articles",
+      "before_hits": [
+        {
+          "category": "articles",
+          "subcategory": "guest_post",
+          "evidence": [
+            "news"
+          ],
+          "confidence": 0.82,
+          "rule_id": "articles_url",
+          "needs_review": false
+        }
+      ],
+      "after": "articles",
+      "after_hits": [
+        {
+          "category": "articles",
+          "subcategory": "guest_post",
+          "evidence": [
+            "news"
+          ],
+          "confidence": 0.82,
+          "rule_id": "articles_url",
+          "needs_review": false
+        }
+      ]
+    },
+    {
+      "case": "/index.php?topic=12.0",
+      "url": "https://plain.example/index.php?topic=12.0",
+      "taxonomy": "b501",
+      "expected": "crowd",
+      "index": 18,
+      "input_features": {
+        "host": "plain.example",
+        "donor_domain": "plain.example",
+        "path": "/index.php",
+        "query": "topic=12.0",
+        "fragment": "",
+        "url_from": "https://plain.example/index.php?topic=12.0",
+        "placement": "inner",
+        "is_content": true,
+        "page_types": [],
+        "page_categories": [],
+        "powered_by": [],
+        "link_type": "text",
+        "is_root_source": null,
+        "is_ugc": null,
+        "is_dofollow": true,
+        "is_form": false
+      },
+      "input_donor": {
+        "url_from": "https://plain.example/index.php?topic=12.0",
+        "root_name_source": "plain.example",
+        "is_content": true,
+        "is_dofollow": true,
+        "is_spam": false,
+        "link_type": "text"
+      },
+      "before": "crowd",
+      "before_hits": [
+        {
+          "category": "crowd",
+          "subcategory": "forum",
+          "evidence": [
+            "index.php?topic="
+          ],
+          "confidence": 0.8,
+          "rule_id": "crowd_url",
+          "needs_review": false
+        }
+      ],
+      "after": "crowd",
+      "after_hits": [
+        {
+          "category": "crowd",
+          "subcategory": "forum",
+          "evidence": [
+            "index.php?topic="
+          ],
+          "confidence": 0.8,
+          "rule_id": "crowd_url",
+          "needs_review": false
+        }
+      ]
+    },
+    {
+      "case": "/forum.php?mod=viewthread&tid=9",
+      "url": "https://plain.example/forum.php?mod=viewthread&tid=9",
+      "taxonomy": "b501",
+      "expected": "crowd",
+      "index": 19,
+      "input_features": {
+        "host": "plain.example",
+        "donor_domain": "plain.example",
+        "path": "/forum.php",
+        "query": "mod=viewthread&tid=9",
+        "fragment": "",
+        "url_from": "https://plain.example/forum.php?mod=viewthread&tid=9",
+        "placement": "inner",
+        "is_content": true,
+        "page_types": [],
+        "page_categories": [],
+        "powered_by": [],
+        "link_type": "text",
+        "is_root_source": null,
+        "is_ugc": null,
+        "is_dofollow": true,
+        "is_form": false
+      },
+      "input_donor": {
+        "url_from": "https://plain.example/forum.php?mod=viewthread&tid=9",
+        "root_name_source": "plain.example",
+        "is_content": true,
+        "is_dofollow": true,
+        "is_spam": false,
+        "link_type": "text"
+      },
+      "before": "crowd",
+      "before_hits": [
+        {
+          "category": "crowd",
+          "subcategory": "forum",
+          "evidence": [
+            "discuz"
+          ],
+          "confidence": 0.8,
+          "rule_id": "crowd_url",
+          "needs_review": false
+        }
+      ],
+      "after": "crowd",
+      "after_hits": [
+        {
+          "category": "crowd",
+          "subcategory": "forum",
+          "evidence": [
+            "discuz"
+          ],
+          "confidence": 0.8,
+          "rule_id": "crowd_url",
+          "needs_review": false
+        }
+      ]
+    },
+    {
+      "case": "/p?showComment=123",
+      "url": "https://plain.example/p?showComment=123",
+      "taxonomy": "b501",
+      "expected": "crowd",
+      "index": 20,
+      "input_features": {
+        "host": "plain.example",
+        "donor_domain": "plain.example",
+        "path": "/p",
+        "query": "showComment=123",
+        "fragment": "",
+        "url_from": "https://plain.example/p?showComment=123",
+        "placement": "inner",
+        "is_content": true,
+        "page_types": [],
+        "page_categories": [],
+        "powered_by": [],
+        "link_type": "text",
+        "is_root_source": null,
+        "is_ugc": null,
+        "is_dofollow": true,
+        "is_form": false
+      },
+      "input_donor": {
+        "url_from": "https://plain.example/p?showComment=123",
+        "root_name_source": "plain.example",
+        "is_content": true,
+        "is_dofollow": true,
+        "is_spam": false,
+        "link_type": "text"
+      },
+      "before": "crowd",
+      "before_hits": [
+        {
+          "category": "crowd",
+          "subcategory": "blog_comment",
+          "evidence": [
+            "showComment"
+          ],
+          "confidence": 0.8,
+          "rule_id": "crowd_url",
+          "needs_review": false
+        }
+      ],
+      "after": "crowd",
+      "after_hits": [
+        {
+          "category": "crowd",
+          "subcategory": "blog_comment",
+          "evidence": [
+            "showComment"
+          ],
+          "confidence": 0.8,
+          "rule_id": "crowd_url",
+          "needs_review": false
+        }
+      ]
+    },
+    {
+      "case": "/index.php?action=profile;u=3",
+      "url": "https://plain.example/index.php?action=profile;u=3",
+      "taxonomy": "b501",
+      "expected": "submits",
+      "index": 21,
+      "input_features": {
+        "host": "plain.example",
+        "donor_domain": "plain.example",
+        "path": "/index.php",
+        "query": "action=profile;u=3",
+        "fragment": "",
+        "url_from": "https://plain.example/index.php?action=profile;u=3",
+        "placement": "inner",
+        "is_content": true,
+        "page_types": [],
+        "page_categories": [],
+        "powered_by": [],
+        "link_type": "text",
+        "is_root_source": null,
+        "is_ugc": null,
+        "is_dofollow": true,
+        "is_form": false
+      },
+      "input_donor": {
+        "url_from": "https://plain.example/index.php?action=profile;u=3",
+        "root_name_source": "plain.example",
+        "is_content": true,
+        "is_dofollow": true,
+        "is_spam": false,
+        "link_type": "text"
+      },
+      "before": "submits",
+      "before_hits": [
+        {
+          "category": "submits",
+          "subcategory": "profile_link",
+          "evidence": [
+            "action_profile",
+            "profile_no_message"
+          ],
+          "confidence": 0.86,
+          "rule_id": "profile_no_message",
+          "needs_review": false
+        }
+      ],
+      "after": "submits",
+      "after_hits": [
+        {
+          "category": "submits",
+          "subcategory": "profile_link",
+          "evidence": [
+            "action_profile",
+            "profile_no_message"
+          ],
+          "confidence": 0.86,
+          "rule_id": "profile_no_message",
+          "needs_review": false
+        }
+      ]
+    },
+    {
+      "case": "/home.php?mod=space&uid=1",
+      "url": "https://plain.example/home.php?mod=space&uid=1",
+      "taxonomy": "b501",
+      "expected": "submits",
+      "index": 22,
+      "input_features": {
+        "host": "plain.example",
+        "donor_domain": "plain.example",
+        "path": "/home.php",
+        "query": "mod=space&uid=1",
+        "fragment": "",
+        "url_from": "https://plain.example/home.php?mod=space&uid=1",
+        "placement": "inner",
+        "is_content": true,
+        "page_types": [],
+        "page_categories": [],
+        "powered_by": [],
+        "link_type": "text",
+        "is_root_source": null,
+        "is_ugc": null,
+        "is_dofollow": true,
+        "is_form": false
+      },
+      "input_donor": {
+        "url_from": "https://plain.example/home.php?mod=space&uid=1",
+        "root_name_source": "plain.example",
+        "is_content": true,
+        "is_dofollow": true,
+        "is_spam": false,
+        "link_type": "text"
+      },
+      "before": "submits",
+      "before_hits": [
+        {
+          "category": "submits",
+          "subcategory": "profile_link",
+          "evidence": [
+            "discuz_space",
+            "profile_no_message"
+          ],
+          "confidence": 0.86,
+          "rule_id": "profile_no_message",
+          "needs_review": false
+        }
+      ],
+      "after": "submits",
+      "after_hits": [
+        {
+          "category": "submits",
+          "subcategory": "profile_link",
+          "evidence": [
+            "discuz_space",
+            "profile_no_message"
+          ],
+          "confidence": 0.86,
+          "rule_id": "profile_no_message",
+          "needs_review": false
+        }
+      ]
+    },
+    {
+      "case": "/redirect?next=/forum/topic/1",
+      "url": "https://plain.example/redirect?next=/forum/topic/1",
+      "taxonomy": "b501",
+      "expected": "other",
+      "index": 23,
+      "input_features": {
+        "host": "plain.example",
+        "donor_domain": "plain.example",
+        "path": "/redirect",
+        "query": "next=/forum/topic/1",
+        "fragment": "",
+        "url_from": "https://plain.example/redirect?next=/forum/topic/1",
+        "placement": "inner",
+        "is_content": true,
+        "page_types": [],
+        "page_categories": [],
+        "powered_by": [],
+        "link_type": "text",
+        "is_root_source": null,
+        "is_ugc": null,
+        "is_dofollow": true,
+        "is_form": false
+      },
+      "input_donor": {
+        "url_from": "https://plain.example/redirect?next=/forum/topic/1",
+        "root_name_source": "plain.example",
+        "is_content": true,
+        "is_dofollow": true,
+        "is_spam": false,
+        "link_type": "text"
+      },
+      "before": "crowd",
+      "before_hits": [
+        {
+          "category": "crowd",
+          "subcategory": "forum",
+          "evidence": [
+            "forum",
+            "topic"
+          ],
+          "confidence": 0.8,
+          "rule_id": "crowd_url",
+          "needs_review": false
+        }
+      ],
+      "after": "other",
+      "after_hits": []
+    },
+    {
+      "case": "/go?url=/articles/x",
+      "url": "https://plain.example/go?url=/articles/x",
+      "taxonomy": "b501",
+      "expected": "other",
+      "index": 24,
+      "input_features": {
+        "host": "plain.example",
+        "donor_domain": "plain.example",
+        "path": "/go",
+        "query": "url=/articles/x",
+        "fragment": "",
+        "url_from": "https://plain.example/go?url=/articles/x",
+        "placement": "inner",
+        "is_content": true,
+        "page_types": [],
+        "page_categories": [],
+        "powered_by": [],
+        "link_type": "text",
+        "is_root_source": null,
+        "is_ugc": null,
+        "is_dofollow": true,
+        "is_form": false
+      },
+      "input_donor": {
+        "url_from": "https://plain.example/go?url=/articles/x",
+        "root_name_source": "plain.example",
+        "is_content": true,
+        "is_dofollow": true,
+        "is_spam": false,
+        "link_type": "text"
+      },
+      "before": "articles",
+      "before_hits": [
+        {
+          "category": "articles",
+          "subcategory": "guest_post",
+          "evidence": [
+            "article"
+          ],
+          "confidence": 0.82,
+          "rule_id": "articles_url",
+          "needs_review": false
+        }
+      ],
+      "after": "other",
+      "after_hits": []
+    },
+    {
+      "case": "/p#example=/directory/1",
+      "url": "https://plain.example/p#example=/directory/1",
+      "taxonomy": "b501",
+      "expected": "other",
+      "index": 25,
+      "input_features": {
+        "host": "plain.example",
+        "donor_domain": "plain.example",
+        "path": "/p",
+        "query": "",
+        "fragment": "example=/directory/1",
+        "url_from": "https://plain.example/p#example=/directory/1",
+        "placement": "inner",
+        "is_content": true,
+        "page_types": [],
+        "page_categories": [],
+        "powered_by": [],
+        "link_type": "text",
+        "is_root_source": null,
+        "is_ugc": null,
+        "is_dofollow": true,
+        "is_form": false
+      },
+      "input_donor": {
+        "url_from": "https://plain.example/p#example=/directory/1",
+        "root_name_source": "plain.example",
+        "is_content": true,
+        "is_dofollow": true,
+        "is_spam": false,
+        "link_type": "text"
+      },
+      "before": "submits",
+      "before_hits": [
+        {
+          "category": "submits",
+          "subcategory": "listing",
+          "evidence": [
+            "directory"
+          ],
+          "confidence": 0.8,
+          "rule_id": "submits_url",
+          "needs_review": false
+        }
+      ],
+      "after": "other",
+      "after_hits": []
+    },
+    {
+      "case": "/index.php?redirect=topic=1",
+      "url": "https://plain.example/index.php?redirect=topic=1",
+      "taxonomy": "b501",
+      "expected": "other",
+      "index": 26,
+      "input_features": {
+        "host": "plain.example",
+        "donor_domain": "plain.example",
+        "path": "/index.php",
+        "query": "redirect=topic=1",
+        "fragment": "",
+        "url_from": "https://plain.example/index.php?redirect=topic=1",
+        "placement": "inner",
+        "is_content": true,
+        "page_types": [],
+        "page_categories": [],
+        "powered_by": [],
+        "link_type": "text",
+        "is_root_source": null,
+        "is_ugc": null,
+        "is_dofollow": true,
+        "is_form": false
+      },
+      "input_donor": {
+        "url_from": "https://plain.example/index.php?redirect=topic=1",
+        "root_name_source": "plain.example",
+        "is_content": true,
+        "is_dofollow": true,
+        "is_spam": false,
+        "link_type": "text"
+      },
+      "before": "crowd",
+      "before_hits": [
+        {
+          "category": "crowd",
+          "subcategory": "forum",
+          "evidence": [
+            "index.php?topic="
+          ],
+          "confidence": 0.8,
+          "rule_id": "crowd_url",
+          "needs_review": false
+        }
+      ],
+      "after": "other",
+      "after_hits": []
+    },
+    {
+      "case": "/p?showComment=123abc",
+      "url": "https://plain.example/p?showComment=123abc",
+      "taxonomy": "b501",
+      "expected": "other",
+      "index": 27,
+      "input_features": {
+        "host": "plain.example",
+        "donor_domain": "plain.example",
+        "path": "/p",
+        "query": "showComment=123abc",
+        "fragment": "",
+        "url_from": "https://plain.example/p?showComment=123abc",
+        "placement": "inner",
+        "is_content": true,
+        "page_types": [],
+        "page_categories": [],
+        "powered_by": [],
+        "link_type": "text",
+        "is_root_source": null,
+        "is_ugc": null,
+        "is_dofollow": true,
+        "is_form": false
+      },
+      "input_donor": {
+        "url_from": "https://plain.example/p?showComment=123abc",
+        "root_name_source": "plain.example",
+        "is_content": true,
+        "is_dofollow": true,
+        "is_spam": false,
+        "link_type": "text"
+      },
+      "before": "crowd",
+      "before_hits": [
+        {
+          "category": "crowd",
+          "subcategory": "blog_comment",
+          "evidence": [
+            "showComment"
+          ],
+          "confidence": 0.8,
+          "rule_id": "crowd_url",
+          "needs_review": false
+        }
+      ],
+      "after": "other",
+      "after_hits": []
+    },
+    {
+      "case": "/p?mode=viewprofile-extra",
+      "url": "https://plain.example/p?mode=viewprofile-extra",
+      "taxonomy": "b501",
+      "expected": "other",
+      "index": 28,
+      "input_features": {
+        "host": "plain.example",
+        "donor_domain": "plain.example",
+        "path": "/p",
+        "query": "mode=viewprofile-extra",
+        "fragment": "",
+        "url_from": "https://plain.example/p?mode=viewprofile-extra",
+        "placement": "inner",
+        "is_content": true,
+        "page_types": [],
+        "page_categories": [],
+        "powered_by": [],
+        "link_type": "text",
+        "is_root_source": null,
+        "is_ugc": null,
+        "is_dofollow": true,
+        "is_form": false
+      },
+      "input_donor": {
+        "url_from": "https://plain.example/p?mode=viewprofile-extra",
+        "root_name_source": "plain.example",
+        "is_content": true,
+        "is_dofollow": true,
+        "is_spam": false,
+        "link_type": "text"
+      },
+      "before": "submits",
+      "before_hits": [
+        {
+          "category": "submits",
+          "subcategory": "profile_link",
+          "evidence": [
+            "viewprofile",
+            "profile_no_message"
+          ],
+          "confidence": 0.86,
+          "rule_id": "profile_no_message",
+          "needs_review": false
+        }
+      ],
+      "after": "other",
+      "after_hits": []
+    },
+    {
+      "case": "gateway_QmT5Nv",
+      "url": "https://dweb.link/ipfs/QmT5NvUtoM5nWFfrQdVrFtvGfKFmG7AHE8P34isapyhCxX",
+      "taxonomy": "tza",
+      "expected": "web3",
+      "index": 29,
+      "input_features": {
+        "host": "dweb.link",
+        "donor_domain": "dweb.link",
+        "path": "/ipfs/QmT5NvUtoM5nWFfrQdVrFtvGfKFmG7AHE8P34isapyhCxX",
+        "query": "",
+        "fragment": "",
+        "url_from": "https://dweb.link/ipfs/QmT5NvUtoM5nWFfrQdVrFtvGfKFmG7AHE8P34isapyhCxX",
+        "placement": "inner",
+        "is_content": true,
+        "page_types": [],
+        "page_categories": [],
+        "powered_by": [],
+        "link_type": "text",
+        "is_root_source": null,
+        "is_ugc": null,
+        "is_dofollow": true,
+        "is_form": false
+      },
+      "input_donor": {
+        "url_from": "https://dweb.link/ipfs/QmT5NvUtoM5nWFfrQdVrFtvGfKFmG7AHE8P34isapyhCxX",
+        "root_name_source": "dweb.link",
+        "is_content": true,
+        "is_dofollow": true,
+        "is_spam": false,
+        "link_type": "text"
+      },
+      "before": "other",
+      "before_hits": [],
+      "after": "web3",
+      "after_hits": [
+        {
+          "category": "web3",
+          "subcategory": "blockchain_publishing",
+          "evidence": [
+            "gateway:dweb.link"
+          ],
+          "confidence": 0.95,
+          "rule_id": "web3_core_gateway",
+          "needs_review": false
+        }
+      ]
+    },
+    {
+      "case": "gateway_bafybe",
+      "url": "https://dweb.link/ipfs/bafybeicgmdpvw4duutrmdxl4a7gc52sxyuk7nz5gby77afwdteh3jc5bqa",
+      "taxonomy": "tza",
+      "expected": "web3",
+      "index": 30,
+      "input_features": {
+        "host": "dweb.link",
+        "donor_domain": "dweb.link",
+        "path": "/ipfs/bafybeicgmdpvw4duutrmdxl4a7gc52sxyuk7nz5gby77afwdteh3jc5bqa",
+        "query": "",
+        "fragment": "",
+        "url_from": "https://dweb.link/ipfs/bafybeicgmdpvw4duutrmdxl4a7gc52sxyuk7nz5gby77afwdteh3jc5bqa",
+        "placement": "inner",
+        "is_content": true,
+        "page_types": [],
+        "page_categories": [],
+        "powered_by": [],
+        "link_type": "text",
+        "is_root_source": null,
+        "is_ugc": null,
+        "is_dofollow": true,
+        "is_form": false
+      },
+      "input_donor": {
+        "url_from": "https://dweb.link/ipfs/bafybeicgmdpvw4duutrmdxl4a7gc52sxyuk7nz5gby77afwdteh3jc5bqa",
+        "root_name_source": "dweb.link",
+        "is_content": true,
+        "is_dofollow": true,
+        "is_spam": false,
+        "link_type": "text"
+      },
+      "before": "other",
+      "before_hits": [],
+      "after": "web3",
+      "after_hits": [
+        {
+          "category": "web3",
+          "subcategory": "blockchain_publishing",
+          "evidence": [
+            "gateway:dweb.link"
+          ],
+          "confidence": 0.95,
+          "rule_id": "web3_core_gateway",
+          "needs_review": false
+        }
+      ]
+    },
+    {
+      "case": "forumish",
+      "url": "https://plain.example/forumish",
+      "taxonomy": "b501",
+      "expected": "other",
+      "index": 31,
+      "input_features": {
+        "host": "plain.example",
+        "donor_domain": "plain.example",
+        "path": "/forumish",
+        "query": "",
+        "fragment": "",
+        "url_from": "https://plain.example/forumish",
+        "placement": "inner",
+        "is_content": true,
+        "page_types": [],
+        "page_categories": [],
+        "powered_by": [],
+        "link_type": "text",
+        "is_root_source": null,
+        "is_ugc": null,
+        "is_dofollow": true,
+        "is_form": false
+      },
+      "input_donor": {
+        "url_from": "https://plain.example/forumish",
+        "root_name_source": "plain.example",
+        "is_content": true,
+        "is_dofollow": true,
+        "is_spam": false,
+        "link_type": "text"
+      },
+      "before": "other",
+      "before_hits": [],
+      "after": "other",
+      "after_hits": []
+    },
+    {
+      "case": "profiled",
+      "url": "https://plain.example/profiled",
+      "taxonomy": "b501",
+      "expected": "other",
+      "index": 32,
+      "input_features": {
+        "host": "plain.example",
+        "donor_domain": "plain.example",
+        "path": "/profiled",
+        "query": "",
+        "fragment": "",
+        "url_from": "https://plain.example/profiled",
+        "placement": "inner",
+        "is_content": true,
+        "page_types": [],
+        "page_categories": [],
+        "powered_by": [],
+        "link_type": "text",
+        "is_root_source": null,
+        "is_ugc": null,
+        "is_dofollow": true,
+        "is_form": false
+      },
+      "input_donor": {
+        "url_from": "https://plain.example/profiled",
+        "root_name_source": "plain.example",
+        "is_content": true,
+        "is_dofollow": true,
+        "is_spam": false,
+        "link_type": "text"
+      },
+      "before": "other",
+      "before_hits": [],
+      "after": "other",
+      "after_hits": []
+    },
+    {
+      "case": "articlebook",
+      "url": "https://plain.example/articlebook",
+      "taxonomy": "b501",
+      "expected": "other",
+      "index": 33,
+      "input_features": {
+        "host": "plain.example",
+        "donor_domain": "plain.example",
+        "path": "/articlebook",
+        "query": "",
+        "fragment": "",
+        "url_from": "https://plain.example/articlebook",
+        "placement": "inner",
+        "is_content": true,
+        "page_types": [],
+        "page_categories": [],
+        "powered_by": [],
+        "link_type": "text",
+        "is_root_source": null,
+        "is_ugc": null,
+        "is_dofollow": true,
+        "is_form": false
+      },
+      "input_donor": {
+        "url_from": "https://plain.example/articlebook",
+        "root_name_source": "plain.example",
+        "is_content": true,
+        "is_dofollow": true,
+        "is_spam": false,
+        "link_type": "text"
+      },
+      "before": "other",
+      "before_hits": [],
+      "after": "other",
+      "after_hits": []
+    },
+    {
+      "case": "viewtopic.php-example",
+      "url": "https://plain.example/viewtopic.php-example",
+      "taxonomy": "b501",
+      "expected": "other",
+      "index": 34,
+      "input_features": {
+        "host": "plain.example",
+        "donor_domain": "plain.example",
+        "path": "/viewtopic.php-example",
+        "query": "",
+        "fragment": "",
+        "url_from": "https://plain.example/viewtopic.php-example",
+        "placement": "inner",
+        "is_content": true,
+        "page_types": [],
+        "page_categories": [],
+        "powered_by": [],
+        "link_type": "text",
+        "is_root_source": null,
+        "is_ugc": null,
+        "is_dofollow": true,
+        "is_form": false
+      },
+      "input_donor": {
+        "url_from": "https://plain.example/viewtopic.php-example",
+        "root_name_source": "plain.example",
+        "is_content": true,
+        "is_dofollow": true,
+        "is_spam": false,
+        "link_type": "text"
+      },
+      "before": "crowd",
+      "before_hits": [
+        {
+          "category": "crowd",
+          "subcategory": "forum",
+          "evidence": [
+            "viewtopic.php"
+          ],
+          "confidence": 0.8,
+          "rule_id": "crowd_url",
+          "needs_review": false
+        }
+      ],
+      "after": "other",
+      "after_hits": []
+    },
+    {
+      "case": "directoryish",
+      "url": "https://plain.example/directoryish",
+      "taxonomy": "b501",
+      "expected": "other",
+      "index": 35,
+      "input_features": {
+        "host": "plain.example",
+        "donor_domain": "plain.example",
+        "path": "/directoryish",
+        "query": "",
+        "fragment": "",
+        "url_from": "https://plain.example/directoryish",
+        "placement": "inner",
+        "is_content": true,
+        "page_types": [],
+        "page_categories": [],
+        "powered_by": [],
+        "link_type": "text",
+        "is_root_source": null,
+        "is_ugc": null,
+        "is_dofollow": true,
+        "is_form": false
+      },
+      "input_donor": {
+        "url_from": "https://plain.example/directoryish",
+        "root_name_source": "plain.example",
+        "is_content": true,
+        "is_dofollow": true,
+        "is_spam": false,
+        "link_type": "text"
+      },
+      "before": "other",
+      "before_hits": [],
+      "after": "other",
+      "after_hits": []
+    }
+  ]
+}

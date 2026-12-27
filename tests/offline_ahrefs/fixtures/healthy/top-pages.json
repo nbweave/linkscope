@@ -1,0 +1,34 @@
+{
+  "pages": [
+    {
+      "url": "https://client.example/",
+      "ur": 28.5,
+      "sum_traffic": 900,
+      "keywords": 40,
+      "top_keyword": "client example",
+      "top_keyword_best_position": 1,
+      "status": "both",
+      "raw_url": "https://client.example/"
+    },
+    {
+      "url": "https://client.example/widgets",
+      "ur": 19.0,
+      "sum_traffic": 275,
+      "keywords": 22,
+      "top_keyword": "buy widgets online",
+      "top_keyword_best_position": 7,
+      "status": "both",
+      "raw_url": "https://client.example/widgets"
+    },
+    {
+      "url": "https://client.example/pricing",
+      "ur": 11.2,
+      "sum_traffic": 40,
+      "keywords": 6,
+      "top_keyword": "widget pricing",
+      "top_keyword_best_position": 12,
+      "status": "both",
+      "raw_url": "https://client.example/pricing"
+    }
+  ]
+}

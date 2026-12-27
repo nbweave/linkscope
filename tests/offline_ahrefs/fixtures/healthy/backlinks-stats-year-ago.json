@@ -1,0 +1,8 @@
+{
+  "metrics": {
+    "all_time": 4000,
+    "all_time_refdomains": 300,
+    "live": 900,
+    "live_refdomains": 140
+  }
+}

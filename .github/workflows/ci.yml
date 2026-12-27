@@ -1,0 +1,60 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  static:
+    name: Static checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Set up Python 3.13
+        run: uv python install 3.13
+
+      - name: Sync dependencies
+        run: uv sync --frozen --group content-evidence
+
+      - name: Run static quality gates
+        run: uv run --frozen python tools/verify.py --quick
+
+  verify:
+    name: Offline & loopback verification
+    if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
+    needs: [static]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Set up Python 3.13
+        run: uv python install 3.13
+
+      - name: Sync dependencies
+        run: uv sync --frozen --group content-evidence
+
+      - name: Run full offline verification gate
+        run: uv run --frozen python tools/verify.py
+
+      - name: Run loopback content-fetcher tests
+        run: uv run --frozen python -m pytest -q tests/fleet/test_content_fetch.py

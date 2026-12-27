@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0.0",
+  "checks": [],
+  "expert_reviews": [
+    {
+      "id": "seo-review",
+      "status": "pending",
+      "source": null,
+      "actor": null,
+      "at": null
+    }
+  ]
+}

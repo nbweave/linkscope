@@ -1,0 +1,27 @@
+# Free hosting platforms where each subdomain is treated as a separate donor.
+# Плюс хосты-площадки на чужом eTLD+1, иначе Sites/Docs/Otvet схлопнутся
+# в google.com / mail.ru и потеряют тип. Суффиксы blogspot/webnode/ucoz - в коде.
+blogspot.com
+wordpress.com
+wixsite.com
+weebly.com
+medium.com
+tumblr.com
+livejournal.com
+substack.com
+github.io
+gitlab.io
+netlify.app
+vercel.app
+hashnode.dev
+notion.site
+carrd.co
+webflow.io
+strikingly.com
+over-blog.com
+jimdosite.com
+liveinternet.ru
+sites.google.com
+docs.google.com
+drive.google.com
+otvet.mail.ru

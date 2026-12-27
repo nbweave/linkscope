@@ -1,0 +1,31 @@
+{
+  "domain": "subject.example",
+  "donors": [
+    {
+      "domain_rating_source": 70,
+      "is_content": true,
+      "is_dofollow": true,
+      "is_spam": false,
+      "link_type": "text",
+      "page_category_source": null,
+      "page_type_source": null,
+      "powered_by": [],
+      "root_name_source": "one.example",
+      "url_from": "https://one.example/landing"
+    },
+    {
+      "domain_rating_source": 70,
+      "is_content": true,
+      "is_dofollow": true,
+      "is_spam": false,
+      "link_type": "text",
+      "page_category_source": null,
+      "page_type_source": null,
+      "powered_by": [],
+      "root_name_source": "two.example",
+      "url_from": "https://two.example/landing"
+    }
+  ],
+  "produced_at": "2026-10-06T18:00:00Z",
+  "run_id": "SYNTHETIC-PBN-AUDIT"
+}

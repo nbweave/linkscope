@@ -1,0 +1,106 @@
+{
+  "id": "multi_market",
+  "name": "Multi-Market 3-Tier Profile",
+  "tiers": [
+    {
+      "id": "conservative",
+      "label": "Conservative",
+      "role": "anchor",
+      "interpolation_position": 0
+    },
+    {
+      "id": "balanced",
+      "label": "Balanced",
+      "role": "interpolated",
+      "interpolation_position": 0.5
+    },
+    {
+      "id": "aggressive",
+      "label": "Aggressive",
+      "role": "benchmark",
+      "interpolation_position": 1
+    }
+  ],
+  "markets": {
+    "tier1": {
+      "currency": "USD",
+      "currency_symbol": "$",
+      "min_budget": 1000,
+      "unit_prices": {
+        "crowd": 12,
+        "submits": 6,
+        "regional_directory": 12
+      },
+      "outreach_by_vertical": {
+        "default": 280,
+        "standard": 280,
+        "saas": 300,
+        "competitive": 340,
+        "high_competition": 400
+      },
+      "homepage_uses_outreach": true
+    },
+    "eu": {
+      "currency": "EUR",
+      "currency_symbol": "€",
+      "min_budget": 900,
+      "unit_prices": {
+        "crowd": 11,
+        "submits": 5,
+        "regional_directory": 11
+      },
+      "outreach_by_vertical": {
+        "default": 240,
+        "standard": 240,
+        "saas": 260,
+        "competitive": 300,
+        "high_competition": 360
+      },
+      "homepage_uses_outreach": true
+    },
+    "uk": {
+      "currency": "GBP",
+      "currency_symbol": "£",
+      "min_budget": 750,
+      "unit_prices": {
+        "crowd": 9,
+        "submits": 4,
+        "regional_directory": 9
+      },
+      "outreach_by_vertical": {
+        "default": 210,
+        "standard": 210,
+        "saas": 230,
+        "competitive": 260,
+        "high_competition": 310
+      },
+      "homepage_uses_outreach": true
+    }
+  },
+  "market_aliases": {
+    "us": "tier1",
+    "na": "tier1",
+    "europe": "eu",
+    "gb": "uk"
+  },
+  "volume_policy": {
+    "retention_rate_k": 0.625,
+    "nature_cap_rate": 0.15,
+    "default_horizon_months": 12,
+    "heavy_vertical_horizon_months": 18,
+    "heavy_verticals": ["high_competition"],
+    "type_caps": {
+      "submits": 150
+    },
+    "fallback_shares": {
+      "crowd": 0.25,
+      "articles": 0.5,
+      "submits": 0.15,
+      "regional_directory": 0.08,
+      "homepage": 0.02,
+      "pbn": 0
+    }
+  },
+  "anchor_tier_id": "conservative",
+  "benchmark_tier_id": "aggressive"
+}

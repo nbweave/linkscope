@@ -1,0 +1,405 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://linkscope.example/schemas/plan.schema.json",
+  "title": "plan.json",
+  "description": "Output of module 6 (plan and strategy). First-month plan keyed by each of the four tariffs (not a single plan with tariff as a scalar) plus a six-month strategy. Every page that appears in a first-month row carries response code, indexability, redirect flag and check time. Producer version is 2.0.0. Legacy 1.0.0 remains readable with its original four-to-eight page bound in every month. Only version 2.0.0 permits month 1 to include all actual placement URLs beyond eight pages.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "run_id",
+    "produced_at",
+    "settings",
+    "first_month",
+    "strategy"
+  ],
+  "allOf": [
+    {
+      "if": { "properties": { "schema_version": { "const": "1.0.0" } } },
+      "then": {
+        "properties": {
+          "strategy": {
+            "properties": {
+              "months": {
+                "items": { "properties": { "pages": { "maxItems": 8 } } }
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "enum": ["1.0.0", "2.0.0"],
+      "description": "Type: supported semver string. Required: yes. Cardinality: exactly one. Producers emit 2.0.0. Legacy 1.0.0 remains readable under its original monthly cardinality. Only version 2.0.0 permits all actually allocated pages in strategy month 1, even beyond eight; later months retain the existing bound. Missing and unsupported versions are invalid."
+    },
+    "run_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Type: string. Required: yes. Cardinality: exactly one. Allowed values: the launch run identifier. Absence means: the document is invalid."
+    },
+    "produced_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Type: string, RFC 3339 date-time. Required: yes. Cardinality: exactly one. Allowed values: any timezone-aware timestamp. Absence means: the document is invalid."
+    },
+    "diagnostics": {
+      "type": "array",
+      "description": "Type: array of Diagnostic. Required: no. Cardinality: 0..n. Allowed values: see Diagnostic. Absence means: no named plan warning.",
+      "items": {
+        "$ref": "#/$defs/diagnostic"
+      }
+    },
+    "settings": {
+      "$ref": "#/$defs/settings",
+      "description": "Type: Settings. Required: yes. Cardinality: exactly one. Allowed values: the snapshot consumed by this module (max pages, excluded types, geography, languages). Absence means: the document is invalid."
+    },
+    "first_month": {
+      "type": "object",
+      "minProperties": 1,
+      "maxProperties": 8,
+      "propertyNames": { "type": "string", "pattern": "^[a-z][a-z0-9_-]{0,31}$" },
+      "additionalProperties": { "$ref": "#/$defs/month_plan" }
+    },
+    "strategy": {
+      "$ref": "#/$defs/strategy"
+    },
+    "signals": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "homepage_ur_below_competitors": {
+          "type": "boolean"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "sold_link_type": {
+      "type": "string",
+      "enum": [
+        "crowd",
+        "articles",
+        "submits",
+        "regional_directory",
+        "homepage",
+        "pbn"
+      ]
+    },
+    "anchor_class": {
+      "type": "string",
+      "enum": [
+        "unanchored",
+        "brand",
+        "exact",
+        "partial"
+      ]
+    },
+    "diagnostic": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["code"],
+      "properties": {
+        "code": {
+          "type": "string",
+          "enum": [
+            "ANCHOR_MIX_ADJUSTED",
+            "API_PARTIAL_DATA"
+          ]
+        },
+        "tariff": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_-]{0,31}$"
+        },
+        "detail": {
+          "type": "string"
+        }
+      }
+    },
+    "settings": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["geography"],
+      "properties": {
+        "geography": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["price_geo"],
+          "properties": {
+            "country_code": {
+              "type": "string",
+              "pattern": "^[A-Z]{2}$"
+            },
+            "region": {
+              "type": ["string", "null"]
+            },
+            "language_code": {
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 3
+            },
+            "price_geo": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "client_homepage_url": {
+          "type": "string",
+          "minLength": 1
+        },
+        "currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        },
+        "vertical": {
+          "type": "string",
+          "minLength": 1
+        },
+        "max_pages_in_plan": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Type: integer. Required: no. Cardinality: 0..1. Allowed values: positive integers, the global setting of specification / policy. Absence means: the setting lives only in the global config; this document did not snapshot it. The default is not specified."
+        },
+        "excluded_link_types": {
+          "type": "array",
+          "uniqueItems": true,
+          "description": "Type: array of sold_link_type. Required: no. Cardinality: 0..6 unique. Allowed values: the sold-type enum. Absence or empty means: no type was excluded.",
+          "items": {
+            "$ref": "#/$defs/sold_link_type"
+          }
+        },
+        "languages": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "description": "Type: array of language codes. Required: no. Cardinality: 0..1 array of 1..3. Allowed values: ISO 639 codes, the top languages of a multilingual site. Absence means: a single language, geography.language_code. How the pipeline keys organic keywords by language is specification",
+          "items": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 3
+          }
+        },
+        "priority_pages": {
+          "type": "array",
+          "description": "Type: array of URI strings. Required: no. Cardinality: 0..n. Allowed values: absolute page URLs the launch form named as priorities. Absence or empty means: pages are taken from organic keywords or site structure.",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "month_plan": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["rows"],
+      "properties": {
+        "rows": {
+          "type": "array",
+          "minItems": 1,
+          "description": "Type: array of PlanRow. Required: yes. Cardinality: 1..n. Allowed values: one row per (link_type, url, anchor) allocation. Columns in specification order: type, URL, anchor, quantity. Absence of the array is invalid. The sum of quantity per link_type must equal that type's quantity in tariffs.json for the same tariff; JSON Schema cannot check the other document.",
+          "items": {
+            "$ref": "#/$defs/plan_row"
+          }
+        },
+        "anchor_mix": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Type: object. Required: no. Cardinality: 0..1. Allowed values: realised shares of the four anchor classes after the 9.3 normalisation. Absence means: the mix was not persisted.",
+          "properties": {
+            "unanchored": { "type": "number", "minimum": 0, "maximum": 1 },
+            "brand": { "type": "number", "minimum": 0, "maximum": 1 },
+            "exact": { "type": "number", "minimum": 0, "maximum": 1 },
+            "partial": { "type": "number", "minimum": 0, "maximum": 1 }
+          }
+        }
+      }
+    },
+    "plan_row": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "link_type",
+        "url",
+        "anchor",
+        "quantity",
+        "check_status"
+      ],
+      "properties": {
+        "link_type": {
+          "$ref": "#/$defs/sold_link_type",
+          "description": "Type: string enum (sold_link_type). Required: yes. Cardinality: exactly one. Allowed values: crowd, articles, submits, regional_directory, homepage, pbn. Absence means: the row is invalid."
+        },
+        "url": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Type: string (absolute URL of a client page). Required: yes. Cardinality: exactly one. Allowed values: any URI the page-check accepted. Absence means: the row is invalid."
+        },
+        "anchor": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Type: string. Required: yes. Cardinality: exactly one. Allowed values: a URL, a brand string, an exact query, or a partial/diluted phrase. Absence means: the row is invalid."
+        },
+        "quantity": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Type: integer. Required: yes. Cardinality: exactly one. Allowed values: 1, 2, 3, ... Absence means: the row is invalid. Zero-quantity rows are not emitted."
+        },
+        "anchor_class": {
+          "$ref": "#/$defs/anchor_class",
+          "description": "Type: string enum. Required: no. Cardinality: 0..1. Allowed values: unanchored, brand, exact, partial. Absence means: the class was not persisted."
+        },
+        "check_status": {
+          "type": "string",
+          "enum": ["passed", "excluded", "not_checked"],
+          "description": "Type: string enum. Required: yes. Cardinality: exactly one. passed: live check ran and the page is 200 / indexable / no redirect. excluded: live check ran and the page failed policy. not_checked: no live HTTP in this run (offline / MVP). Acceptance policy is evaluable later by filling response_code/indexable/has_redirect without a schema change: not_checked becomes passed or excluded."
+        },
+        "response_code": {
+          "type": ["integer", "null"],
+          "minimum": 100,
+          "maximum": 599,
+          "description": "Type: integer or null. Required: no. Null or absence means check_status=not_checked. When check_status is passed, this is 200. When excluded, a non-200 or the code observed at reject time."
+        },
+        "indexable": {
+          "type": ["boolean", "null"],
+          "description": "Type: boolean or null. Required: no. Null means not_checked. false with check_status=excluded means noindex."
+        },
+        "has_redirect": {
+          "type": ["boolean", "null"],
+          "description": "Type: boolean or null. Required: no. Null means not_checked. true with check_status=excluded means a redirect was observed."
+        },
+        "redirect_target": {
+          "type": ["string", "null"],
+          "description": "Type: string or null. Required: no. Cardinality: 0..1. Allowed values: the Location URL when has_redirect is true. Absence or null means: no target was recorded (always when has_redirect is false)."
+        },
+        "checked_at": {
+          "type": ["string", "null"],
+          "format": "date-time",
+          "description": "Type: string RFC 3339 or null. Required: no. Null means check_status=not_checked."
+        }
+      }
+    },
+    "strategy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["intro", "months", "final_comment"],
+      "properties": {
+        "intro": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Type: string. Required: yes. Cardinality: exactly one. Allowed values: free prose, client-facing, no internal jargon. Absence means: the strategy is invalid."
+        },
+        "months": {
+          "type": "array",
+          "minItems": 6,
+          "maxItems": 6,
+          "description": "Type: array of StrategyMonth. Required: yes. Cardinality: exactly 6. Allowed values: months 1..6 in order. Absence means: the strategy is invalid.",
+          "items": {
+            "$ref": "#/$defs/strategy_month"
+          }
+        },
+        "final_comment": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Type: string. Required: yes. Cardinality: exactly one. Allowed values: free prose, client-facing. Absence means: the strategy is invalid."
+        }
+      }
+    },
+    "strategy_month": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["month_index", "pages", "comment"],
+      "allOf": [
+        {
+          "if": { "properties": { "month_index": { "const": 1 } } },
+          "else": { "properties": { "pages": { "maxItems": 8 } } }
+        }
+      ],
+      "properties": {
+        "month_index": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 6,
+          "description": "Type: integer. Required: yes. Cardinality: exactly one. Allowed values: 1..6. Absence means: the month is invalid."
+        },
+        "pages": {
+          "type": "array",
+          "minItems": 4,
+          "description": "Type: array of StrategyPage. Required: yes. Cardinality: 4..8 for every month of legacy 1.0.0 and for months 2..6 of 2.0.0. Only month 1 of 2.0.0 can exceed eight to include the complete normalized URL union of the four actual placement plans (owner assignment 2026-10-06). Sparse inputs may repeat existing pages to fill four slots. Never invent a page. The producer and semantic delivery checks enforce allocation identity; JSON Schema cannot compare URL sets. Absence means: the month is invalid.",
+          "items": {
+            "$ref": "#/$defs/strategy_page"
+          }
+        },
+        "comment": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Type: string. Required: yes. Cardinality: exactly one. Allowed values: free prose for this month. Absence means: the month is invalid."
+        }
+      }
+    },
+    "strategy_page": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["url", "queries"],
+      "properties": {
+        "url": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Type: string (absolute URL). Required: yes. Cardinality: exactly one. Allowed values: a client page. Absence means: the page is invalid. The same URL may repeat across months."
+        },
+        "queries": {
+          "type": "array",
+          "minItems": 1,
+          "description": "Type: array of QueryRef. Required: yes. Cardinality: 1..n. Allowed values: recommended queries with position and frequency. Absence means: the page is invalid.",
+          "items": {
+            "$ref": "#/$defs/query_ref"
+          }
+        },
+        "response_code": {
+          "type": "integer",
+          "minimum": 100,
+          "maximum": 599,
+          "description": "Type: integer. Required: no. Cardinality: 0..1. Allowed values: 100..599. Absence means: the check is recorded on first_month rows for this URL, or the strategy page was not re-checked."
+        },
+        "indexable": {
+          "type": "boolean",
+          "description": "Type: boolean. Required: no. Cardinality: 0..1. Allowed values: true or false. Absence means: see response_code."
+        },
+        "has_redirect": {
+          "type": "boolean",
+          "description": "Type: boolean. Required: no. Cardinality: 0..1. Allowed values: true or false. Absence means: see response_code."
+        },
+        "checked_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Type: string, RFC 3339 date-time. Required: no. Cardinality: 0..1. Allowed values: any timezone-aware timestamp. Absence means: see response_code."
+        }
+      }
+    },
+    "query_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["keyword"],
+      "properties": {
+        "keyword": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Type: string. Required: yes. Cardinality: exactly one. Allowed values: a query string. Absence means: the query is invalid."
+        },
+        "position": {
+          "type": ["integer", "null"],
+          "minimum": 1,
+          "description": "Type: integer or null. Required: no. Cardinality: 0..1. Allowed values: 1, 2, 3, ... organic position. Absence or null means: no measured position for this query; either it is our formulated page name or the export returned the keyword without a position."
+        },
+        "volume": {
+          "type": ["integer", "null"],
+          "minimum": 0,
+          "description": "Type: integer or null. Required: no. Cardinality: 0..1. Allowed values: >= 0 monthly searches. Absence or null means: frequency was not available."
+        }
+      }
+    }
+  }
+}

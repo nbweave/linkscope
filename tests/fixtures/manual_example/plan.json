@@ -1,0 +1,402 @@
+{
+  "contract": "plan.json",
+  "tz_section": "3.2 / 9",
+  "worked_example": {
+    "domain": "client-gaming.example",
+    "plans_by_tariff": {},
+    "strategy_6_months": null,
+    "page_checks": [],
+    "_unresolved": [
+      "worked example has no plan, no strategy, no page checks"
+    ]
+  },
+  "separate_plan_example": {
+    "source": {
+      "file": "sample-link-plan.xlsx",
+      "sheet": "План 1-ый месяц"
+    },
+    "domain": "peer-alpha.example",
+    "note": "different project from client-gaming.example. Kept because it is the only complete first-month plan in the sample fixture files",
+    "geo": "tier1",
+    "currency": "USD",
+    "vertical": "high_competition",
+    "column_order_in_sheet": [
+      "type",
+      "url",
+      "quantity",
+      "anchor"
+    ],
+    "column_order_tz_9_1": [
+      "type",
+      "url",
+      "anchor",
+      "quantity"
+    ],
+    "plans_by_tariff": {
+      "basic": {
+        "tariff_name": "Standard",
+        "quantities": {
+          "crowd": 35,
+          "article": 1,
+          "submit": 92,
+          "homepage": 0,
+          "pbn": 0,
+          "catalog": 0
+        },
+        "unit_prices_usd": {
+          "crowd": 6,
+          "article": 360,
+          "submit": 2.5,
+          "catalog": 6
+        },
+        "article_price_formula": "=B4*180*2",
+        "total_usd": 800,
+        "blocks": [
+          {
+            "type": "crowd",
+            "label": "Крауд",
+            "rows": [
+              {
+                "url": "https://peer-alpha.example/",
+                "quantity": 9,
+                "anchor": "https://peer-alpha.example/",
+                "cells": {
+                  "url": "План 1-ый месяц!F2",
+                  "quantity": "План 1-ый месяц!G2",
+                  "anchor": "План 1-ый месяц!H2"
+                }
+              },
+              {
+                "url": "https://peer-alpha.example/",
+                "quantity": 7,
+                "anchor": "peer-alpha.example",
+                "cells": {
+                  "url": "План 1-ый месяц!F3",
+                  "quantity": "План 1-ый месяц!G3",
+                  "anchor": "План 1-ый месяц!H3"
+                }
+              },
+              {
+                "url": "https://peer-alpha.example/",
+                "quantity": 3,
+                "anchor": "PeerAlpha",
+                "cells": {
+                  "url": "План 1-ый месяц!F4",
+                  "quantity": "План 1-ый месяц!G4",
+                  "anchor": "План 1-ый месяц!H4"
+                }
+              },
+              {
+                "url": "https://peer-alpha.example/review/ripper-casino/",
+                "quantity": 3,
+                "anchor": "https://peer-alpha.example/review/ripper-casino/",
+                "cells": {
+                  "url": "План 1-ый месяц!F5",
+                  "quantity": "План 1-ый месяц!G5",
+                  "anchor": "План 1-ый месяц!H5"
+                }
+              },
+              {
+                "url": "https://peer-alpha.example/review/ripper-casino/",
+                "quantity": 1,
+                "anchor": "ripper casino bonus codes",
+                "cells": {
+                  "url": "План 1-ый месяц!F6",
+                  "quantity": "План 1-ый месяц!G6",
+                  "anchor": "План 1-ый месяц!H6"
+                }
+              },
+              {
+                "url": "https://peer-alpha.example/review/casino-lab/",
+                "quantity": 3,
+                "anchor": "https://peer-alpha.example/review/casino-lab/",
+                "cells": {
+                  "url": "План 1-ый месяц!F7",
+                  "quantity": "План 1-ый месяц!G7",
+                  "anchor": "План 1-ый месяц!H7"
+                }
+              },
+              {
+                "url": "https://peer-alpha.example/review/casino-lab/",
+                "quantity": 1,
+                "anchor": "casino lab",
+                "cells": {
+                  "url": "План 1-ый месяц!F8",
+                  "quantity": "План 1-ый месяц!G8",
+                  "anchor": "План 1-ый месяц!H8"
+                }
+              },
+              {
+                "url": "https://peer-alpha.example/games/solar-fire-slot/",
+                "quantity": 3,
+                "anchor": "https://peer-alpha.example/games/solar-fire-slot/",
+                "cells": {
+                  "url": "План 1-ый месяц!F9",
+                  "quantity": "План 1-ый месяц!G9",
+                  "anchor": "План 1-ый месяц!H9"
+                }
+              },
+              {
+                "url": "https://peer-alpha.example/games/solar-fire-slot/",
+                "quantity": 1,
+                "anchor": "fire solar casino",
+                "cells": {
+                  "url": "План 1-ый месяц!F10",
+                  "quantity": "План 1-ый месяц!G10",
+                  "anchor": "План 1-ый месяц!H10"
+                }
+              },
+              {
+                "url": "https://peer-alpha.example/games/super-6-slot/",
+                "quantity": 3,
+                "anchor": "https://peer-alpha.example/games/super-6-slot/",
+                "cells": {
+                  "url": "План 1-ый месяц!F11",
+                  "quantity": "План 1-ый месяц!G11",
+                  "anchor": "План 1-ый месяц!H11"
+                }
+              },
+              {
+                "url": "https://peer-alpha.example/games/super-6-slot/",
+                "quantity": 1,
+                "anchor": "super slots no deposit",
+                "cells": {
+                  "url": "План 1-ый месяц!F12",
+                  "quantity": "План 1-ый месяц!G12",
+                  "anchor": "План 1-ый месяц!H12"
+                }
+              }
+            ],
+            "sum": 35
+          },
+          {
+            "type": "submit",
+            "label": "Сабмиты",
+            "rows": [
+              {
+                "url": "https://peer-alpha.example/",
+                "quantity": 15,
+                "anchor": "https://peer-alpha.example/",
+                "cells": {
+                  "url": "План 1-ый месяц!F14",
+                  "quantity": "План 1-ый месяц!G14",
+                  "anchor": "План 1-ый месяц!H14"
+                }
+              },
+              {
+                "url": "https://peer-alpha.example/",
+                "quantity": 9,
+                "anchor": "peer-alpha.example",
+                "cells": {
+                  "url": "План 1-ый месяц!F15",
+                  "quantity": "План 1-ый месяц!G15",
+                  "anchor": "План 1-ый месяц!H15"
+                }
+              },
+              {
+                "url": "https://peer-alpha.example/",
+                "quantity": 4,
+                "anchor": "PeerAlpha",
+                "cells": {
+                  "url": "План 1-ый месяц!F16",
+                  "quantity": "План 1-ый месяц!G16",
+                  "anchor": "План 1-ый месяц!H16"
+                }
+              },
+              {
+                "url": "https://peer-alpha.example/review/ripper-casino/",
+                "quantity": 6,
+                "anchor": "https://peer-alpha.example/review/ripper-casino/",
+                "cells": {
+                  "url": "План 1-ый месяц!F17",
+                  "quantity": "План 1-ый месяц!G17",
+                  "anchor": "План 1-ый месяц!H17"
+                }
+              },
+              {
+                "url": "https://peer-alpha.example/review/ripper-casino/",
+                "quantity": 2,
+                "anchor": "ripper casino bonus codes",
+                "cells": {
+                  "url": "План 1-ый месяц!F18",
+                  "quantity": "План 1-ый месяц!G18",
+                  "anchor": "План 1-ый месяц!H18"
+                }
+              },
+              {
+                "url": "https://peer-alpha.example/review/casino-lab/",
+                "quantity": 6,
+                "anchor": "https://peer-alpha.example/review/casino-lab/",
+                "cells": {
+                  "url": "План 1-ый месяц!F19",
+                  "quantity": "План 1-ый месяц!G19",
+                  "anchor": "План 1-ый месяц!H19"
+                }
+              },
+              {
+                "url": "https://peer-alpha.example/review/casino-lab/",
+                "quantity": 2,
+                "anchor": "casino lab",
+                "cells": {
+                  "url": "План 1-ый месяц!F20",
+                  "quantity": "План 1-ый месяц!G20",
+                  "anchor": "План 1-ый месяц!H20"
+                }
+              },
+              {
+                "url": "https://peer-alpha.example/games/solar-fire-slot/",
+                "quantity": 6,
+                "anchor": "https://peer-alpha.example/games/solar-fire-slot/",
+                "cells": {
+                  "url": "План 1-ый месяц!F21",
+                  "quantity": "План 1-ый месяц!G21",
+                  "anchor": "План 1-ый месяц!H21"
+                }
+              },
+              {
+                "url": "https://peer-alpha.example/games/solar-fire-slot/",
+                "quantity": 2,
+                "anchor": "fire solar casino",
+                "cells": {
+                  "url": "План 1-ый месяц!F22",
+                  "quantity": "План 1-ый месяц!G22",
+                  "anchor": "План 1-ый месяц!H22"
+                }
+              },
+              {
+                "url": "https://peer-alpha.example/games/super-6-slot/",
+                "quantity": 6,
+                "anchor": "https://peer-alpha.example/games/super-6-slot/",
+                "cells": {
+                  "url": "План 1-ый месяц!F23",
+                  "quantity": "План 1-ый месяц!G23",
+                  "anchor": "План 1-ый месяц!H23"
+                }
+              },
+              {
+                "url": "https://peer-alpha.example/games/super-6-slot/",
+                "quantity": 2,
+                "anchor": "super slots no deposit",
+                "cells": {
+                  "url": "План 1-ый месяц!F24",
+                  "quantity": "План 1-ый месяц!G24",
+                  "anchor": "План 1-ый месяц!H24"
+                }
+              },
+              {
+                "url": "https://peer-alpha.example/games/crazy-vegas-slot/",
+                "quantity": 6,
+                "anchor": "https://peer-alpha.example/games/crazy-vegas-slot/",
+                "cells": {
+                  "url": "План 1-ый месяц!F25",
+                  "quantity": "План 1-ый месяц!G25",
+                  "anchor": "План 1-ый месяц!H25"
+                }
+              },
+              {
+                "url": "https://peer-alpha.example/games/crazy-vegas-slot/",
+                "quantity": 2,
+                "anchor": "crazy vegas casino",
+                "cells": {
+                  "url": "План 1-ый месяц!F26",
+                  "quantity": "План 1-ый месяц!G26",
+                  "anchor": "План 1-ый месяц!H26"
+                }
+              },
+              {
+                "url": "https://peer-alpha.example/games/mr-vegas-slot/",
+                "quantity": 6,
+                "anchor": "https://peer-alpha.example/games/mr-vegas-slot/",
+                "cells": {
+                  "url": "План 1-ый месяц!F27",
+                  "quantity": "План 1-ый месяц!G27",
+                  "anchor": "План 1-ый месяц!H27"
+                }
+              },
+              {
+                "url": "https://peer-alpha.example/games/mr-vegas-slot/",
+                "quantity": 2,
+                "anchor": "mr vegas bonus",
+                "cells": {
+                  "url": "План 1-ый месяц!F28",
+                  "quantity": "План 1-ый месяц!G28",
+                  "anchor": "План 1-ый месяц!H28"
+                }
+              },
+              {
+                "url": "https://peer-alpha.example/games/jurassic-world-slot/",
+                "quantity": 6,
+                "anchor": "https://peer-alpha.example/games/jurassic-world-slot/",
+                "cells": {
+                  "url": "План 1-ый месяц!F29",
+                  "quantity": "План 1-ый месяц!G29",
+                  "anchor": "План 1-ый месяц!H29"
+                }
+              },
+              {
+                "url": "https://peer-alpha.example/games/jurassic-world-slot/",
+                "quantity": 2,
+                "anchor": "jurassic world slot",
+                "cells": {
+                  "url": "План 1-ый месяц!F30",
+                  "quantity": "План 1-ый месяц!G30",
+                  "anchor": "План 1-ый месяц!H30"
+                }
+              },
+              {
+                "url": "https://peer-alpha.example/review/levelup-casino/",
+                "quantity": 6,
+                "anchor": "https://peer-alpha.example/review/levelup-casino/",
+                "cells": {
+                  "url": "План 1-ый месяц!F31",
+                  "quantity": "План 1-ый месяц!G31",
+                  "anchor": "План 1-ый месяц!H31"
+                }
+              },
+              {
+                "url": "https://peer-alpha.example/review/levelup-casino/",
+                "quantity": 2,
+                "anchor": "levelup casino review",
+                "cells": {
+                  "url": "План 1-ый месяц!F32",
+                  "quantity": "План 1-ый месяц!G32",
+                  "anchor": "План 1-ый месяц!H32"
+                }
+              }
+            ],
+            "sum": 92
+          },
+          {
+            "type": "article",
+            "label": "Статьи",
+            "rows": [
+              {
+                "url": "https://peer-alpha.example/",
+                "quantity": 1,
+                "anchor": "PeerAlpha",
+                "cells": {
+                  "url": "План 1-ый месяц!F34",
+                  "quantity": "План 1-ый месяц!G34",
+                  "anchor": "План 1-ый месяц!H34"
+                }
+              }
+            ],
+            "sum": 1
+          }
+        ],
+        "page_checks": []
+      }
+    },
+    "strategy_6_months": null
+  },
+  "template_plan_note": {
+    "source": {
+      "file": "sample-target-template.xlsx",
+      "sheet": "План на примере базового тарифа"
+    },
+    "domain": "peer-logistics.example",
+    "labelled_tariff": "Growth",
+    "does_not_match_offer_sheet": true,
+    "offer_sheet_domain": "client-estate.example"
+  }
+}
